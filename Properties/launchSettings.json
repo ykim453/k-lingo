@@ -1,0 +1,1 @@
+{"profiles":{"KLingo":{"commandName":"Project","launchBrowser":true,"applicationUrl":"http://localhost:5080","environmentVariables":{"ASPNETCORE_ENVIRONMENT":"Development","Mail__Mode":"Pickup","Mail__PublicBaseUrl":"http://localhost:5080"}}}}

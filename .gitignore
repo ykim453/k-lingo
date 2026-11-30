@@ -1,0 +1,15 @@
+bin/
+App_Data/
+obj/
+.vs/
+*.user
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.dpapi
+*.eml
+*.pfx
+*.p12
+*.pem

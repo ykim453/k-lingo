@@ -1,0 +1,83 @@
+[
+  {
+    "id": "hotel",
+    "title": "호텔 객실 예약",
+    "partner": "호텔 프런트",
+    "role": "호텔 프런트",
+    "brief": "금요일부터 이틀 묵을 방을 전화로 예약해 보세요.",
+    "turns": [
+      {
+        "question": "안녕하세요, 하버 호텔입니다. 무엇을 도와드릴까요?",
+        "meaning": "Hello, this is Harbor Hotel. How can I help you?",
+        "cue": "객실을 예약하고 싶다고 말해 보세요.",
+        "example": "객실을 예약하고 싶어요."
+      },
+      {
+        "question": "언제 체크인하실 예정인가요?",
+        "meaning": "When would you like to check in?",
+        "cue": "금요일에 도착한다고 답해 보세요.",
+        "example": "금요일에 체크인하고 싶어요."
+      },
+      {
+        "question": "며칠 동안 묵으실 건가요?",
+        "meaning": "How many nights will you be staying?",
+        "cue": "이틀 묵는다고 답해 보세요.",
+        "example": "이틀 동안 묵을 거예요."
+      }
+    ]
+  },
+  {
+    "id": "dinner",
+    "title": "식당에 자리 예약",
+    "partner": "식당 직원",
+    "role": "식당 직원",
+    "brief": "오늘 저녁 두 명이 앉을 테이블을 예약해 보세요.",
+    "turns": [
+      {
+        "question": "안녕하세요, 단풍 식당입니다. 무엇을 도와드릴까요?",
+        "meaning": "Hello, this is Maple Kitchen. How can I help you?",
+        "cue": "오늘 저녁 테이블을 예약하고 싶다고 말해 보세요.",
+        "example": "오늘 저녁에 자리를 예약하고 싶어요."
+      },
+      {
+        "question": "몇 분이 오실 예정인가요?",
+        "meaning": "How many people will be coming?",
+        "cue": "두 명이 갈 거라고 답해 보세요.",
+        "example": "두 명이 갈 거예요."
+      },
+      {
+        "question": "몇 시에 오시겠어요?",
+        "meaning": "What time would you like to come?",
+        "cue": "저녁 일곱 시에 가능한지 물어보세요.",
+        "example": "저녁 일곱 시에 자리가 있나요?"
+      }
+    ]
+  },
+  {
+    "id": "plans",
+    "title": "친구와 약속 변경",
+    "partner": "친구 제이미",
+    "role": "친구 제이미",
+    "brief": "친구에게 전화해서 오늘 약속을 내일로 바꿔 보세요.",
+    "turns": [
+      {
+        "question": "우리 오늘 만나기로 한 거 맞지?",
+        "meaning": "Are we still meeting today?",
+        "cue": "미안하지만 오늘 만나기 어렵다고 말해 보세요.",
+        "example": "미안해. 오늘은 만나기 어려워."
+      },
+      {
+        "question": "괜찮아. 그럼 언제가 편해?",
+        "meaning": "No problem. When would work better for you?",
+        "cue": "내일 오후가 어떨지 제안해 보세요.",
+        "example": "내일 오후는 어때?"
+      },
+      {
+        "question": "좋아. 같은 곳에서 만날까?",
+        "meaning": "Sure. Shall we meet at the same place?",
+        "cue": "좋다고 하고 내일 보자고 인사해 보세요.",
+        "example": "응, 좋아. 내일 보자!"
+      }
+    ]
+  }
+]

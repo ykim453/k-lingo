@@ -1,0 +1,29 @@
+K-Lingo design update — 2026-11-25
+
+Concept: 한국어가 머무는 호텔 / The Korean House
+Palette: navy #102f4b, warm cream #faf7ec, mustard gold #b99b4e.
+
+Layout
+- A large K-LINGO title overlaps the central illustrated hotel against a night sky.
+- Check-in, lobby, Hangul, sentences, conversation, words, and check-out form one
+  continuous page. The left floor menu becomes a bottom floor menu on mobile.
+- Learning links open the existing lessons, reference pages and practice screens.
+
+Implementation
+- wwwroot/design/hotel.js: home rendering, floor navigation and motion settings.
+- wwwroot/design/hotel.css: hotel layout, shared shell and home animations.
+- wwwroot/design/learning.css: readable course, guide, vocabulary and account pages.
+- korean-house.svg and korean-lobby.svg: original SVG illustrations created in code.
+  The previous image_gen asset korean-neighborhood.png remains in the source but
+  is not used by the current hotel design.
+
+Motion
+Scroll reveals, twinkling stars, changing window lights, mouse parallax, smooth
+floor movement and hover effects. The header toggle saves its setting in
+localStorage (klingo.motion). The OS reduced-motion preference is respected on
+initial load. Page changes clean up observers, event handlers and animation frames.
+
+Existing content and storage remain unchanged: 12 courses, 36 audio dictation
+questions, 24 writing prompts, 36 bilingual course notes, 210 vocabulary entries,
+20 grammar topics, 60 additional bilingual examples and 20 grammar checks.
+Member and guest learning records continue to use their existing storage paths.
