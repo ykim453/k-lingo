@@ -8,7 +8,7 @@ record CourseNote(string Title, string Explanation, string Example, string Trans
 record Course(string Id, string Level, string Title, string Objective, string[] Topics, string[] Prompts, string[] Examples, ListeningItem[] Items,
     string? TitleEnglish=null, string? ObjectiveEnglish=null, CourseNote[]? Notes=null);
 record ListeningPost(Guid RequestId, string? ItemId, string? Text);
-record WritingPost(Guid RequestId, string? LessonId, string[]? Sentences);
+record WritingPost(Guid RequestId, string? LessonId, string[]? Sentences, string? Language = null);
 record Change(string Kind, string Entered, string Expected);
 record Attempt(Guid RequestId, string LessonId, string TaskId, string Type, JsonElement Answer, JsonElement Feedback, int? Score, DateTime CreatedAt);
 record SentenceFeedback(string Original, string Suggested, string[] Reasons, string Mode);
@@ -46,7 +46,7 @@ static class CoursePractice
             var feedback=new List<SentenceFeedback>();
             for (int i=0;i<post.Sentences.Length;i++) {
                 string original=post.Sentences[i].Trim();
-                var result=await SentenceTutor.CheckAsync(new(original,c.Prompts[i]),config,clients,cancel);
+                var result=await SentenceTutor.CheckAsync(new(original,c.Prompts[i],post.Language),config,clients,cancel);
                 if (result is IValueHttpResult {Value:not null} success && result is IStatusCodeHttpResult {StatusCode:200}) {
                     var answer=JsonSerializer.SerializeToElement(success.Value,Json);
                     feedback.Add(new(original,answer.GetProperty("corrected").GetString()!,

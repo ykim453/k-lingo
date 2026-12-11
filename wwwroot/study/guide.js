@@ -7,7 +7,7 @@ const Guide = (() => {
   function listen(path) {
     stop();
     const player = sound = new Audio(asset(path));
-    player.play().catch(() => { if (sound === player) toast('음을 재생할 수 없어요. 다시 눌러 보세요.'); });
+    player.play().catch(() => { if (sound === player) toast(ui('음을 재생할 수 없어요. 다시 눌러 보세요.', 'Audio could not play. Try pressing the button again.')); });
   }
   const sections = [
     ['letters','한글 첫걸음'],['sounds','된소리와 거센소리'],['liaison','받침 이어 읽기'],['mouth','혀 위치 해부도'],
@@ -15,8 +15,8 @@ const Guide = (() => {
   ];
   function page(section='letters', detail='') {
     if (!sections.some(([id])=>id===section)) section='letters';
-    root.innerHTML = `<h1>한국어 참고 학습</h1><div class="study-nav" aria-label="학습 주제">
-      ${sections.map(([id,label])=>`<a href="#guide/${id}" ${id===section?'aria-current="page"':''}>${label}</a>`).join('')}
+    root.innerHTML = `<h1>${ui('한국어 참고 학습', 'Korean guide')}</h1><div class="study-nav" aria-label="${ui('학습 주제', 'Learning topics')}">
+      ${sections.map(([id,label])=>`<a href="#guide/${id}" ${id===section?'aria-current="page"':''}>${ui(label, EnglishGuide.labels[id])}</a>`).join('')}
       </div><section id="guide-body"></section>`;
     const panel=root.querySelector('#guide-body');
     if (section === 'pronouns') Pronouns.render(panel, {listen, stop});
@@ -26,43 +26,43 @@ const Guide = (() => {
     enrich(panel,section);
   }
   function soundButtons(words, folder='hangul/audio') {
-    return words.map(word=>`<button class="hear" data-audio="${folder}/${word}.wav" aria-label="${word} 듣기">▷ ${word}</button>`).join('');
+    return words.map(word=>`<button class="hear" data-audio="${folder}/${word}.wav" aria-label="${ui(word+' 듣기','Listen to '+word)}">▷ <span lang="ko">${word}</span></button>`).join('');
   }
   function wire(panel) {
     panel.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>listen(b.dataset.audio));
   }
   function letters(panel) {
     const groups = [
-      ['기본 자음', '가나다라마바사아자차카타파하','ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'],
-      ['기본 모음','아야어여오요우유으이','ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ']
+      [ui('기본 자음', 'Basic consonants'), '가나다라마바사아자차카타파하', 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', 'ga na da ra ma ba sa a ja cha ka ta pa ha'.split(' ')],
+      [ui('기본 모음', 'Basic vowels'), '아야어여오요우유으이', 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ', 'a ya eo yeo o yo u yu eu i'.split(' ')]
     ];
-    panel.innerHTML=`<div class="study-intro"><h2>자음과 모음을 모아 한 글자</h2><p>글자를 눌러 소리를 듣고, 어떤 자모로 이루어졌는지 확인하세요.</p></div>
-      <div class="glyph-demo" aria-live="polite"><strong id="glyph">가</strong><div><b id="pieces">ㄱ + ㅏ</b><p id="glyph-tip">자음 오른쪽에 모음 ㅏ를 써요.</p></div></div>
-      ${groups.map(([name,syllables,jamo],group)=>`<section class="panel guide-unit"><h3>${name}</h3><div class="letter-keys">${Array.from(syllables,(s,i)=>`<button data-letter="${s}" data-part="${jamo[i]}" data-group="${group}" aria-pressed="${group===0&&i===0}">${s}<small>${jamo[i]}</small></button>`).join('')}</div></section>`).join('')}
-      <div class="panel guide-unit"><h3>받침은 글자 아래에</h3><p><b>가</b>는 ㄱ + ㅏ, <b>각</b>은 ㄱ + ㅏ + ㄱ이에요. ‘아’의 첫소리 ㅇ은 소리가 없지만 ‘강’의 받침 ㅇ은 코로 울리는 소리가 나요.</p></div>`;
+    panel.innerHTML=`<div class="study-intro"><h2>${ui('자음과 모음을 모아 한 글자', 'Read your first Hangul syllables')}</h2><p>${ui('글자를 눌러 소리를 듣고, 어떤 자모로 이루어졌는지 확인하세요.', 'Hangul groups letters into syllable blocks. Tap a Korean syllable to hear it and see how its letters fit together.')}</p></div>
+      <div class="glyph-demo" aria-live="polite"><strong id="glyph" lang="ko">가</strong><div><b id="pieces">ㄱ + ㅏ</b><p id="glyph-tip">${ui('자음 오른쪽에 모음 ㅏ를 써요.', 'The vowel ㅏ goes to the right of the consonant.')}</p></div></div>
+      ${groups.map(([name,syllables,jamo,readings],group)=>`<section class="panel guide-unit"><h3>${name}</h3><div class="letter-keys">${Array.from(syllables,(s,i)=>`<button data-letter="${s}" data-part="${jamo[i]}" data-group="${group}" aria-label="${ui(s+' 듣기', 'Listen to '+readings[i])}" aria-pressed="${group===0&&i===0}"><span lang="ko">${s}</span><small lang="ko">${jamo[i]}</small>${LingoUI.en?'<span class="letter-reading">'+readings[i]+'</span>':''}</button>`).join('')}</div></section>`).join('')}
+      <div class="panel guide-unit"><h3>${ui('받침은 글자 아래에', 'Read the final consonant at the bottom')}</h3><p>${ui('<b>가</b>는 ㄱ + ㅏ, <b>각</b>은 ㄱ + ㅏ + ㄱ이에요. ‘아’의 첫소리 ㅇ은 소리가 없지만 ‘강’의 받침 ㅇ은 코로 울리는 소리가 나요.', '<b lang="ko">가</b> (ga) is ㄱ + ㅏ. <b lang="ko">각</b> (gak) adds ㄱ at the bottom. Initial ㅇ is silent in 아 (a). Final ㅇ sounds like ng in 강 (gang).')}</p>${LingoUI.en?'<p>Romanization is a reading hint. Listen to the Korean audio for the actual sound.</p><a href="#guide/sounds">Next: Compare consonant sounds</a>':''}</div>`;
     panel.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{
       const {letter,part,group}=b.dataset;
       panel.querySelectorAll('[data-letter]').forEach(el=>el.setAttribute('aria-pressed',el===b));
       panel.querySelector('#glyph').textContent=letter;
       panel.querySelector('#pieces').textContent=group==='0'?part+' + ㅏ':'ㅇ + '+part;
-      panel.querySelector('#glyph-tip').textContent=group==='0'?'자음 오른쪽에 모음 ㅏ를 써요.':
-        'ㅗㅛㅜㅠㅡ'.includes(part)?'모음을 ㅇ 아래에 써요. 첫소리 ㅇ은 소리가 없어요.':'모음을 ㅇ 오른쪽에 써요. 첫소리 ㅇ은 소리가 없어요.';
+      panel.querySelector('#glyph-tip').textContent=group==='0'?ui('자음 오른쪽에 모음 ㅏ를 써요.', 'The vowel ㅏ goes to the right of the consonant.'):
+        'ㅗㅛㅜㅠㅡ'.includes(part)?ui('모음을 ㅇ 아래에 써요. 첫소리 ㅇ은 소리가 없어요.', 'This vowel goes below the silent initial ㅇ.'):ui('모음을 ㅇ 오른쪽에 써요. 첫소리 ㅇ은 소리가 없어요.', 'This vowel goes to the right of the silent initial ㅇ.');
       listen('hangul/audio/'+letter+'.wav');
     });
   }
   function sounds(panel) {
-    const groups=[['예사소리','ㄱ ㄷ ㅂ ㅅ ㅈ','달','moon','혀끝을 윗잇몸에 댔다 떼면서 시작해요.'],
-      ['된소리','ㄲ ㄸ ㅃ ㅆ ㅉ','딸','daughter','같은 자리에서 힘을 모아 짧게 시작해요.'],
-      ['거센소리','ㅋ ㅌ ㅍ ㅊ','탈','mask','혀끝을 떼면서 숨을 세게 내보내요.']];
-    panel.innerHTML=`<div class="study-intro"><h2>달 · 딸 · 탈</h2><p>혀가 닿는 자리는 비슷하지만 처음 소리가 달라지면 뜻도 달라져요.</p></div>
+    const groups=[[ui("예사소리", "Plain consonants"),'ㄱ ㄷ ㅂ ㅅ ㅈ','달','moon',ui("혀끝을 윗잇몸에 댔다 떼면서 시작해요.", "For 달, touch the ridge behind your upper teeth with the tip of your tongue, then release.")],
+      [ui("된소리", "Tense consonants"),'ㄲ ㄸ ㅃ ㅆ ㅉ','딸','daughter',ui("같은 자리에서 힘을 모아 짧게 시작해요.", "For 딸, use the same point of contact and start the sound with a short, firm release.")],
+      [ui("거센소리", "Aspirated consonants"),'ㅋ ㅌ ㅍ ㅊ','탈','mask',ui("혀끝을 떼면서 숨을 세게 내보내요.", "For 탈, release your tongue tip with a burst of air.")]];
+    panel.innerHTML=`<div class="study-intro"><h2>달 · 딸 · 탈</h2><p>${ui("혀가 닿는 자리는 비슷하지만 처음 소리가 달라지면 뜻도 달라져요.", "These words use a similar tongue position. Changing how the first consonant starts changes the meaning.")}</p></div>
       <div class="study-grid">${groups.map(([name,chars,word,meaning,tip])=>`<article class="panel"><small>${name} · ${chars}</small><h3>${word} <small lang="en">${meaning}</small></h3><p>${tip}</p>${soundButtons([word])}</article>`).join('')}</div>
-      <section class="panel guide-unit"><h3>쓰는 글자와 실제 소리</h3><p><b>국밥 [국빱]</b> · 받침 ㄱ 뒤에서 ㅂ이 된소리로 나요.</p><p><b>좋다 [조타]</b> · 받침 ㅎ과 다음 ㄷ이 만나 거센소리 ㅌ으로 나요.</p><p><b>옷이 [오시]</b> · 모음으로 시작하는 조사 앞에서는 받침 ㅅ이 다음 음절의 첫소리로 이어져요.</p>${soundButtons(['국밥','좋다','옷이'])}</section><a class="back" href="#guide/mouth">혀끝의 위치를 해부도로 보기 →</a>`;
+      <section class="panel guide-unit"><h3>${ui("쓰는 글자와 실제 소리", "Spelling and pronunciation")}</h3><p><b>국밥 [국빱]</b>${ui(" · 받침 ㄱ 뒤에서 ㅂ이 된소리로 나요.", " (rice soup): ㅂ is pronounced as tense ㅃ after final ㄱ.")}</p><p><b>좋다 [조타]</b>${ui(" · 받침 ㅎ과 다음 ㄷ이 만나 거센소리 ㅌ으로 나요.", " (to be good): Final ㅎ and the following ㄷ combine into aspirated ㅌ.")}</p><p><b>옷이 [오시]</b>${ui(" · 모음으로 시작하는 조사 앞에서는 받침 ㅅ이 다음 음절의 첫소리로 이어져요.", " (clothes, marked as the subject): Final ㅅ becomes the first sound of the vowel-initial particle.")}</p>${soundButtons(['국밥','좋다','옷이'])}</section><a class="back" href="#guide/mouth">${ui("혀끝의 위치를 해부도로 보기 →", "See where the tongue touches")}</a>`;
     wire(panel);
     const drill = document.createElement('section');
     const related=document.createElement('a');
-    related.className='back'; related.href='#guide/liaison'; related.textContent='받침이 다음 음절로 이어지는 이유 →';
+    related.className='back'; related.href='#guide/liaison'; related.textContent=ui("받침이 다음 음절로 이어지는 이유 →", "Why final consonants link to the next syllable");
     panel.append(related);
-    drill.className='panel guide-unit';drill.innerHTML='<h3>어떤 단어가 들리나요?</h3><button class="secondary" data-play>▷ 문제 듣기</button><div class="token-list">'+['달','딸','탈'].map(w=>`<button data-choice="${w}" disabled>${w}</button>`).join('')+'</div><p role="status"></p><button data-next hidden>다른 소리 듣기</button>';
+    drill.className='panel guide-unit';drill.innerHTML='<h3>'+ui("어떤 단어가 들리나요?", "Which word do you hear?")+'</h3><button class="secondary" data-play>'+ui("▷ 문제 듣기", "▷ Listen")+'</button><div class="token-list">'+['달','딸','탈'].map(w=>`<button data-choice="${w}" disabled>${w}</button>`).join('')+'</div><p role="status"></p><button data-next hidden>'+ui("다른 소리 듣기", "Listen to another word")+'</button>';
     panel.append(drill);
     let target='';
     function ask() {
@@ -73,72 +73,72 @@ const Guide = (() => {
     drill.querySelector('[data-play]').onclick=()=>target?listen('hangul/audio/'+target+'.wav'):ask();
     drill.querySelector('[data-next]').onclick=ask;
     drill.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
-      drill.querySelector('[role=status]').textContent=b.dataset.choice===target?'맞아요. 들은 단어는 ‘'+target+'’예요.':'한 번 더 들어보세요. 첫 자음에 집중해 보세요.';
+      drill.querySelector('[role=status]').textContent=b.dataset.choice===target?ui('맞아요. 들은 단어는 ‘'+target+'’예요.', 'Correct. You heard '+target+' ('+groups.find(group=>group[2]===target)[3]+').'):ui("한 번 더 들어보세요. 첫 자음에 집중해 보세요.", "Listen again and focus on the first consonant.");
       drill.querySelector('[data-next]').hidden=b.dataset.choice!==target;
     });
   }
   function liaison(panel) {
     const examples = [
       { spelling:'했을 때', reading:'해쓸 때', pieces:'했- + -을　|　때', audio:'study/audio/liaison-did.wav',
-        sentence:'처음 운전했을 때 많이 떨렸어요.', meaning:'I was nervous the first time I drove.', sentenceAudio:'did',
-        reason:'‘을’의 첫 글자 ㅇ은 소리가 없어요. ‘했’의 받침 ㅆ이 다음 음절의 첫소리가 되어 ‘을’이 [쓸]로 들려요.',
-        tip:'[해]에서 멈추지 말고 [쓸]까지 한 번에 말해 보세요. ‘때’의 ㄸ은 원래 적혀 있는 소리예요. 글로 쓸 때는 ‘했을 때’처럼 ‘때’를 띄어 써요.' },
+        gloss:'when (someone) did it', sentence:'처음 운전했을 때 많이 떨렸어요.', meaning:'I was nervous the first time I drove.', sentenceAudio:'did',
+        reason:ui("‘을’의 첫 글자 ㅇ은 소리가 없어요. ‘했’의 받침 ㅆ이 다음 음절의 첫소리가 되어 ‘을’이 [쓸]로 들려요.", "The initial ㅇ of 을 is silent. The final ㅆ of 했 links to the next syllable, so 을 sounds like [쓸]."),
+        tip:ui("[해]에서 멈추지 말고 [쓸]까지 한 번에 말해 보세요. ‘때’의 ㄸ은 원래 적혀 있는 소리예요. 글로 쓸 때는 ‘했을 때’처럼 ‘때’를 띄어 써요.", "Say [해쓸] in one flow. The tense ㄸ of 때 is already in the spelling. In writing, leave a space before 때: 했을 때.") },
       { spelling:'옷이', reading:'오시', pieces:'옷 + 이', audio:'hangul/audio/옷이.wav',
-        sentence:'이 옷이 잘 어울려요.', meaning:'These clothes look good on you.', sentenceAudio:'clothes',
-        reason:'‘옷’ 뒤에 모음으로 시작하는 조사 ‘이’가 붙었어요. 받침 ㅅ이 ‘이’의 첫소리로 이어져 [시]가 돼요.',
-        tip:'‘옷’과 ‘이’를 끊지 말고 [오시]라고 읽어요. 옷을 가리키는 말이므로 쓸 때는 받침 ㅅ을 살려요.' },
+        gloss:'clothes (subject)', sentence:'이 옷이 잘 어울려요.', meaning:'These clothes look good on you.', sentenceAudio:'clothes',
+        reason:ui("‘옷’ 뒤에 모음으로 시작하는 조사 ‘이’가 붙었어요. 받침 ㅅ이 ‘이’의 첫소리로 이어져 [시]가 돼요.", "The vowel-initial subject particle 이 follows 옷. Final ㅅ links to 이, which then sounds like [시]."),
+        tip:ui("‘옷’과 ‘이’를 끊지 말고 [오시]라고 읽어요. 옷을 가리키는 말이므로 쓸 때는 받침 ㅅ을 살려요.", "Say [오시] without a break between 옷 and 이. Keep the ㅅ in the written word 옷.") },
       { spelling:'먹어요', reading:'머거요', pieces:'먹- + -어요', audio:'study/audio/liaison-eat.wav',
-        sentence:'아침에 빵을 먹어요.', meaning:'I eat bread in the morning.', sentenceAudio:'eat',
-        reason:'‘먹’ 뒤에 어미 ‘-어요’가 붙었어요. ‘어’가 모음으로 시작해서 받침 ㄱ을 다음 음절의 첫소리로 발음해요.',
-        tip:'[머]를 말한 뒤 바로 [거요]로 이어 보세요. 같은 ‘먹-’이라도 뒤에 오는 첫소리에 따라 발음이 달라져요.' },
+        gloss:'eat / eats', sentence:'아침에 빵을 먹어요.', meaning:'I eat bread in the morning.', sentenceAudio:'eat',
+        reason:ui("‘먹’ 뒤에 어미 ‘-어요’가 붙었어요. ‘어’가 모음으로 시작해서 받침 ㄱ을 다음 음절의 첫소리로 발음해요.", "The ending -어요 starts with a vowel, so final ㄱ in 먹 is pronounced at the start of the next syllable."),
+        tip:ui("[머]를 말한 뒤 바로 [거요]로 이어 보세요. 같은 ‘먹-’이라도 뒤에 오는 첫소리에 따라 발음이 달라져요.", "Link [머] directly to [거요]. How 먹- sounds depends on what follows it.") },
       { spelling:'집에', reading:'지베', pieces:'집 + 에', audio:'study/audio/liaison-home.wav',
-        sentence:'저는 집에 가요.', meaning:'I am going home.', sentenceAudio:'home',
-        reason:'장소를 나타내는 조사 ‘에’가 모음으로 시작해요. ‘집’의 받침 ㅂ이 다음 음절의 첫소리로 이어져 ‘에’가 [베]로 들려요.',
-        tip:'[지]에서 입술을 붙였다가 다음 모음과 함께 떼면서 [베]라고 말해 보세요.' },
+        gloss:'to / at home', sentence:'저는 집에 가요.', meaning:'I am going home.', sentenceAudio:'home',
+        reason:ui("장소를 나타내는 조사 ‘에’가 모음으로 시작해요. ‘집’의 받침 ㅂ이 다음 음절의 첫소리로 이어져 ‘에’가 [베]로 들려요.", "The location particle 에 starts with a vowel. Final ㅂ in 집 links to it, so 에 sounds like [베]."),
+        tip:ui("[지]에서 입술을 붙였다가 다음 모음과 함께 떼면서 [베]라고 말해 보세요.", "After [지], close your lips for ㅂ and release them into the next vowel to say [베].") },
       { spelling:'꽃이', reading:'꼬치', pieces:'꽃 + 이', audio:'study/audio/liaison-flower.wav',
-        sentence:'봄이 되면 꽃이 피어요.', meaning:'Flowers bloom in spring.', sentenceAudio:'flower',
-        reason:'‘꽃’을 혼자 읽으면 [꼳]이지만, 조사 ‘이’가 붙으면 원래 받침 ㅊ이 다음 음절로 이어져 [치]가 돼요.',
-        tip:'‘꽃’의 첫소리 ㄲ은 그대로예요. 뒤의 [치]에서 숨이 살짝 나오는지 느껴 보세요.' },
+        gloss:'flower (subject)', sentence:'봄이 되면 꽃이 피어요.', meaning:'Flowers bloom in spring.', sentenceAudio:'flower',
+        reason:ui("‘꽃’을 혼자 읽으면 [꼳]이지만, 조사 ‘이’가 붙으면 원래 받침 ㅊ이 다음 음절로 이어져 [치]가 돼요.", "On its own, 꽃 is pronounced [꼳]. Before the particle 이, the original ㅊ links to the next vowel, producing [치]."),
+        tip:ui("‘꽃’의 첫소리 ㄲ은 그대로예요. 뒤의 [치]에서 숨이 살짝 나오는지 느껴 보세요.", "Keep the initial ㄲ of 꽃. Feel the small release of air in [치].") },
       { spelling:'웃어요', reading:'우서요', pieces:'웃- + -어요', audio:'study/audio/liaison-smile.wav',
-        sentence:'동생이 활짝 웃어요.', meaning:'My younger sibling smiles brightly.', sentenceAudio:'smile',
-        reason:'어미 ‘-어요’가 모음으로 시작해서 ‘웃’의 받침 ㅅ을 다음 음절에서 발음해요. ‘어’가 [서]로 들려요.',
-        tip:'‘웃다’의 받침은 ㅅ 하나예요. [우] 다음에 힘을 주지 않고 [서요]를 붙여 보세요.' },
+        gloss:'smile / smiles', sentence:'동생이 활짝 웃어요.', meaning:'My younger sibling smiles brightly.', sentenceAudio:'smile',
+        reason:ui("어미 ‘-어요’가 모음으로 시작해서 ‘웃’의 받침 ㅅ을 다음 음절에서 발음해요. ‘어’가 [서]로 들려요.", "The ending -어요 starts with a vowel, so the final ㅅ of 웃 moves to the following syllable. 어 sounds like [서]."),
+        tip:ui("‘웃다’의 받침은 ㅅ 하나예요. [우] 다음에 힘을 주지 않고 [서요]를 붙여 보세요.", "The stem of 웃다 ends in a single ㅅ. Link [서요] to [우] with a plain ㅅ sound.") },
       { spelling:'갔어요', reading:'가써요', pieces:'갔- + -어요', audio:'study/audio/liaison-went.wav',
-        sentence:'어제 시장에 갔어요.', meaning:'I went to the market yesterday.', sentenceAudio:'went',
-        reason:'‘갔’의 받침은 ㅆ이에요. 뒤에 모음으로 시작하는 ‘-어요’가 붙으면 그 ㅆ이 다음 음절의 첫소리로 이어져 [써]가 돼요.',
-        tip:'‘웃어요 [우서요]’의 [서]와 ‘갔어요 [가써요]’의 [써]를 번갈아 들어 보세요.' },
+        gloss:'went', sentence:'어제 시장에 갔어요.', meaning:'I went to the market yesterday.', sentenceAudio:'went',
+        reason:ui("‘갔’의 받침은 ㅆ이에요. 뒤에 모음으로 시작하는 ‘-어요’가 붙으면 그 ㅆ이 다음 음절의 첫소리로 이어져 [써]가 돼요.", "Before the vowel-initial ending -어요, the final ㅆ of 갔 links to the next syllable, producing [써]."),
+        tip:ui("‘웃어요 [우서요]’의 [서]와 ‘갔어요 [가써요]’의 [써]를 번갈아 들어 보세요.", "Compare plain [서] in 웃어요 [우서요] with tense [써] in 갔어요 [가써요].") },
       { spelling:'먹다', reading:'먹따', pieces:'먹- + -다', audio:'study/audio/liaison-dictionary.wav',
-        sentence:'‘먹다’는 사전에 나오는 말이에요.', meaning:'“To eat” is the dictionary form.', sentenceAudio:'dictionary',
-        reason:'이번에는 뒤 음절이 자음 ㄷ으로 시작해요. 받침 ㄱ은 ‘먹’에 남고, 그 뒤의 ㄷ이 된소리 [ㄸ]로 바뀌어요. 이 현상을 된소리되기라고 해요.',
-        tip:'‘먹어요’에서는 ㄱ이 다음 음절로 이어지고, ‘먹다’에서는 뒤의 ㄷ 소리가 바뀌어요. 두 예문을 번갈아 들어 보세요.' }
+        gloss:'to eat (dictionary form)', sentence:'‘먹다’는 사전에 나오는 말이에요.', meaning:'“To eat” is the dictionary form.', sentenceAudio:'dictionary',
+        reason:ui("이번에는 뒤 음절이 자음 ㄷ으로 시작해요. 받침 ㄱ은 ‘먹’에 남고, 그 뒤의 ㄷ이 된소리 [ㄸ]로 바뀌어요. 이 현상을 된소리되기라고 해요.", "The next syllable starts with ㄷ. Final ㄱ stays in 먹 and the following ㄷ becomes tense [ㄸ]. This sound change is called tensification."),
+        tip:ui("‘먹어요’에서는 ㄱ이 다음 음절로 이어지고, ‘먹다’에서는 뒤의 ㄷ 소리가 바뀌어요. 두 예문을 번갈아 들어 보세요.", "In 먹어요, ㄱ links to the next syllable. In 먹다, the following ㄷ changes sound. Listen to both examples.") }
     ];
     panel.innerHTML = `
-      <div class="study-intro"><h2>받침은 언제 다음 음절로 이어질까요?</h2>
-        <p>받침 소리가 뒤 음절의 첫소리로 이어지는 것을 <b>연음</b>이라고 해요. 여기서는 홑받침이나 쌍받침 뒤에 모음으로 시작하는 조사나 어미가 붙는 예를 들어 봐요.</p></div>
-      <div class="study-nav" role="group" aria-label="비교할 낱말">
+      <div class="study-intro"><h2>${ui("받침은 언제 다음 음절로 이어질까요?", "When does a final consonant link to the next syllable?")}</h2>
+        <p>${ui("받침 소리가 뒤 음절의 첫소리로 이어지는 것을 <b>연음</b>이라고 해요. 여기서는 홑받침이나 쌍받침 뒤에 모음으로 시작하는 조사나 어미가 붙는 예를 들어 봐요.", "In <b>liaison</b> (연음), a final consonant is pronounced at the start of the next syllable. Listen to what happens when a vowel-initial particle or ending follows a single or doubled final consonant.")}</p></div>
+      <div class="study-nav" role="group" aria-label="${ui("비교할 낱말", "Words to compare")}">
         ${examples.map((item,index)=>`<button type="button" data-example="${index}">${item.spelling}</button>`).join('')}
       </div>
-      <section class="panel guide-unit" aria-label="표기와 발음"><div id="liaison-example" aria-live="polite"></div>
-        <button type="button" class="secondary" id="hear-example">▷ 발음 듣기</button>
-        <div class="liaison-sentence"><h3>문장에서 듣기</h3><p id="liaison-line"></p><p lang="en" class="muted" id="liaison-meaning"></p>
-          <button type="button" class="secondary" id="hear-sentence">▷ 문장 듣기</button></div>
+      <section class="panel guide-unit" aria-label="${ui("표기와 발음", "Spelling and pronunciation")}"><div id="liaison-example" aria-live="polite"></div>
+        <button type="button" class="secondary" id="hear-example">${ui("▷ 발음 듣기", "▷ Listen to the pronunciation")}</button>
+        <div class="liaison-sentence"><h3>${ui("문장에서 듣기", "Listen in a sentence")}</h3><p id="liaison-line" lang="ko"></p><p lang="en" class="muted" id="liaison-meaning"></p>
+          <button type="button" class="secondary" id="hear-sentence">${ui("▷ 문장 듣기", "▷ Listen to the sentence")}</button></div>
       </section>
-      <section class="panel guide-unit"><h3>듣고 표기 고르기</h3>
-        <p>음식 이름과 조사를 이어서 읽은 소리예요. 듣고 나서 글로 쓸 때 알맞은 표기를 골라 보세요.</p>
-        <button type="button" class="secondary" data-audio="study/audio/liaison-rice.wav">▷ 두 음절 듣기</button>
-        <div class="token-list" role="group" aria-label="표기 선택"><button type="button" data-answer="sound">바블</button><button type="button" data-answer="spelling">밥을</button></div>
+      <section class="panel guide-unit"><h3>${ui("듣고 표기 고르기", "Listen and choose the spelling")}</h3>
+        <p>${ui("음식 이름과 조사를 이어서 읽은 소리예요. 듣고 나서 글로 쓸 때 알맞은 표기를 골라 보세요.", "You will hear a food word followed by a particle. Listen, then choose its written form.")}</p>
+        <button type="button" class="secondary" data-audio="study/audio/liaison-rice.wav">${ui("▷ 두 음절 듣기", "▷ Listen to both syllables")}</button>
+        <div class="token-list" role="group" aria-label="${ui("표기 선택", "Choose the written form")}"><button type="button" data-answer="sound">바블</button><button type="button" data-answer="spelling">밥을</button></div>
         <p role="status" id="liaison-result"></p>
       </section>
-      <p><a class="back" href="#guide/grammar/time">‘때’의 뜻과 띄어쓰기 →</a></p>
-      <small>발음 기준 · <a href="https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&amp;qna_seq=323814" target="_blank" rel="noopener">국립국어원 표준 발음법 제13항·제23항</a></small>`;
+      <p><a class="back" href="#guide/grammar/time">${ui("‘때’의 뜻과 띄어쓰기 →", "How to use and space 때")}</a></p>
+      <small>${ui("발음 기준 · ", "Pronunciation reference: ")}<a href="https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&amp;qna_seq=323814" target="_blank" rel="noopener">${ui("국립국어원 표준 발음법 제13항·제23항", "National Institute of Korean Language, Standard Pronunciation Rules, Articles 13 and 23")}</a></small>`;
     const buttons=panel.querySelectorAll('[data-example]');
     function select(index) {
       stop();
       const item=examples[index];
       panel.querySelector('#liaison-example').innerHTML = `
-        <dl class="liaison-pair"><div><dt>쓰는 글자</dt><dd>${item.spelling}</dd></div>
-          <div><dt>실제 발음</dt><dd>[${item.reading}]</dd></div></dl>
-        <p><b>${item.pieces}</b></p><p>${item.reason}</p><p class="study-note">${item.tip}</p>`;
+        <dl class="liaison-pair"><div><dt>${ui("쓰는 글자", "Spelling")}</dt><dd lang="ko">${item.spelling}</dd></div>
+          <div><dt>${ui("실제 발음", "Pronunciation")}</dt><dd lang="ko">[${item.reading}]</dd></div></dl>
+        <p><b lang="ko">${item.pieces}</b>${LingoUI.en?` <span lang="en">· ${item.gloss}</span>`:""}</p><p>${item.reason}</p><p class="study-note">${item.tip}</p>`;
       panel.querySelector('#hear-example').onclick=()=>listen(item.audio);
       panel.querySelector('#liaison-line').textContent=item.sentence;
       panel.querySelector('#liaison-meaning').textContent=item.meaning;
@@ -151,31 +151,36 @@ const Guide = (() => {
     panel.querySelectorAll('[data-answer]').forEach(button=>button.onclick=()=>{
       const correct=button.dataset.answer==='spelling';
       panel.querySelector('#liaison-result').textContent=correct
-        ? '맞아요. ‘밥’에 조사 ‘을’이 붙어요. 받침 ㅂ이 이어져 [바블]로 읽고, 글로는 ‘밥을’이라고 써요.'
-        : '‘바블’은 들리는 소리예요. 음식 이름 ‘밥’에 조사 ‘을’을 붙인 표기를 골라 보세요.';
+        ? ui("맞아요. ‘밥’에 조사 ‘을’이 붙어요. 받침 ㅂ이 이어져 [바블]로 읽고, 글로는 ‘밥을’이라고 써요.", "Correct. 밥 means rice. When the particle 을 follows it, ㅂ links to the next syllable. Write 밥을 and pronounce it [바블].")
+        : ui("‘바블’은 들리는 소리예요. 음식 이름 ‘밥’에 조사 ‘을’을 붙인 표기를 골라 보세요.", "[바블] is the sound you hear. Choose the spelling that joins 밥 (rice) and the particle 을.");
       panel.querySelectorAll('[data-answer]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
     });
   }
   const places=[
-    ['tip','ㄷ · ㄸ · ㅌ','혀끝과 윗잇몸','혀끝을 윗앞니 바로 뒤의 도톰한 잇몸에 댔다 떼세요. ㄷ·ㄸ·ㅌ 모두 이 부근에서 시작해요.',['다','따','타']],
-    ['back','ㄱ · ㄲ · ㅋ','혀 뒤와 여린입천장','혀끝은 아래에 두고 혀 뒷부분을 올려 입천장 뒤쪽의 부드러운 부분에 댔다 떼세요.',['가','까','카']],
-    ['front','ㅈ · ㅉ · ㅊ','혀 앞과 센입천장','혀 앞부분으로 단단한 입천장의 앞쪽을 잠깐 막았다가 좁게 열어요. 막혔던 공기가 틈으로 나가요.',['자','짜','차']],
-    ['slit','ㅅ · ㅆ','윗잇몸 가까이 좁은 틈','혀 앞부분을 윗잇몸 가까이 올리되 공기가 지나갈 좁은 틈을 남겨요. ㄷ처럼 완전히 막지 않아요.',['사','싸']],
-    ['lips','ㅂ · ㅃ · ㅍ','두 입술','그림의 두 점은 윗입술과 아랫입술이에요. 두 입술을 붙였다 떼세요. 혀가 입천장에 닿을 필요는 없어요.',['바','빠','파']],
-    ['glottis','ㅎ','목 안의 성문','성문은 두 성대 사이의 틈이에요. ‘하’의 첫소리는 목 안에서 숨이 지나가며 나요. 혀가 닿는 자리는 없어요.',['하']]
+    ['tip','ㄷ · ㄸ · ㅌ',ui("혀끝과 윗잇몸", "Tongue tip and gum ridge"),ui("혀끝을 윗앞니 바로 뒤의 도톰한 잇몸에 댔다 떼세요. ㄷ·ㄸ·ㅌ 모두 이 부근에서 시작해요.", "Touch the ridge just behind the upper front teeth with your tongue tip, then release it. ㄷ, ㄸ and ㅌ all start around this point."),['다','따','타']],
+    ['back','ㄱ · ㄲ · ㅋ',ui("혀 뒤와 여린입천장", "Back of the tongue and soft palate"),ui("혀끝은 아래에 두고 혀 뒷부분을 올려 입천장 뒤쪽의 부드러운 부분에 댔다 떼세요.", "Keep the tongue tip down. Raise the back of your tongue to touch the soft part at the back of the roof of your mouth, then release."),['가','까','카']],
+    ['front','ㅈ · ㅉ · ㅊ',ui("혀 앞과 센입천장", "Front of the tongue and hard palate"),ui("혀 앞부분으로 단단한 입천장의 앞쪽을 잠깐 막았다가 좁게 열어요. 막혔던 공기가 틈으로 나가요.", "Raise the front of the tongue to briefly block the airflow near the front of the hard palate. Release it into a narrow opening and let the air pass through."),['자','짜','차']],
+    ['slit','ㅅ · ㅆ',ui("윗잇몸 가까이 좁은 틈", "Narrow gap near the gum ridge"),ui("혀 앞부분을 윗잇몸 가까이 올리되 공기가 지나갈 좁은 틈을 남겨요. ㄷ처럼 완전히 막지 않아요.", "Raise the front of the tongue near the gum ridge. Leave a narrow gap for air to flow through. For ㄷ, you close that gap."),['사','싸']],
+    ['lips','ㅂ · ㅃ · ㅍ',ui("두 입술", "Both lips"),ui("그림의 두 점은 윗입술과 아랫입술이에요. 두 입술을 붙였다 떼세요. 혀가 입천장에 닿을 필요는 없어요.", "The two dots mark the upper and lower lips. Press your lips together, then open them. The tongue can rest away from the roof of the mouth."),['바','빠','파']],
+    ['glottis','ㅎ',ui("목 안의 성문", "Glottis"),ui("성문은 두 성대 사이의 틈이에요. ‘하’의 첫소리는 목 안에서 숨이 지나가며 나요. 혀가 닿는 자리는 없어요.", "The glottis is the space between the vocal folds. The first sound of 하 comes from air passing through it. The tongue makes no contact."),['하']]
   ];
-  function mouth(panel) {
-    panel.innerHTML=`<div class="study-intro"><h2>발음할 때 혀는 어디에 닿을까요?</h2><p>얼굴을 옆에서 본 단면이에요. 초록 표시는 조음 위치, 진한 분홍 윤곽은 혀가 올라가는 모양이에요.</p></div>
-      <div class="study-nav">${places.map(([id,chars])=>`<button data-place="${id}">${chars}</button>`).join('')}</div>
-      <div class="mouth-grid panel"><figure><img id="mouth-img" alt=""><figcaption>왼쪽이 입술, 오른쪽이 목이에요. 대표 발음 자세를 단순화한 도해입니다.</figcaption></figure><div id="mouth-explain"></div></div>
-      <small class="art-credit">단면 원도: Ish shwar · Rohieb, <a href="https://commons.wikimedia.org/wiki/File:Places_of_articulation.svg" target="_blank" rel="noopener">Places of articulation</a>. 한국어 표기·혀 윤곽·접촉점 추가. 수정 도해 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</small>`;
+  function mouth(panel,initial) {
+    panel.innerHTML=`<div class="study-intro"><h2>${ui("발음할 때 혀는 어디에 닿을까요?", "Where does the tongue touch?")}</h2><p>${ui("얼굴을 옆에서 본 단면이에요. 초록 표시는 조음 위치, 진한 분홍 윤곽은 혀가 올라가는 모양이에요.", "This is a side view of the mouth and throat. Green marks the place of articulation. The dark pink outline shows how the tongue moves.")}</p></div>
+      <div class="study-nav" role="group" aria-label="${ui('발음 위치 선택','Articulation positions')}">${places.map(([id,chars,name])=>`<button type="button" data-place="${id}" aria-label="${chars} · ${name}"><span lang="ko">${chars}</span></button>`).join('')}</div>
+      <div class="mouth-grid panel"><figure><img id="mouth-img" alt=""><figcaption>${ui("왼쪽이 입술, 오른쪽이 목이에요. 대표 발음 자세를 단순화한 도해입니다.", "The lips are on the left and the throat is on the right. The diagram simplifies a typical position for each group of sounds.")}</figcaption></figure><div id="mouth-explain"></div></div>
+      <small class="art-credit">${ui("단면 원도: ", "Original cross-section: ")}Ish shwar · Rohieb, <a href="https://commons.wikimedia.org/wiki/File:Places_of_articulation.svg" target="_blank" rel="noopener">Places of articulation</a>.${ui(" 한국어 표기·혀 윤곽·접촉점 추가. 수정 도해 ", " Labels, tongue outlines and contact points added. Adaptation licensed under ")}<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</small>`;
     function show(id) {
       stop(); const [,chars,name,tip,words]=places.find(row=>row[0]===id);
-      const img=panel.querySelector('#mouth-img');img.src=asset('hangul/'+id+'.svg');img.alt=chars+' 발음 단면도. '+tip;
+      const img=panel.querySelector('#mouth-img');img.src=asset('hangul/'+id+ui('.svg','-en.svg'));img.alt=chars+ui(' 발음 단면도. ',' articulation diagram. ')+tip;
       const area=panel.querySelector('#mouth-explain');area.innerHTML=`<small>${chars}</small><h3>${name}</h3><p>${tip}</p>${soundButtons(words)}`;wire(area);
       panel.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.place===id));
     }
-    panel.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>show(b.dataset.place));show('tip');
+    panel.querySelectorAll('[data-place]').forEach(button=>button.onclick=()=>{
+      const id=button.dataset.place;
+      history.replaceState(null,'','#guide/mouth/'+id);
+      show(id);
+    });
+    show(places.some(([id])=>id===initial)?initial:'tip');
   }
   const entries={
     particles:['을 / 를','객실을 예약해요.','I book a room.',[['객실','명사 · 예약하는 대상이에요.'],['을','목적격 조사 · 받침이 있는 ‘객실’ 뒤에는 을을 써요.'],['예약해요','행동을 공손하게 말해요.']],'자리를 예약해요. ‘자리’는 받침이 없어 를을 써요.'],
@@ -224,69 +229,75 @@ const Guide = (() => {
     together:{examples:[['친구하고 이야기해요.','I talk with a friend.'],['사과와 배를 샀어요.','I bought apples and pears.'],['동생과 산책해요.','I take a walk with my younger sibling.']],question:'받침 있는 동생 뒤에 붙이면?',choices:['동생와','동생과'],answer:1,why:'받침이 있는 명사 뒤에는 과, 받침 없는 명사 뒤에는 와를 써요.'}
   };
   function grammar(panel,initial) {
-    panel.innerHTML=`<div class="study-intro"><h2>문장을 눌러 뜻을 풀어보세요</h2></div><div class="study-nav">${Object.entries(entries).map(([key,row])=>`<button data-entry="${key}">${row[0]}</button>`).join('')}</div><div id="tokens" class="panel guide-unit"></div>`;
+    panel.innerHTML=`<div class="study-intro"><h2>${ui("문장을 눌러 뜻을 풀어보세요", "Explore how a Korean sentence works")}</h2></div><div class="study-nav">${Object.entries(entries).map(([key,row])=>`<button data-entry="${key}"><span lang="ko">${row[0]}</span>${LingoUI.en?`<small class="guide-tab-gloss" lang="en">${EnglishGuide.grammar[key].label}</small>`:""}</button>`).join('')}</div><div id="tokens" class="panel guide-unit"></div>`;
     function show(key) {
+      const english = EnglishGuide.grammar[key];
       const [,example,en,parts,contrast]=entries[key];const area=panel.querySelector('#tokens');
-      area.innerHTML=`<h3>${example}</h3><p lang="en" class="muted">${en}</p><div class="token-list">${parts.map(([word],i)=>`<button data-token="${i}">${word}</button>`).join('')}</div><p aria-live="polite" class="study-note"></p><p>${contrast}</p>`;
-      const select=i=>{area.querySelector('.study-note').textContent=parts[i][1];area.querySelectorAll('[data-token]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.token)===i));};
+      area.innerHTML=`<h3 lang="ko">${example}</h3><p lang="en" class="muted">${ui(en,english.translation||en)}</p><div class="token-list">${parts.map(([word],i)=>`<button data-token="${i}" lang="ko">${word}</button>`).join('')}</div><p aria-live="polite" class="study-note"></p><p>${ui(contrast,english.contrast)}</p>`;
+      const select=i=>{area.querySelector('.study-note').textContent=ui(parts[i][1],english.parts[i]);area.querySelectorAll('[data-token]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.token)===i));};
       if (['past','time','until'].includes(key)) {
         const related=document.createElement('a');
-        related.href='#guide/liaison'; related.textContent='‘했을 때’의 발음 듣기 →'; area.append(related);
+        related.href='#guide/liaison'; related.textContent=ui("‘했을 때’의 발음 듣기 →", "Hear how 했을 때 is pronounced"); area.append(related);
       }
       if (key === 'topic') {
         const related=document.createElement('a');
-        related.href='#guide/pronouns'; related.textContent='‘나’와 ‘너’를 말할 때와 생략할 때 →'; area.append(related);
+        related.href='#guide/pronouns'; related.textContent=ui("‘나’와 ‘너’를 말할 때와 생략할 때 →", "When to say and omit I and you"); area.append(related);
       }
       area.querySelectorAll('[data-token]').forEach(b=>b.onclick=()=>select(Number(b.dataset.token)));select(0);
       const practice=grammarPractice[key];
       if(practice){
         const more=document.createElement('section');more.className='grammar-more';
-        more.innerHTML='<h4>예문으로 넓히기</h4>'+practice.examples.map(([ko,en])=>`<p><b>${ko}</b><br><span class="muted" lang="en">${en}</span></p>`).join('');
-        area.append(more);addCheck(more,practice);
+        more.innerHTML='<h4>'+ui('예문으로 넓히기','More examples')+'</h4>'+practice.examples.map(([ko,en])=>`<p><b lang="ko">${ko}</b><br><span class="muted" lang="en">${en}</span></p>`).join('');
+        area.append(more);addCheck(more,practice,english);
       }
       panel.querySelectorAll('[data-entry]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.entry===key));
     }
-    panel.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>show(b.dataset.entry));show(Object.hasOwn(entries,initial)?initial:'topic');
+    panel.querySelectorAll('[data-entry]').forEach(button=>button.onclick=()=>{
+      const key=button.dataset.entry;
+      history.replaceState(null,'','#guide/grammar/'+key);
+      show(key);
+    });
+    show(Object.hasOwn(entries,initial)?initial:'topic');
   }
   function register(panel) {
-    const voices=[['친한 친구','어제 예약했어.','casual','반말 · 과거의 뜻은 ‘했’이, 친근한 말투는 말끝 ‘-어’가 나타내요.'],['처음 만난 사람','어제 예약했어요.','polite','해요체 · 말끝을 ‘-어요’로 바꾸면 듣는 사람에게 공손한 느낌을 줘요.'],['격식을 갖춘 자리','어제 예약했습니다.','formal','하십시오체 · 같은 행동을 격식을 갖춰 전할 때 ‘-습니다’를 쓸 수 있어요.']];
-    panel.innerHTML=`<div class="study-intro"><h2>누구에게 말하고 있나요?</h2><p>같은 뜻도 듣는 사람과의 관계, 상황에 맞춰 말끝을 고를 수 있어요.</p></div><div class="study-grid">${voices.map(([person,line,id,why])=>`<article class="panel"><small>${person}</small><h3>${line}</h3><p>${why}</p><button data-audio="study/audio/${id}.wav">▷ 듣기</button></article>`).join('')}</div>
-      <article class="panel guide-unit"><h3>말을 듣는 사람과 행동하는 사람</h3><p>“선생님이 오셨어요.”에서 <b>-시-</b>는 오는 사람인 선생님을 높여요. ‘오시었어요’가 ‘오셨어요’로 줄었어요. 말끝의 <b>-어요</b>는 지금 내 말을 듣는 사람에게 공손함을 나타내요.</p><button data-audio="study/audio/subject.wav">▷ 예문 듣기</button></article>
-      <form class="panel guide-unit"><h3>말투 바꿔 보기</h3><label>“어제 예약했어.”를 해요체로 바꿔 보세요.<input required maxlength="60" class="study-input" autocomplete="off"></label><button>답 확인</button><p role="status"></p></form>`;
+    const voices=[[ui("친한 친구", "Close friend"),'어제 예약했어.','casual',ui("반말 · 과거의 뜻은 ‘했’이, 친근한 말투는 말끝 ‘-어’가 나타내요.", "Casual speech: 했 marks the past. The ending -어 suits a casual conversation.")],[ui("처음 만난 사람", "Someone you just met"),'어제 예약했어요.','polite',ui("해요체 · 말끝을 ‘-어요’로 바꾸면 듣는 사람에게 공손한 느낌을 줘요.", "Everyday polite speech: Using -어요 makes the sentence polite to the listener.")],[ui("격식을 갖춘 자리", "Formal setting"),'어제 예약했습니다.','formal',ui("하십시오체 · 같은 행동을 격식을 갖춰 전할 때 ‘-습니다’를 쓸 수 있어요.", "Formal polite speech: Use -습니다 to report the same action in a formal setting.")]];
+    panel.innerHTML=`<div class="study-intro"><h2>${ui("누구에게 말하고 있나요?", "Who are you speaking to?")}</h2><p>${ui("같은 뜻도 듣는 사람과의 관계, 상황에 맞춰 말끝을 고를 수 있어요.", "The sentence can mean the same thing in each example. Choose the ending that fits your relationship with the listener and the situation.")}</p></div><div class="study-grid">${voices.map(([person,line,id,why])=>`<article class="panel"><small>${person}</small><h3 lang="ko">${line}</h3>${LingoUI.en?'<p class="muted" lang="en">I made a reservation yesterday.</p>':''}<p>${why}</p><button data-audio="study/audio/${id}.wav">${ui("▷ 듣기", "▷ Listen")}</button></article>`).join('')}</div>
+      <article class="panel guide-unit"><h3>${ui("말을 듣는 사람과 행동하는 사람", "Respect for the listener and the person acting")}</h3><p>${ui("“선생님이 오셨어요.”에서 <b>-시-</b>는 오는 사람인 선생님을 높여요. ‘오시었어요’가 ‘오셨어요’로 줄었어요. 말끝의 <b>-어요</b>는 지금 내 말을 듣는 사람에게 공손함을 나타내요.", "In <b lang='ko'>선생님이 오셨어요.</b> (The teacher came), <b>-시-</b> shows respect for the teacher, who did the action. 오시었어요 contracts to 오셨어요. The polite ending <b>-어요</b> shows respect to the listener.")}</p><button data-audio="study/audio/subject.wav">${ui("▷ 예문 듣기", "▷ Listen to the example")}</button></article>
+      <form class="panel guide-unit"><h3>${ui("말투 바꿔 보기", "Practice changing the speech level")}</h3><label>${ui("“어제 예약했어.”를 해요체로 바꿔 보세요.", "Change 어제 예약했어. (I made a reservation yesterday.) to everyday polite speech.")}<input required maxlength="60" class="study-input" autocomplete="off"></label><button>${ui("답 확인", "Check answer")}</button><p role="status"></p></form>`;
     wire(panel);const form=panel.querySelector('form');form.onsubmit=e=>{e.preventDefault();const ans=form.querySelector('input').value.trim().replace(/[.!?。]+$/,'').replace(/\s+/g,' ');
-      form.querySelector('[role=status]').textContent=ans==='어제 예약했어요'?'맞아요. 과거의 뜻은 그대로 두고 말끝을 공손하게 바꿨어요.':'연습 답안은 “어제 예약했어요.”예요. ‘예약했어’의 말끝을 ‘예약했어요’로 바꿔 보세요.';};
+      form.querySelector('[role=status]').textContent=ans==='어제 예약했어요'?ui("맞아요. 과거의 뜻은 그대로 두고 말끝을 공손하게 바꿨어요.", "Correct. The sentence still refers to the past, and the new ending is polite."):ui("연습 답안은 “어제 예약했어요.”예요. ‘예약했어’의 말끝을 ‘예약했어요’로 바꿔 보세요.", "Try 어제 예약했어요. (I made a reservation yesterday.) Change the ending of 예약했어 to 예약했어요.");};
   }
   function loan(panel) {
-    const words=[['스테이크','steak','한국어에서는 스 · 테 · 이 · 크 네 음절로 읽어요. 영어의 첫 자음 묶음 /st/와 끝 /k/를 그대로 붙여 읽는 습관 때문에 한국어 모음을 생략하기 쉬워요.','스테이크를 주문할게요.','steak'],['노트북','laptop','한국어의 ‘노트북’은 흔히 휴대용 컴퓨터를 가리켜요. 영어 notebook의 공책이라는 뜻만 떠올리면 헷갈릴 수 있어요.','제 노트북으로 공부해요.','notebook'],['서비스','on the house','식당에서 “이건 서비스예요”라고 하면 무료로 더 준다는 뜻일 수 있어요. 상황에 따라 고객 응대나 용역을 뜻할 때도 있어요.','이 음료는 서비스예요.','service']];
-    panel.innerHTML=`<div class="study-intro"><h2>영어에서 온 말, 한국어에서 쓰는 뜻</h2><p>‘스테이크’처럼 빌려 온 말은 외래어예요. 영어와 뜻이나 쓰임이 달라진 표현을 흔히 ‘콩글리시’라고도 해요.</p></div>${words.map(([word,en,why,line,id])=>`<article class="panel guide-unit"><small lang="en">${en}</small><h3>${word}</h3><p>${why}</p><p class="study-note">${line}</p><button data-audio="study/audio/${id}.wav">▷ 단어 듣기</button></article>`).join('')}<a href="#course/hotel-booking" class="back">두 문장 수업으로 →</a>`;wire(panel);
+    const words=[['스테이크','steak',ui("한국어에서는 스 · 테 · 이 · 크 네 음절로 읽어요. 영어의 첫 자음 묶음 /st/와 끝 /k/를 그대로 붙여 읽는 습관 때문에 한국어 모음을 생략하기 쉬워요.", "Say it in four Korean syllables: 스 · 테 · 이 · 크 (seu-te-i-keu). If you use the English /st/ cluster or final /k/, it is easy to drop the Korean vowels."),'스테이크를 주문할게요.','steak','I’ll order the steak.'],['노트북','laptop',ui("한국어의 ‘노트북’은 흔히 휴대용 컴퓨터를 가리켜요. 영어 notebook의 공책이라는 뜻만 떠올리면 헷갈릴 수 있어요.", "In everyday Korean, 노트북 usually means a laptop. A paper notebook is a 공책."),'제 노트북으로 공부해요.','notebook','I study on my laptop.'],['서비스','on the house',ui("식당에서 “이건 서비스예요”라고 하면 무료로 더 준다는 뜻일 수 있어요. 상황에 따라 고객 응대나 용역을 뜻할 때도 있어요.", "At a restaurant, 이건 서비스예요 can mean “This is on the house.” In another context, 서비스 can mean customer service or paid work."),'이 음료는 서비스예요.','service','This drink is on the house.']];
+    panel.innerHTML=`<div class="study-intro"><h2>${ui("영어에서 온 말, 한국어에서 쓰는 뜻", "Words borrowed from English and how they are used in Korean")}</h2><p>${ui("‘스테이크’처럼 빌려 온 말은 외래어예요. 영어와 뜻이나 쓰임이 달라진 표현을 흔히 ‘콩글리시’라고도 해요.", "A word borrowed into Korean, such as 스테이크 (steak), is a loanword. English-derived expressions whose meaning or use has changed in Korean are often called Konglish.")}</p></div>${words.map(([word,en,why,line,id,gloss])=>`<article class="panel guide-unit"><small lang="en">${en}</small><h3>${word}</h3><p>${why}</p><p class="study-note"><span lang="ko">${line}</span>${LingoUI.en?`<br><span lang="en">${gloss}</span>`:''}</p><button data-audio="study/audio/${id}.wav">${ui("▷ 단어 듣기", "▷ Listen to the word")}</button></article>`).join('')}<a href="#course/hotel-booking" class="back">${ui("두 문장 수업으로 →", "Go to the two-sentence lesson")}</a>`;wire(panel);
   }
   function songs(panel) {
-    const tracks=[['원숭이 엉덩이는 빨개','키즈퐁당 · 베리퐁당','AVsdgTitM8Y','색깔을 나타내는 ‘빨개’를 들어보세요.','“사과가 빨개.” → “사과가 빨개요.” 듣는 사람에게 공손하게 말하면 ‘요’가 더해져 노래할 때 음절 수도 달라져요.'],['두껍아 두껍아','로티프렌즈','kyOjHIMAZXM','누군가를 부르는 말에 귀를 기울여 보세요.','받침 있는 이름 뒤에는 “민준아”, 받침 없는 이름 뒤에는 “지우야”처럼 ‘아/야’를 붙여 부를 수 있어요.']];
-    panel.innerHTML=`<div class="study-intro"><h2>동요로 말맛 익히기</h2><p>한 곡을 고르고 핵심 표현을 들어본 뒤, 같은 표현으로 내 문장을 만들어 보세요.</p></div><div class="study-nav">${tracks.map(([name],i)=>`<button data-song="${i}">${name}</button>`).join('')}</div><section class="panel guide-unit" id="song-box"></section>`;
+    const tracks=[['원숭이 엉덩이는 빨개','키즈퐁당 · 베리퐁당','AVsdgTitM8Y',ui("색깔을 나타내는 ‘빨개’를 들어보세요.", "Listen for 빨개, which means “is red.”"),ui("“사과가 빨개.” → “사과가 빨개요.” 듣는 사람에게 공손하게 말하면 ‘요’가 더해져 노래할 때 음절 수도 달라져요.", "Both sentences mean “The apple is red.” 사과가 빨개 is casual. 사과가 빨개요 adds 요 for polite speech and adds a beat when sung."),'The monkey’s bottom is red'],['두껍아 두껍아','로티프렌즈','kyOjHIMAZXM',ui("누군가를 부르는 말에 귀를 기울여 보세요.", "Listen to how the singer calls to someone."),ui("받침 있는 이름 뒤에는 “민준아”, 받침 없는 이름 뒤에는 “지우야”처럼 ‘아/야’를 붙여 부를 수 있어요.", "Attach 아 to a name ending in a consonant, as in 민준아 (calling Minjun). Attach 야 after a vowel, as in 지우야 (calling Jiwoo)."),'Toad, toad']];
+    panel.innerHTML=`<div class="study-intro"><h2>${ui("동요로 말맛 익히기", "Learn expressions through children’s songs")}</h2><p>${ui("한 곡을 고르고 핵심 표현을 들어본 뒤, 같은 표현으로 내 문장을 만들어 보세요.", "Choose a song, listen for the featured expression and use it to make your own sentence.")}</p></div><div class="study-nav">${tracks.map(([name,,,,,gloss],i)=>`<button data-song="${i}"><span lang="ko">${name}</span>${LingoUI.en?`<small class="guide-tab-gloss" lang="en">${gloss}</small>`:""}</button>`).join('')}</div><section class="panel guide-unit" id="song-box"></section>`;
     function show(index) {
-      const [name,artist,id,cue,lesson]=tracks[index],host=panel.querySelector('#song-box');
-      host.innerHTML=`<small>${artist}</small><h3>${name}</h3><p>${cue}</p><div id="movie"><button>▷ 동요 영상 불러오기</button></div><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube에서 원곡 열기 ↗</a></p><p class="study-note">${lesson}</p><a href="#guide/register">말투 바꾸기 연습 →</a>　<a href="#course/basic-cafe">받아쓰기 연습 →</a>`;
+      const [name,artist,id,cue,lesson,gloss]=tracks[index],host=panel.querySelector('#song-box');
+      host.innerHTML=`<small lang="ko">${artist}</small><h3 lang="ko">${name}</h3>${LingoUI.en?`<p class="muted" lang="en">${gloss}</p>`:""}<p>${cue}</p><div id="movie"><button>${ui("▷ 동요 영상 불러오기", "▷ Load the song video")}</button></div><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${ui("YouTube에서 원곡 열기 ↗", "Open the original on YouTube")}</a></p><p class="study-note">${lesson}</p><a href="#guide/register">${ui("말투 바꾸기 연습 →", "Practice speech levels")}</a>　<a href="#course/basic-cafe">${ui("받아쓰기 연습 →", "Try dictation")}</a>`;
       host.querySelector('#movie button').onclick=()=>{panel.querySelector('audio')?.pause();host.querySelector('#movie').innerHTML=`<iframe class="song-player" title="${name}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"></iframe>`;};
       panel.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.song)===index));
     }
     panel.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>show(Number(b.dataset.song)));show(0);
     const local=document.createElement('section');
-    local.className='panel guide-unit';local.innerHTML=`<small>K-Lingo 창작 반주</small><h3>가나다 한 걸음</h3>
-      <p>반주를 듣고 색이 바뀌는 줄을 따라 불러 보세요.</p>
-      <audio controls preload="metadata" aria-label="가나다 한 걸음 반주"></audio>
-      <div class="lyric-lines">${['가 나 다　한 걸음','라 마 바　두 걸음','사 아 자　손뼉 짝','차 카 타 파 하'].map(s=>`<span>${s}</span>`).join('')}</div>`;
+    local.className='panel guide-unit';local.innerHTML=`<small>${ui("K-Lingo 창작 반주", "Original K-Lingo accompaniment")}</small><h3 lang="ko">가나다 한 걸음</h3>${LingoUI.en?'<p class="muted" lang="en">One Step with Hangul</p>':""}
+      <p>${ui("반주를 듣고 색이 바뀌는 줄을 따라 불러 보세요.", "Play the accompaniment and sing along with the highlighted line.")}</p>
+      <audio controls preload="metadata" aria-label="${ui("가나다 한 걸음 반주", "Accompaniment for One Step with Hangul")}"></audio>
+      <div class="lyric-lines">${[['가 나 다　한 걸음','ga na da, one step'],['라 마 바　두 걸음','ra ma ba, two steps'],['사 아 자　손뼉 짝','sa a ja, clap your hands'],['차 카 타 파 하','cha ka ta pa ha']].map(([ko,en])=>`<span><b lang="ko">${ko}</b>${LingoUI.en?`<small class="letter-reading" lang="en">${en}</small>`:''}</span>`).join('')}</div>`;
     panel.append(local);
     const music=local.querySelector('audio');music.src=asset('study/audio/letter-song.wav');
     function line() {local.querySelectorAll('.lyric-lines span').forEach((s,i)=>s.classList.toggle('singing',!music.ended && i===Math.floor(music.currentTime/3.84)));}
     music.ontimeupdate=music.onended=line;line();
     music.onplay=()=>{const frame=panel.querySelector('#movie iframe');if(frame)show(Number(panel.querySelector('[data-song][aria-pressed=true]').dataset.song));};
   }
-  function addCheck(host,{question,choices,answer,why}) {
+  function addCheck(host,{question,choices,answer,why},english = {}) {
     const box=document.createElement('section');box.className='guide-unit';
-    box.innerHTML=`<h4>확인해 보기</h4><p>${question}</p><div class="token-list" role="group" aria-label="연습 답 선택">${choices.map((text,i)=>`<button type="button" data-check-choice="${i}" aria-pressed="false">${text}</button>`).join('')}</div><p role="status"></p>`;
+    box.innerHTML=`<h4>${ui("확인해 보기", "Check your understanding")}</h4><p>${ui(question,english.question||question)}</p><div class="token-list" role="group" aria-label="${ui("연습 답 선택", "Choose an answer")}">${choices.map((text,i)=>`<button type="button" data-check-choice="${i}" aria-pressed="false">${ui(text,english.choices?.[i]||text)}</button>`).join('')}</div><p role="status"></p>`;
     box.querySelectorAll('[data-check-choice]').forEach(button=>button.onclick=()=>{
       box.querySelectorAll('[data-check-choice]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-      box.querySelector('[role=status]').textContent=(Number(button.dataset.checkChoice)===answer?'맞아요. ':'다시 살펴보세요. ')+why;
+      box.querySelector('[role=status]').textContent=(Number(button.dataset.checkChoice)===answer?ui("맞아요. ", "Correct. "):ui("다시 살펴보세요. ", "Take another look. "))+ui(why,english.why||why);
     });host.append(box);
   }
   function enrich(panel,section) {
@@ -314,7 +325,7 @@ const Guide = (() => {
         ['입술 · 치아 · 잇몸','입술은 ㅂ·ㅁ처럼 입 앞을 막는 데 쓰여요. ㄷ·ㄴ의 혀끝은 치아를 세게 누르기보다 윗앞니 뒤 잇몸 부근에 닿아요.','Lips and the gum ridge are different contact points.'],
         ['센입천장 · 여린입천장','입천장 앞의 단단한 부분과 뒤의 부드러운 부분을 구별해요. ㄱ·ㅋ는 혀 뒤쪽을 여린입천장에 가까이 올려 만들어요.','Velar sounds use the back of the tongue.'],
         ['입과 코의 공기 길','마·나·앙을 말하면 코의 울림을 느낄 수 있어요. 모음이 달라지면 입 벌림과 혀의 높이도 함께 바뀌어요.','For nasal consonants, air passes through the nose.']
-      ],check:{question:'ㅂ·ㅃ·ㅍ을 시작할 때 주로 닿는 곳은?',choices:['두 입술','혀 뒤와 목젖'],answer:0,why:'두 입술을 붙여 공기를 막았다가 떼는 소리예요.'}},
+      ],check:{question:'ㅂ·ㅃ·ㅍ을 시작할 때 주로 닿는 곳은?',choices:[ui("두 입술", "Both lips"),'혀 뒤와 목젖'],answer:0,why:'두 입술을 붙여 공기를 막았다가 떼는 소리예요.'}},
       register:{title:'존댓말은 ‘요’만 붙이는 규칙이 아니에요',intro:'Politeness toward the listener and honorification of the subject are separate choices.',rows:[
         ['듣는 사람에게 공손하게','먹어 → 먹어요 / 가 → 가요 / 했어 → 했어요. 하지만 “먹는다요”처럼 아무 말끝에 요를 붙이지는 않아요. 해요체에 맞는 활용을 골라요.','Choose the correct polite ending, not a mechanical extra 요.'],
         ['행동하는 사람 높이기','친구가 와요 / 선생님이 오세요. 오- + -시- + -어요 → 오세요. 내가 하는 행동에는 보통 자신을 높이는 -시-를 붙이지 않아요.','-시- honors the person doing the action.'],
@@ -337,10 +348,14 @@ const Guide = (() => {
     }[section];
     if(!extra)return;
     const box=document.createElement('section');box.className='panel guide-unit guide-expansion';
-    box.innerHTML=`<h3>${extra.title}</h3><p>${extra.intro}</p>`+extra.rows.map(([title,ko,en])=>`<details><summary>${title}</summary><p>${ko}</p><p class="muted" lang="en">${en}</p></details>`).join('');
-    if(section==='liaison')box.insertAdjacentHTML('beforeend','<p class="muted">규칙 참고: <a href="https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002" target="_blank" rel="noopener">국립국어원 표준 발음법 제9·12·14·17·18·20항</a></p>');
-    if(section==='register')box.insertAdjacentHTML('beforeend','<p class="muted">뜻 참고: <a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=77102" target="_blank" rel="noopener">한국어기초사전 — 주체 높임법</a></p>');
-    panel.append(box);if(extra.check)addCheck(box,extra.check);
+    const english = EnglishGuide.expansions[section];
+    const rows = LingoUI.en
+      ? english.rows.map(([title, explanation, example, meaning])=>`<details><summary>${title}</summary><p>${explanation}</p>${example?EnglishGuide.example(example,meaning):''}</details>`)
+      : extra.rows.map(([title,ko,en])=>`<details><summary>${title}</summary><p>${ko}</p><p class="muted" lang="en">${en}</p></details>`);
+    box.innerHTML=`<h3>${ui(extra.title,english.title)}</h3><p>${ui(extra.intro,english.intro)}</p>`+rows.join('');
+    if(section==='liaison')box.insertAdjacentHTML('beforeend','<p class="muted">'+ui('규칙 참고: ','Pronunciation reference: ')+'<a href="https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002" target="_blank" rel="noopener">'+ui("국립국어원 표준 발음법 제9·12·14·17·18·20항", "National Institute of Korean Language, Standard Pronunciation Rules, Articles 9, 12, 14, 17, 18 and 20")+'</a></p>');
+    if(section==='register')box.insertAdjacentHTML('beforeend','<p class="muted">'+ui('뜻 참고: ','Definition reference: ')+'<a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=77102" target="_blank" rel="noopener">'+ui("한국어기초사전 — 주체 높임법", "Korean-English Learners’ Dictionary: subject honorification")+'</a></p>');
+    panel.append(box);if(extra.check)addCheck(box,extra.check,english);
   }
   return { page, stop, asset, listen };
 })();

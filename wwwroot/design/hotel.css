@@ -24,3 +24,34 @@ main{max-width:1200px;width:100%;padding:42px 44px 70px;margin:0 auto;min-height
 .skip-link{z-index:100}.mast .top-links a:hover{background:transparent}@media(max-width:620px){.hotel-hero-title h1{white-space:nowrap;font-size:18vw;letter-spacing:-.02em}.hotel-enter{bottom:92px}.hotel-guest{bottom:166px}.hotel-scroll{bottom:165px}}
 
 @media(max-width:620px){.hotel-hero-title h2{font-size:12px;line-height:1.7;margin-top:12px;padding:4px 12px;background:#102f4bcf;max-width:90%}}
+
+/* Keep both language choices visible in the header. */
+.language-switch {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 2px;
+  border: 1px solid #d9d2aa66;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mast .language-switch button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f7eed7;
+  font: 600 .875rem/1 system-ui, sans-serif;
+}
+.mast .language-switch button[aria-pressed="true"] {
+  background: #f0dba6;
+  color: #102f4b;
+}
+.mast .language-switch button:focus-visible { outline: 2px solid #fff9e9; outline-offset: 2px; }
+@media (max-width: 530px) {
+  .mast .mast-inner { gap: 6px; }
+  .mast .mast-actions { gap: 6px; }
+  .mast .language-switch button { min-height: 36px; padding-inline: 8px; }
+  .mast .mast-actions > .account-link, .mast .hotel-motion-toggle { display: none; }
+}
+.letter-keys button .letter-reading { display: block; font-size: .875rem; font-weight: 600; }
