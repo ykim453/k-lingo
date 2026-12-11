@@ -30,7 +30,7 @@ html=html.replace('<script src="phone/correction.js"></script>',()=>'<script>'+f
 html=html.replace('<link rel="stylesheet" href="studio.css">',()=>'<style>'+fs.readFileSync(root+'wwwroot/studio.css','utf8')+'</style>');
 for(const file of ['design/hotel.css','design/learning.css']) html=html.replace('<link rel="stylesheet" href="'+file+'">',()=>'<style>'+fs.readFileSync(root+'wwwroot/'+file,'utf8')+'</style>');
 html=html.replace('<script src="design/hotel.js"></script>',()=>'<script>'+fs.readFileSync(root+'wwwroot/design/hotel.js','utf8')+'</script>');
-for(const file of ["guest-study.js","account.js","daily-words.js","daily.js","watch.js","study/intonation.js","study/pronouns.js","study/word-order.js","studio.js"]) html=html.replace('<script src="'+file+'"></script>',()=>'<script>'+fs.readFileSync(root+'wwwroot/'+file,'utf8')+'</script>');
+for(const file of ["i18n.js","study/english-guide.js","guest-study.js","account.js","daily-words.js","daily.js","watch.js","study/intonation.js","study/pronouns.js","study/word-order.js","studio.js"]) html=html.replace('<script src="'+file+'"></script>',()=>'<script>'+fs.readFileSync(root+'wwwroot/'+file,'utf8')+'</script>');
 
 const media={};
 for(const asset of ['korean-house.svg','korean-lobby.svg'])media['design/'+asset]='data:image/svg+xml;base64,'+fs.readFileSync(root+'wwwroot/design/'+asset).toString('base64');
@@ -48,4 +48,4 @@ const adapter=fs.readFileSync(root+'Tools/offline-practice.js','utf8');
 html=html.replace('<script src="study/guide.js"></script>',()=>'<script>window.studyMedia='+JSON.stringify(media)+';\n'+guide+'</script>');
 html=html.replace('<script src="study/courses.js"></script>',()=>'<script>window.studyPreviewCourses='+fs.readFileSync(root+'Data/course.json','utf8')+';\n'+adapter+'\n'+courses+'</script>');
 
-fs.writeFileSync(path.resolve(root,'..','KLingo-preview.html'),html);
+fs.writeFileSync(process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(root,'..','KLingo-preview.html'),html);

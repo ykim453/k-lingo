@@ -15,6 +15,12 @@ const Account = (() => {
     return separator<0?hash:'#'+path;
   }
   routeHash();
+  function hashForLanguage() {
+    const hash = location.hash;
+    const purpose = hash.slice(1);
+    const token = Object.hasOwn(actionTokens,purpose) ? actionTokens[purpose] : '';
+    return token ? hash+'?token='+token : hash;
+  }
   const signalKey='klingo.account.changed.v1';
   const preview=()=>Boolean(window.phonePreview);
   const identity=()=>user?.id||'';
@@ -25,8 +31,8 @@ const Account = (() => {
   function paint() {
     document.querySelectorAll('[data-account-link]').forEach(link=>{
       link.href=preview()?'#account':user?'#account':'#login';
-      link.textContent=preview()?'체험판':user?'내 계정':'로그인';
-      link.setAttribute('aria-label',preview()?'오프라인 체험 안내':user?'내 계정 · '+user.displayName:'로그인 · 선택');
+      link.textContent=preview()?ui("체험판", "Preview"):user?ui("내 계정", "My account"):ui("로그인", "Log in");
+      link.setAttribute('aria-label',preview()?ui("오프라인 체험 안내", "About this preview"):user?ui('내 계정 · ','My account · ')+user.displayName:ui('로그인 · 선택','Log in (optional)'));
     });
   }
   async function refresh() {
@@ -73,11 +79,11 @@ const Account = (() => {
     return result;
   }
   function requireLearning() {
-    if(changing){toast('저장 공간을 전환하고 있어요. 잠시 후 다시 시도해 주세요.');return false;}
+    if(changing){toast(ui('저장 공간을 전환하고 있어요. 잠시 후 다시 시도해 주세요.','Study storage is switching. Try again shortly.'));return false;}
     return true;
   }
   function storageNote() {
-    return user?'<p class="study-note">로그인한 계정에 기록을 저장해요. 비회원 브라우저 기록은 별도로 남아 있어요.</p>':'<p class="study-note">로그인 없이 학습할 수 있어요. 기록은 이 브라우저에 저장되며, 브라우저 데이터를 지우면 사라져요.</p>';
+    return user?'<p class="study-note">'+ui("로그인한 계정에 기록을 저장해요. 비회원 브라우저 기록은 별도로 남아 있어요.", "Your progress is saved to your account. Guest activity stays in this browser.")+'</p>':'<p class="study-note">'+ui("로그인 없이 학습할 수 있어요. 기록은 이 브라우저에 저장되며, 브라우저 데이터를 지우면 사라져요.", "You can study as a guest. Your progress is stored in this browser and is removed if you clear its data.")+'</p>';
   }
   function broadcast() {try{localStorage.setItem(signalKey,crypto.randomUUID());}catch{}}
   function go(hash){if(location.hash===hash)route();else location.hash=hash;}
@@ -87,7 +93,7 @@ const Account = (() => {
   function flash(){return notice?'<p class="account-success" role="status">'+esc(notice)+'</p>':'';}
   function clearPassword(form){form.querySelectorAll('[name=password],[name=confirmation]').forEach(el=>el.value='');}
   function passwordFields() {
-    return '<label for="account-password">새 비밀번호<input id="account-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="account-password-help"></label><p class="muted account-help" id="account-password-help">12~128자. 기억하기 쉬운 긴 문장을 사용해도 좋아요.</p><label for="account-confirm">새 비밀번호 확인<input id="account-confirm" name="confirmation" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><label class="account-show"><input type="checkbox" id="account-show"> 비밀번호 표시</label>';
+    return '<label for="account-password">새 비밀번호<input id="account-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="account-password-help"></label><p class="muted account-help" id="account-password-help">12~128자. 기억하기 쉬운 긴 문장을 사용해도 좋아요.</p><label for="account-confirm">새 비밀번호 확인<input id="account-confirm" name="confirmation" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><label class="account-show"><input type="checkbox" id="account-show"> '+ui('비밀번호 표시','Show password')+'</label>';
   }
   function showPasswords(form){form.querySelector('#account-show').onchange=e=>form.querySelectorAll('[name=password],[name=confirmation]').forEach(input=>input.type=e.target.checked?'text':'password');}
   function emailRequestPage(mode) {
@@ -137,7 +143,7 @@ const Account = (() => {
   }
   function page(mode='login') {
     if(preview()) {
-      root.innerHTML='<section class="panel account-card"><span class="studio-label">OFFLINE PREVIEW</span><h1>오프라인 체험판</h1><p>이 파일에서는 회원가입과 로그인을 제공하지 않아요. 연습 기록은 현재 브라우저에만 저장되며 회원 계정과 연결되지 않습니다.</p><a class="btn" href="#home">학습 둘러보기</a></section>';return;
+      root.innerHTML='<section class="panel account-card"><span class="studio-label">OFFLINE PREVIEW</span><h1>'+ ui("오프라인 체험판", "Browser preview") +'</h1><p>'+ ui("이 파일에서는 회원가입과 로그인을 제공하지 않아요. 연습 기록은 현재 브라우저에만 저장되며 회원 계정과 연결되지 않습니다.", "Your practice is saved in this browser. You can start any lesson as a guest.") +'</p><a class="btn" href="#home">'+ ui("학습 둘러보기", "Browse lessons") +'</a></section>';return;
     }
     if(mode==='mail-preview'){mailboxPage();return;}
     if(mode==='verify-email'||mode==='reset-password'){actionPage(mode);return;}
@@ -159,15 +165,15 @@ const Account = (() => {
       };return;
     }
     const register=mode==='register';
-    root.innerHTML=`<div class="account-layout"><section class="account-intro"><span class="studio-label" lang="en">YOUR KOREAN, EVERY DAY</span><h1>로그인은 선택이에요</h1><p>모든 학습 기능은 로그인 없이 사용할 수 있어요.<br>로그인하면 다른 기기에서도 계정 기록을 불러와요.</p><a class="btn" href="${esc(returnTo)}">로그인 없이 계속 학습하기 →</a><p class="muted">비회원 기록은 이 브라우저에 남으며, 계정 기록과 자동으로 합쳐지지 않아요.</p><ul><li>받아쓰기와 문장 교정 기록</li><li>나만의 표현장과 수업 진도</li><li>오늘의 단어 5개 학습 기록</li></ul></section>
-      <section class="panel account-card"><h2>${register?'회원가입':'로그인'}</h2>${flash()}${register?'<p>가입 후 이메일 인증을 마치면 로그인할 수 있어요.</p>':'<p class="muted">ID는 가입한 이메일, PW는 직접 정한 비밀번호예요.</p>'}<form id="account-form">
+    root.innerHTML=`<div class="account-layout"><section class="account-intro"><span class="studio-label" lang="en">YOUR KOREAN, EVERY DAY</span><h1>${ui("로그인은 선택이에요", "Logging in is optional")}</h1><p>${ui("모든 학습 기능은 로그인 없이 사용할 수 있어요.<br>로그인하면 다른 기기에서도 계정 기록을 불러와요.", "You can start any lesson as a guest. Log in to use your account history across devices.")}</p><a class="btn" href="${esc(returnTo)}">${ui("로그인 없이 계속 학습하기 →", "Continue as a guest")}</a><p class="muted">${ui("비회원 기록은 이 브라우저에 남으며, 계정 기록과 자동으로 합쳐지지 않아요.", "Guest progress stays in this browser. Your account has a separate study history.")}</p><ul><li>${ui("받아쓰기와 문장 교정 기록", "Dictation and writing history")}</li><li>${ui("나만의 표현장과 수업 진도", "Saved phrases and class progress")}</li><li>${ui("오늘의 단어 5개 학습 기록", "Daily vocabulary progress")}</li></ul></section>
+      <section class="panel account-card"><h2>${register?ui("회원가입", "Sign up"):ui("로그인", "Log in")}</h2>${flash()}${register?'<p>'+ ui("가입 후 이메일 인증을 마치면 로그인할 수 있어요.", "Verify your email before logging in.") +'</p>':'<p class="muted">'+ ui("ID는 가입한 이메일, PW는 직접 정한 비밀번호예요.", "Use your email address and the password you created.") +'</p>'}<form id="account-form">
         ${register?'<label for="account-name">닉네임<input id="account-name" name="displayName" autocomplete="nickname" required minlength="2" maxlength="40" placeholder="2~40자"></label>':''}
-        <label for="account-email">이메일<input id="account-email" name="email" type="email" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false" placeholder="name@example.com" value="${esc(emailDraft)}"></label>
-        <label for="account-password">비밀번호<input id="account-password" name="password" type="password" autocomplete="${register?'new-password':'current-password'}" required ${register?'minlength="12"':''} maxlength="128" ${register?'aria-describedby="account-password-help"':''}></label>
+        <label for="account-email">${ui('이메일','Email')}<input id="account-email" name="email" type="email" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false" placeholder="name@example.com" value="${esc(emailDraft)}"></label>
+        <label for="account-password">${ui('비밀번호','Password')}<input id="account-password" name="password" type="password" autocomplete="${register?'new-password':'current-password'}" required ${register?'minlength="12"':''} maxlength="128" ${register?'aria-describedby="account-password-help"':''}></label>
         ${register?'<p class="muted account-help" id="account-password-help">12~128자. 기억하기 쉬운 긴 문장을 사용해도 좋아요.</p><label for="account-confirm">비밀번호 확인<input id="account-confirm" name="confirmation" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>':''}
-        <label class="account-show"><input type="checkbox" id="account-show"> 비밀번호 표시</label>
-        <p class="account-error" id="account-error" role="alert" tabindex="-1"></p><button type="submit">${register?'가입하고 인증 메일 받기':'로그인'}</button>
-      </form>${!register?'<div class="account-help-links"><a href="#forgot-password">비밀번호를 잊으셨나요?</a><a href="#resend-verification">이메일 인증하기</a></div>':''}${previewNotice()}<p class="account-switch">${register?'이미 계정이 있나요? <a href="#login">로그인</a>':'처음 오셨나요? <a href="#register">회원가입</a>'}</p><a class="back" href="#home">가입 전에 수업 둘러보기 →</a></section></div>`;
+        <label class="account-show"><input type="checkbox" id="account-show"> ${ui('비밀번호 표시','Show password')}</label>
+        <p class="account-error" id="account-error" role="alert" tabindex="-1"></p><button type="submit">${register?ui("가입하고 인증 메일 받기", "Sign up and verify email"):ui("로그인", "Log in")}</button>
+      </form>${!register?'<div class="account-help-links"><a href="#forgot-password">'+ ui("비밀번호를 잊으셨나요?", "Forgot password?") +'</a><a href="#resend-verification">이메일 인증하기</a></div>':''}${previewNotice()}<p class="account-switch">${register?''+ ui("이미 계정이 있나요? ", "Already have an account? ") +'<a href="#login">'+ui('로그인','Log in')+'</a>':''+ ui("처음 오셨나요? ", "New here? ") +'<a href="#register">'+ui('회원가입','Sign up')+'</a>'}</p><a class="back" href="#home">${ui("가입 전에 수업 둘러보기 →", "Browse lessons first")}</a></section></div>`;
     const form=document.querySelector('#account-form'),error=document.querySelector('#account-error');
     form.querySelector('#account-show').onchange=e=>form.querySelectorAll('[name=password],[name=confirmation]').forEach(input=>input.type=e.target.checked?'text':'password');
     form.oninput=()=>{error.textContent='';};
@@ -203,5 +209,5 @@ const Account = (() => {
   });
   window.addEventListener('focus',()=>{if(!preview()&&!changing)refresh().catch(()=>{});});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!preview()&&!changing)refresh().catch(()=>{});});
-  return {get user(){return user;},get version(){return version;},get changing(){return changing;},get preview(){return preview();},get local(){return preview()||!user;},routes,routeHash,refresh,request,serverRequest,storageNote,require:requireLearning,page,paint};
+  return {get user(){return user;},get version(){return version;},get changing(){return changing;},get preview(){return preview();},get local(){return preview()||!user;},routes,routeHash,hashForLanguage,refresh,request,serverRequest,storageNote,require:requireLearning,page,paint};
 })();
