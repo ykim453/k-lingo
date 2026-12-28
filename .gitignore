@@ -1,15 +1,23 @@
-bin/
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.sqlite3-journal
+.pytest_cache/
+.coverage
+htmlcov/
+
+# App runtime data & secrets
 App_Data/
-obj/
-.vs/
-*.user
-appsettings.Local.json
 .env
 .env.*
 !.env.example
-appsettings.*.local.json
-*.dpapi
-*.eml
-*.pfx
-*.p12
 *.pem
+*.p12
+*.pfx
+*.eml
+*.dpapi
+KLingo-preview.html
