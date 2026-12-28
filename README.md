@@ -1,176 +1,377 @@
-# K-Lingo 한국어 학습 웹앱
+# 🏨 K-Lingo
 
-**한국어가 머무는 호텔(The Korean House)** 콘셉트의 학습 앱입니다. 남색 밤하늘과 크림색 건물 위에 큰 K-LINGO 제목을 겹치고, 로비에서 한글·문장·대화·단어 학습층으로 이어집니다. 왼쪽 층별 메뉴로 이동하며, 모바일에서는 같은 메뉴가 화면 아래에 표시됩니다.
+> **"한국어가 머무는 호텔(The Korean House), 한글부터 일상 대화까지"**
 
-홈과 공통 화면은 `wwwroot/design/hotel.js`, `hotel.css`, 학습 화면은 `learning.css`에서 관리합니다. 호텔과 로비는 직접 구현한 `korean-house.svg`, `korean-lobby.svg`를 사용합니다. 스크롤 등장, 별과 창문 불빛, 마우스에 따른 건물 움직임, 부드러운 층 이동과 호버 모션이 있으며 상단 모션 버튼으로 켜거나 끌 수 있습니다. 설정은 브라우저에 저장하고, 운영체제의 동작 줄이기 설정은 초기 진입 시 반영합니다.
+C# · ASP.NET Core 기반의 한국어 영상·받아쓰기·작문·회화 학습 웹 애플리케이션입니다.  
+회원가입 없이 브라우저에서 바로 시작할 수 있으며, 로그인하면 기기 간 학습 기록 동기화와 웹 푸시 복습 알림을 이용할 수 있습니다.
 
-현재 학습 데이터는 **수준별 수업 12개, 음성이 포함된 받아쓰기 36문제, 작문 지시 24개, 수업별 핵심 표현 설명 36개, 단어 210개**입니다. 참고 학습에는 문법 20개 주제와 추가 한영 예문 60개, 문법 확인 문제 20개가 들어 있습니다.
+![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-ASP.NET_Core-239120?logo=csharp&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla_ES6+-F7DF1E?logo=javascript&logoColor=black)
+![WebPush](https://img.shields.io/badge/WebPush-1.0.13-0A66C2)
 
-## 로그인 없이 시작하기
+<p align="center">
+  <img src="./screenshot/kl-home.png" width="49%" />
+  <img src="./screenshot/kl-courses.png" width="48%" />
+</p>
 
-모든 학습 기능은 로그인 없이 이용할 수 있습니다. 영상·자막·구간 반복, 퀴즈, 받아쓰기, 수준별 작문, 통화 연습, 문장 교정, 한글·발음 참고 학습, 오늘의 단어를 바로 사용할 수 있습니다.
+---
 
-- **비회원 기록**: 표현장, 영상 퀴즈 진도, 받아쓰기·작문과 피드백, 날짜별 외운 단어를 현재 브라우저의 `klingo.guest.study.v1` 저장소에 보관합니다. 새로고침하거나 브라우저를 다시 열어도 같은 사이트 주소에서 이어집니다. `localhost`와 `127.0.0.1`, 다른 포트·브라우저·기기는 각각 별도 저장소입니다. 사이트 데이터를 지우거나 비공개 창을 닫으면 기록이 사라질 수 있습니다.
-- **선택 로그인**: 로그인하면 기존 회원 전용 API와 DB의 계정 기록으로 전환합니다. 로그아웃하면 비회원 브라우저 기록을 다시 불러옵니다. 두 저장 공간은 자동 병합하거나 덮어쓰지 않습니다.
-- **복습 알림**: 비회원도 시각을 설정할 수 있으며 K-Lingo 탭이 열린 동안 표시합니다. 탭을 닫아도 받는 서버 푸시는 기존 회원·기기 구독 방식으로 유지합니다.
-- **채점과 교정**: `/api/guest/quiz/{id}`, `/api/guest/practice/dictation`, `/api/guest/practice/writing`, `/api/guest/correction`은 회원과 같은 채점·교정 로직으로 결과만 반환합니다. 비회원 제출을 서버 학습 기록에 저장하지 않습니다. 변경 요청의 출처·CSRF 검사와 비회원 채점의 분당 제한을 적용합니다. 회원 기록을 읽고 쓰는 기존 API는 계속 로그인이 필요합니다.
-- **저장 실패 처리**: 저장소 접근 차단·용량 부족·손상은 사용자에게 알리고 저장 성공으로 표시하지 않습니다. 지원 브라우저에서는 Web Locks로 여러 탭의 동시 저장을 순서대로 처리합니다.
+## 💡 프로젝트 소개
 
-별도의 개발 테스트 서버에서 `KLINGO_TEST_URL`을 설정한 후 `node Tools/check-guests.cjs`를 실행하면 비회원 채점, 첫 점수, 중복 제출, 브라우저 기록 유지, 계정 전환 중 쓰기 차단, 저장소 오류 처리와 기존 회원 API 접근 차단을 검사할 수 있습니다. 기존 회원 기능은 `Tools/check-members.cjs`로 함께 검증합니다.
+**K-Lingo**는 **‘한국어가 머무는 호텔(The Korean House)’** 콘셉트로, 한글 입문부터 수준별 받아쓰기·작문·영상 쉐도잉·통화 연습·오늘의 단어까지 한곳에서 학습할 수 있는 웹 앱입니다.
 
-## 실행
+### 핵심 컨셉
 
-1. Visual Studio의 **ASP.NET 및 웹 개발** 워크로드와 .NET 10 SDK를 준비합니다.
-2. **KLingo.csproj**를 열어 NuGet 복원을 마친 뒤 F5로 실행합니다. 주소는 http://localhost:5080 입니다. 포함된 개발 실행 프로필은 실제 이메일을 보내지 않는 **개발용 메일함**을 켭니다. 인증 링크를 시험하는 로컬 개발 설정이며 운영 배포에는 사용하지 마세요.
-3. 상단 **로그인 → 회원가입**에서 이메일, 닉네임(2~40자), 비밀번호(12~128자)를 입력합니다. **개발용 메일함 → 메일의 보안 링크 열기 → 이메일 인증 완료하기**를 누른 뒤 로그인합니다. ID는 가입 이메일이고 PW는 가입할 때 정한 비밀번호입니다. 공용 기본 계정은 없습니다. 실제 발송은 아래 **이메일 발송 설정**을 따라 별도로 구성합니다. 가입하지 않아도 모든 학습 기능과 브라우저 기록 저장을 사용할 수 있습니다.
-4. MySQL을 사용하려면 MySQL 8에서 갱신된 **database.sql 전체**를 실행하고 프로젝트의 **사용자 비밀 관리**에 아래 값을 설정한 뒤 다시 실행합니다. 기존 설치에도 SQL을 재실행하여 회원·세션·회원별 기록 테이블을 추가하세요. 기존 시연 테이블과 행은 삭제하거나 새 회원에게 자동 이전하지 않습니다.
+- **층별 학습 여정**: 체크인 → 로비 → 1F 한글·발음 → 2F 수준별 문장 → 3F 대화·영상 → 4F 오늘의 단어로 이어지는 호텔 테마 UX
+- **로그인 없는 즉시 학습 + 선택 회원제**: 비회원은 브라우저(`localStorage` + Web Locks)에 기록하고, 로그인 시 MySQL/서버 계정 기록으로 전환
+- **한·영 이중 언어 학습**: 상단 토글로 UI, 참고 학습, 발음기관 단면도 SVG, 문장 교정 사유까지 한국어/영어 전환 지원
+- **듣기·말하기·쓰기 통합 연습**: 수준별 수업 12개, 받아쓰기 36문제, 작문 24개, 핵심 표현 36개, 생활 단어 210개, 문법 20주제(예문 60개·문제 20개) 제공
+
+---
+
+## 🎯 프로젝트 특징
+
+### 기술적 특징
+
+| 특징 | 설명 |
+| --- | --- |
+| **ASP.NET Core (.NET 10) Minimal API** | 인증·채점·교정·단어·푸시 API를 모듈별 정적 클래스로 깔끔하게 분리 구성 |
+| **이중 저장소 아키텍처** | 운영용 MySQL 8.0(`MySqlConnector`)과 개발용 로컬 JSON 파일 모드(`App_Data/`) 지원 |
+| **비회원·회원 하이브리드 저장** | 비회원은 무상태 채점 API(`/api/guest/*`)와 브라우저 `localStorage` + Web Locks API로 다중 탭 동시 저장 보호 |
+| **보안 중심 회원 인증** | `PasswordHasher`(210,000회), `HttpOnly`/`SameSite=Strict` 세션 쿠키, CSRF + `Origin` 이중 검사, 로그인 실패 잠금, IP Rate Limiting |
+| **아웃박스 메일 & VAPID 웹 푸시** | `AccountMailOutbox` 암호화 대기열(Resend API 재시도) 및 `BackgroundService` 기반 매일 복습 웹 푸시 |
+| **편집 거리 채점 & 하이브리드 교정** | Unicode NFC 정규화 + Levenshtein 편집 거리 받아쓰기 채점, 내장 규칙 + 선택적 로컬 AI(Ollama) 문장 교정 |
+
+### 사용자 경험 특징
+
+- **모션 제어 및 접근성**: 스크롤 등장, 별·창문 불빛, 마우스 패럴랙스 모션을 상단 버튼으로 켜고 끌 수 있으며 OS `prefers-reduced-motion` 설정 자동 반영
+- **반응형 층별 내비게이션**: 데스크톱 좌측 층별 레일 메뉴와 모바일 하단 빠른 이동 도크 제공
+- **한·영 즉시 전환**: 외국인 학습자를 위한 영어 UI, 영문 발음기관 단면도, 영어 교정 사유 제공
+- **서버 없는 오프라인 체험판**: `Tools/build-preview.cjs`로 단일 HTML(`KLingo-preview.html`) 빌드 가능
+
+---
+
+## ⏱️ 개발 기간
+
+**2026.11.30 ~ 2026.12.11** (git 커밋 기준 초기 구축 및 한·영 이중 언어 확장 마일스톤)
+
+---
+
+## 🛠 사용 기술
+
+### Frontend
+
+| 기술명 | 설명 |
+| --- | --- |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) | Vanilla JavaScript (ES6+) — 프레임워크 없는 경량 해시 라우팅 SPA |
+| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) | 시맨틱 마크업, `<dialog>`, 접근성 ARIA 속성 |
+| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) | 커스텀 호텔 테마(`hotel.css`, `learning.css`, `studio.css`), 반응형 레이아웃 |
+| ![SVG](https://img.shields.io/badge/SVG-FFB13B?logo=svg&logoColor=black) | 직접 구현한 호텔·로비 일러스트 및 조음 위치 단면도 SVG (국문/영문 각 6종) |
+| ![Web APIs](https://img.shields.io/badge/Web_APIs-0A66C2) | `localStorage`, Web Locks API, Service Worker, Push API, Web Speech API |
+
+### Backend & Database
+
+| 기술명 | 설명 |
+| --- | --- |
+| ![.NET](https://img.shields.io/badge/.NET_10.0-512BD4?logo=dotnet&logoColor=white) | ASP.NET Core Minimal API, Antiforgery, Data Protection, Rate Limiting, `BackgroundService` |
+| ![MySQL](https://img.shields.io/badge/MySQL_8.0-4479A1?logo=mysql&logoColor=white) | 관계형 DB (`MySqlConnector 2.6.2`) — 회원·세션·아웃박스·학습 기록 관리 |
+| ![WebPush](https://img.shields.io/badge/WebPush-0A66C2) | `WebPush 1.0.13` — VAPID 기반 백그라운드 웹 푸시 알림 발송 |
+
+### 외부 연동 및 도구 (선택)
+
+| 기술명 | 설명 |
+| --- | --- |
+| ![Resend](https://img.shields.io/badge/Resend_API-000000?logo=resend&logoColor=white) | 이메일 인증·비밀번호 재설정 메일 발송 (개발 시 로컬 `Pickup` 메일함 지원) |
+| ![Ollama](https://img.shields.io/badge/Ollama-111111) | 로컬 AI(`127.0.0.1:11434/api/chat`) 연동 자유 문장 교정 (미설정 시 기본 규칙 자동 사용) |
+| ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white) | QA 검증 스크립트(`Tools/check-*.cjs`) 및 오프라인 HTML 미리보기 빌드(`build-preview.cjs`) |
+
+---
+
+## 📄 주요 기능
+
+### 🏨 호텔 테마 홈 & 한·영 이중 언어 UI
+
+- **The Korean House 홈**: 남색 밤하늘·크림색 호텔 건물 히어로와 7개 층(체크인, 로비, 1F~4F, 체크아웃) 섹션
+- **실시간 한·영 전환**: 상단 `한국어 / English` 버튼으로 전 화면 UI, 참고 학습, 발음 단면도, 교정 사유 언어 전환
+- **모션 제어**: 상단 `모션 켜짐/꺼짐` 토글 및 브라우저 저장
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 호텔 홈 화면 (한국어 / English)
+
+<p align="center">
+  <img src="./screenshot/kl-home.png" width="49%" />
+  <img src="./screenshot/kl-home-en.png" width="48%" />
+</p>
+
+</details>
+
+### 📚 수준별 수업 · 받아쓰기 · 작문
+
+- **초급·중급·고급 12개 수업**: 초급(한 문장 4개), 중급(두 문장 4개), 고급(세 문장 4개) 및 수준별 필터
+- **핵심 표현 노트**: 수업별 핵심 표현 설명 3개와 한영 예문 총 36개 제공
+- **음성 받아쓰기 (36문제)**: 한국어 합성 음성을 듣고 입력하면 Unicode NFC 정규화 + 편집 거리로 점수와 글자별 차이(`교체`, `덜어 쓰기`, `추가`) 표시, 첫 점수(`firstScore`)와 최근 점수 비교
+- **수준별 작문 (24개 지시)**: 문장별 AI 또는 기본 규칙 교정 제안과 이유 제공 (최근 20개 제출 기록 조회)
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 수준별 수업 목록 & 수업 상세 (카페에서 한 문장)
+
+<p align="center">
+  <img src="./screenshot/kl-courses.png" width="49%" />
+  <img src="./screenshot/kl-course-detail.png" width="48%" />
+</p>
+
+</details>
+
+### 🔤 한글·발음 참고 학습 & 동요 교실
+
+- **한글 첫걸음**: 기본 자음 14개·모음 10개 소리 듣기 및 조합 원리
+- **발음기관 단면도**: 6개 조음 위치 단면도 SVG(국문/영문)와 달·딸·탈 된소리·거센소리 소리 퀴즈
+- **문법·어순·대화 원리**: 연음·동화, 강세·억양, 주어 생략·호칭(7개 대화 장면), 영어·한국어 어순(7개 수업), 문법 20주제(예문 60개·문제 20개), 존댓말·반말, 외래어·콩글리시
+- **동요 교실**: 원 게시자 YouTube 재생·원곡 링크 및 자체 제작 ‘가나다 한 걸음’ 로컬 반주·가사 재생
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 한글 첫걸음 & 발음기관 단면도
+
+<p align="center">
+  <img src="./screenshot/kl-guide-letters.png" width="49%" />
+  <img src="./screenshot/kl-guide-mouth.png" width="48%" />
+</p>
+
+</details>
+
+### 🎬 영상 클래스 · 표현장 · 퀴즈
+
+- **영상 클래스 3편**: 카페에서 주문하기, 처음 만나 인사하기, 지하철역 길 묻기 (30초 장면 카드 영상, 한국어 음성)
+- **쉐도잉 도구**: 한·영 이중 자막 토글, 문장별 구간 반복, 재생 속도 조절(`0.75×`, `1×`, `1.25×`)
+- **표현장 & 퀴즈**: 마음에 드는 문장을 표현장에 저장·복습하고, 수업별 3문제 퀴즈로 학습 진도 기록
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 영상 클래스 목록 & 학습 화면
+
+<p align="center">
+  <img src="./screenshot/kl-library.png" width="49%" />
+  <img src="./screenshot/kl-learn.png" width="48%" />
+</p>
+
+</details>
+
+### 📞 한국어 통화 연습 & 내 문장 교정
+
+- **상황별 통화 연습**: 호텔 객실 예약, 식당에 자리 예약, 친구와 약속 변경 3상황 (상황별 한국어 질문·예시 음원 각 3개, 내 답변 녹음·다시 듣기)
+- **내 문장 교정**: 내장 조사·어미·띄어쓰기 규칙 교정 + 선택적 로컬 AI(Ollama) 자유 문장 교정
+- **한국어 음성 입력**: 지원 브라우저에서 Web Speech API로 말한 문장을 받아쓴 뒤 바로 교정
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 통화 연습 & 내 문장 교정
+
+<p align="center">
+  <img src="./screenshot/kl-phone.png" width="49%" />
+  <img src="./screenshot/kl-correct.png" width="48%" />
+</p>
+
+</details>
+
+### 🗓️ 오늘의 단어 5개 & 복습 알림
+
+- **210개 생활 단어**: 42개 주제, 하루 5개씩 42일 주기 제공 + 전체 단어장 검색·주제 필터·페이지 이동
+- **날짜별 완료 기록**: 기기 현지 날짜 기준으로 외운 단어 체크(회원 DB / 비회원 브라우저 저장)
+- **매일 복습 알림**: 현지 시각 선택 시 비회원은 탭 내 알림, 회원은 VAPID 웹 푸시로 탭을 닫아도 알림 수신 가능
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 오늘의 단어 5개
+
+![오늘의 단어 5개](./screenshot/kl-daily.png)
+
+</details>
+
+### 🔐 비회원 브라우저 저장 & 선택 회원 인증
+
+- **비회원 즉시 이용**: 로그인 없이 모든 학습 기능 사용, `klingo.guest.study.v1` 저장소에 보관 (회원 기록과 자동 병합하지 않음)
+- **회원가입 · 이메일 인증 · 비밀번호 재설정**: 12~128자 비밀번호, 30분 인증 링크 / 15분 재설정 링크, 재설정 시 모든 기존 세션·푸시 구독 폐기
+- **개발용 로컬 메일함**: 로컬 개발 환경(`Development` + `Pickup`)에서 실제 메일 발송 없이 인증·재설정 흐름 검증 가능
+
+<details>
+<summary>📸 스크린샷 보기</summary>
+
+#### 로그인 및 비회원 안내 화면
+
+![로그인 화면](./screenshot/kl-login.png)
+
+</details>
+
+---
+
+## 🎨 UI/UX 특징
+
+### The Korean House 디자인 시스템
+
+- **컬러 팔레트**: 남색 밤하늘(`#102f4b`), 따뜻한 크림색 건물, 골드 포인트(`#f6cf7b`)로 차분한 학습 분위기 연출
+- **커스텀 일러스트**: 호텔 외관(`korean-house.svg`), 로비(`korean-lobby.svg`), 조음 위치 단면도 12종(국·영문)을 벡터 SVG로 직접 구성
+- **접근성 고려**: `skip-link`, `aria-live="polite"`, `aria-current="location"`, 키보드 포커스 관리, `prefers-reduced-motion` 지원
+
+---
+
+## 🚀 시작하기
+
+### 필수 요구사항
+
+- .NET 10 SDK (또는 Visual Studio **ASP.NET 및 웹 개발** 워크로드)
+- (선택) MySQL 8.0 — 미설정 시 개발용 로컬 파일 모드로 실행
+- (선택) Node.js — QA 검증 스크립트 및 오프라인 HTML 미리보기 빌드용
+- (선택) Ollama — 로컬 AI 자유 문장 교정용
+
+### 설치 및 실행
+
+```bash
+# 저장소 클론
+git clone https://github.com/ykim453/k-lingo.git
+cd k-lingo
+
+# 패키지 복원 및 실행 (기본 주소: http://localhost:5080)
+dotnet restore
+dotnet run
+```
+
+> `wwwroot/index.html`을 파일로 직접 열지 말고 실행된 서버 주소(`http://localhost:5080`)로 접속하세요.  
+> 기본 개발 프로필(`Properties/launchSettings.json`)은 **개발용 메일함(`Mail:Mode=Pickup`)**이 활성화되어 있어 실제 메일을 보내지 않고 화면의 **개발용 메일함**에서 인증 링크를 확인할 수 있습니다.
+
+### 환경 변수 / 사용자 비밀 설정 (선택)
+
+운영용 MySQL, 실제 이메일 발송(Resend), 웹 푸시(VAPID), 로컬 AI(Ollama)를 사용할 경우 Visual Studio **사용자 비밀 관리** 또는 환경 변수에 설정합니다.
 
 ```json
-{"ConnectionStrings":{"MySql":"Server=localhost;Port=3306;Database=klingo;User ID=YOUR_USER;Password=YOUR_PASSWORD;"}}
+{
+  "ConnectionStrings": {
+    "MySql": "Server=localhost;Port=3306;Database=klingo;User ID=YOUR_USER;Password=YOUR_PASSWORD;"
+  },
+  "Mail": {
+    "Mode": "Resend",
+    "PublicBaseUrl": "https://k-lingo.example.com",
+    "From": "K-Lingo <accounts@k-lingo.example.com>",
+    "ResendApiKey": "YOUR_RESEND_API_KEY"
+  },
+  "Push": {
+    "Subject": "mailto:admin@k-lingo.example.com",
+    "PublicKey": "YOUR_VAPID_PUBLIC_KEY",
+    "PrivateKey": "YOUR_VAPID_PRIVATE_KEY"
+  },
+  "Tutor": {
+    "Model": "YOUR_OLLAMA_KOREAN_MODEL"
+  }
+}
 ```
 
-명령줄에서는 프로젝트 폴더에서 `dotnet restore`, `dotnet run`으로 실행합니다. `wwwroot/index.html`을 파일로 직접 열지 말고 실행된 서버 주소로 접속하세요.
+> MySQL 사용 시 `database.sql` 전체를 먼저 실행해야 합니다. VAPID 키는 `dotnet run -- --generate-push-keys`로 생성할 수 있으며, 자세한 운영·메일·푸시·검증 절차는 [운영 가이드](./docs/운영_가이드.md)를 참고하세요.
 
-연결 문자열이 비어 있으면 개발용 로컬 파일 모드로 실행합니다. 회원과 세션은 `App_Data/accounts.json`, 학습 기록은 `App_Data/members/{회원 ID}/`에 나누어 저장합니다. 이 모드는 한 개발 서버의 기능 확인용이며 운영 서비스에는 MySQL을 사용하세요. MySQL이 설정된 상태에서 접속이 실패하면 오류를 표시하고 로컬 파일로 전환하지 않습니다. 로컬 파일, MySQL, 기존 개인 시연 데이터는 서로 자동 이전되지 않습니다.
+---
 
-## 회원과 학습 기록
+## 📁 프로젝트 구조
 
-- **회원가입·로그인**: 이메일을 대소문자 구분 없이 비교해 중복 가입을 막습니다. 비밀번호는 ASP.NET Core Identity의 `PasswordHasher`로 해시하여 저장합니다. 인증 메일의 링크로 이메일 소유 확인을 마쳐야 로그인할 수 있습니다. 기존 미인증 계정도 인증 메일 다시 보내기를 이용합니다.
-- **이메일 인증·계정 복구**: 인증 링크는 30분, 재설정 링크는 15분 동안 한 번 사용할 수 있습니다. 토큰은 목적을 구분하고 검증 저장소에는 SHA-256 해시만 저장합니다. 같은 계정·목적의 재발송은 1분 간격으로 제한하며 새 링크를 발급하면 이전 링크는 무효화합니다. 링크는 페이지를 열기만 해서는 사용 처리되지 않으며 사용자가 확인 또는 새 비밀번호 저장을 눌러야 완료됩니다. 비밀번호를 재설정하면 모든 기존 로그인 세션과 서버 푸시 구독이 폐기되므로 새 비밀번호로 다시 로그인하고 알림을 다시 설정해야 합니다. 학습 기록은 유지합니다.
-- **세션**: 로그인 쿠키는 `HttpOnly`, `SameSite=Strict`를 사용하고 HTTPS 요청에서는 `Secure`로 발급합니다. 로그인 후 7일이 지나면 다시 로그인해야 하며, 로그아웃하면 현재 세션을 서버에서도 무효화합니다.
-- **요청 보호**: 변경 요청에는 CSRF 토큰과 출처 검사가 적용됩니다. 같은 계정의 로그인 실패가 5회 누적되면 15분 동안 로그인을 잠그며, 회원가입·로그인 요청에는 IP별 분당 제한도 적용됩니다.
-- **회원별 저장**: 받아쓰기·수준별 작문 제출과 피드백, 첫 점수와 최근 기록, 영상 퀴즈 진도, 표현장, 날짜별 외운 단어를 로그인한 회원 기준으로 저장합니다. 회원 ID는 클라이언트 입력이 아니라 인증된 세션에서 결정합니다.
-- **계정 전환**: 로그아웃 시 화면의 개인 기록과 이 기기의 알림 설정을 비웁니다. 학습 기록은 계정에 남아 다시 로그인하면 불러옵니다. 현재 기기의 등록된 서버 푸시 구독도 제거합니다.
-
-MySQL 회원 데이터는 `AppUser`, `AuthSession`, `MemberEmailVerification`, `AccountActionToken`, `AccountMailOutbox`, `MemberPracticeAttempt`, `MemberLearningProgress`, `MemberSavedExpressions`, `MemberDailyWords`, `MemberDailyReminder`에서 관리합니다. 예전 `PracticeAttempt`, `LearningProgress`, `SavedExpressions`, `DailyReminder`와 공용 로컬 파일은 보존하되 회원용 화면에서 읽지 않습니다. 이전 데이터의 소유자를 확인한 후 별도 이전 절차를 마련해야 합니다.
-
-## 학습 화면
-
-- **수준별 수업**: 초급·중급·고급에 각각 4개씩, 총 12개 수업이 있습니다. 모든 수업에서 영어 제목·목표, 핵심 표현 설명 3개와 한영 예문을 먼저 보고 한국어 음성 받아쓰기 3문제를 푼 뒤 직접 문장을 작성합니다. 수준별 필터로 원하는 수업을 고를 수 있습니다.
-- **초급 · 한 문장**: 카페에서 한 문장, 처음 만나 인사하기, 동네에서 길 묻기, 작은 가게에서 물건 사기. 요청, 자기소개, 조사, 위치와 수량을 연습합니다.
-- **중급 · 두 문장**: 여행 일정, 주말 이야기, 식당에서 취향 전하기, 약속 시간 정하기. 과거와 계획, 행동 연결, 허락과 경험, 시간 순서를 연습합니다.
-- **고급 · 세 문장**: 예약 변경, 이유를 덧붙인 의견, 문제를 정중하게 설명하기, 나의 한국어 이야기. 높임과 완곡한 요청, 간접 인용, 배경 설명과 변화 표현을 연습합니다.
-- **한국어 참고 학습**: 기본 자음 14개와 모음 10개 듣기, 달·딸·탈 소리 퀴즈, 6개 발음 위치 단면도, 연음·동화, 강세·억양, 주어 생략과 호칭, 영어·한국어 어순, 상황별 말투, 외래어·콩글리시를 다룹니다. 문법은 20개 주제에 추가 한영 예문 60개와 확인 문제 20개, 어순은 7개 수업과 연습, 생략·호칭은 7개 대화 장면과 퀴즈를 제공합니다. 글자·소리·연음·해부도·높임·외래어·동요에는 접이식 설명 29개와 퀴즈 6개를 추가했습니다. 참고 학습 안의 즉석 연습 결과는 현재 별도의 수업 기록에 저장하지 않습니다.
-- **동요 교실**: 원 게시자의 ‘원숭이 엉덩이는 빨개’와 ‘두껍아 두껍아’ YouTube 재생 및 원곡 링크. 네트워크나 제공자 정책으로 삽입 재생이 제한될 수 있습니다. 직접 제작한 ‘가나다 한 걸음’은 로컬 반주와 줄별 가사가 함께 재생됩니다.
-- **내 수업 기록**: 회원은 계정에 저장한 기록, 비회원은 현재 브라우저에 저장한 기록 중 최근 20개 제출과 피드백을 표시합니다. 받아쓰기 결과에는 현재 저장 공간의 이번 점수와 첫 점수를 함께 보여줍니다.
-- **영상 클래스**: 카페·첫인사·길 찾기 3편에 자체 제작한 30초 장면 카드 영상, 한국어 음성, 이중 자막과 구간 반복을 제공합니다. 활용할 촬영물이 있으면 wwwroot/videos/lesson-1.mp4 ~ lesson-3.mp4를 교체하고 Data/lessons.json의 초 단위 구간도 맞춰 주세요.
-
-## 채점과 기록
-
-Data/course.json에 수준별 목표·작문 지시·받아쓰기 정답과 핵심 표현 설명을 둡니다. `titleEnglish`, `objectiveEnglish`는 영어 안내, `notes`의 `title`, `explanation`, `example`, `translation`은 설명과 한영 예문입니다. 공개 수업 API는 안내와 예문을 제공하지만 받아쓰기 정답 필드는 보내지 않습니다. 받아쓰기에서는 한글을 NFC로 맞추고 끝 문장부호와 중복 공백을 정리합니다. 내부 공백을 포함한 편집 거리로 점수를 계산하고 틀린 글자를 보여줍니다. `학교에 가요.` 대신 `학교에 가오`를 적으면 83점입니다. 작문은 문장별 제안을 보여주며 모범 답안과 일치하는지로 채점하지 않습니다.
-
-회원용 POST /api/practice/dictation, POST /api/practice/writing, GET /api/practice/history는 계정 기록에 연결되므로 로그인이 필요합니다. 비회원 화면은 저장하지 않는 /api/guest 경로와 브라우저 저장소를 사용합니다. 같은 회원이 동일한 제출 번호와 답안을 재전송하면 기존 결과를 사용하고, 같은 번호로 다른 답안을 보내면 충돌 오류를 반환합니다. 다른 회원이 같은 제출 번호를 사용해도 각자의 기록으로 처리하며, 다른 회원의 점수·답안을 조회하지 않습니다. 작문 교정에는 숫자 점수를 부여하지 않습니다. App_Data는 공개 정적 파일 폴더 밖에 있습니다.
-
-### 수업 콘텐츠 검증과 음원 추가
-
-프로젝트 폴더에서 `node Tools/check-course-content.cjs`를 실행하면 수업·문제 ID 중복, 수준별 문장 수, 설명 누락, 기존 답안 유지와 받아쓰기 WAV 36개의 형식·길이·실제 음성 신호를 확인합니다. 이 검사는 계정이나 학습 기록을 만들지 않습니다.
-
-새 받아쓰기 문항을 추가한 뒤 한국어 Windows 음성이 설치된 PC에서 `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Generate-CourseAudio.ps1`을 실행하면 누락된 음원만 로컬 합성합니다. 기존 음원은 덮어쓰지 않으며 외부 음성 서비스나 API 키를 사용하지 않습니다. 정답을 바꿀 때에는 연결된 음원도 함께 갱신해야 합니다.
-
-수업 설명은 국립국어원 한국어기초사전의 [배경을 나타내는 -는데](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=85135), [경험을 나타내는 보다](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=76444&nation=eng), [-기로 하다](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=78337) 등의 용법을 참고해 자체 예문으로 구성했습니다.
-
-## 미디어 출처
-
-해부도의 원도는 Ish shwar와 Rohieb의 [Places of articulation](https://commons.wikimedia.org/wiki/File:Places_of_articulation.svg)입니다. 한국어 표기·접촉점·혀 윤곽을 추가한 SVG 여섯 장도 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)으로 제공합니다. 도해는 대표 조음 위치를 나타내며 개별 화자 측정값이 아닙니다. 교육용 음성은 한국어 합성 음성입니다. 동요의 상업 음원과 넷플릭스 영상·자막은 프로젝트에 복제하지 않습니다.
-
-## 서버 없는 미리보기
-
-별도 제공된 **KLingo-preview.html**은 회원가입·로그인을 제공하지 않는 오프라인 체험판입니다. 같은 브라우저의 로컬 저장소에 기록하며 받아쓰기는 기기에서 채점합니다. 체험 기록은 회원 계정이나 서버 DB와 연결되지 않습니다. 소스에서 다시 만들려면 Node.js로 `node Tools/build-preview.cjs`를 실행하세요. 인터넷 없이 자체 음원·영상·발음도·수업을 사용할 수 있습니다. 외부 동요 및 넷플릭스는 인터넷이 필요합니다. 회원 기능은 Visual Studio 또는 명령줄로 실행한 서버에서 확인하세요.
-
-## 한국어 통화 연습과 내 문장 교정
-
-호텔 예약, 식당 예약, 친구와 약속 변경 중 하나를 고르면 한국어 질문이 나옵니다. 상황마다 한국어 음원 6개(질문과 예시 각 3개)가 들어 있습니다. 영어 뜻과 답변 예시는 펼쳐 볼 수 있습니다. **내 답변 녹음**은 발화를 다시 듣는 용도이고 연습을 나가면 녹음을 폐기합니다.
-
-학습자는 **내가 말하고 싶은 문장**에 답을 쓰고 **문장 교정받기**를 누릅니다. 회원과 비회원 모두 문장 교정 API를 사용할 수 있습니다. 비회원용 교정은 기록을 서버에 저장하지 않습니다. 지원하는 브라우저에서는 **한국어 음성 입력**으로 받아쓴 뒤 제출할 수 있습니다. 음성 인식은 브라우저의 서비스를 이용하므로 인터넷 연결이나 마이크 권한이 필요할 수 있습니다. 녹음·인식 없이 직접 입력해도 교정할 수 있습니다. 메뉴의 **내 문장 교정**에서는 통화 밖의 문장도 연습할 수 있습니다.
-
-기본 교정은 앱에 내장한 조사·어미·띄어쓰기 규칙으로 동작합니다. 예를 들어 “객실를 예약하고싶어요.”를 “객실을 예약하고 싶어요.”로 고치고 두 변경의 이유를 보여줍니다. 규칙 밖의 표현은 검사 범위에 해당하지 않는다고 표시합니다. 독립 교정 화면의 입력은 저장하지 않습니다. 수준별 작문 수업에서 제출한 문장과 제안은 내 수업 기록에 저장합니다.
-
-### 선택 사항 — 로컬 AI로 자유 문장 교정
-
-Visual Studio 버전에서는 같은 PC에서 Ollama를 실행하고 한국어를 지원하는 모델을 준비한 뒤, appsettings.json 또는 사용자 비밀에 **Tutor:Model** 값을 설치한 모델 이름으로 설정할 수 있습니다. 서버가 로컬 주소 127.0.0.1:11434의 /api/chat으로 현재 질문과 입력 문장만 보내서 AI 교정 제안을 받습니다. 모델을 설정하지 않거나 호출이 실패하면 기본 규칙을 사용합니다. HTML 및 Node 미리보기는 기본 교정을 사용합니다. [Ollama API 문서](https://docs.ollama.com/api/chat)
-
-## 오늘의 단어 5개와 개인별 알림
-
-**오늘의 단어 5개 → 매일 복습 알림**에서 회원과 비회원 모두 이 기기의 현지 시각을 직접 고릅니다. 처음에는 꺼져 있습니다. 새 시각을 저장하면 변경되고 **알림 끄기**로 해제합니다. 42개 주제의 단어 210개를 하루 5개씩, 42일 주기로 보여줍니다. 전체 단어장에는 검색·주제 필터와 20개씩 페이지 이동이 있습니다. 기존 기록과의 연결을 유지하기 위해 2026-11-25까지는 원래 70개의 날짜별 배정을 유지하고, 2026-11-26부터 새 단어 묶음으로 확장 회전을 시작합니다.
-
-그날 외운 단어는 회원이면 계정·날짜별로 서버에, 비회원이면 현재 브라우저에 저장합니다. 같은 서버의 같은 계정으로 로그인하면 해당 날짜의 완료 기록을 불러올 수 있습니다. 날짜는 기기 현지 날짜를 기준으로 합니다.
-
-알림 시각은 회원별로 분리된 이 브라우저의 설정이며 다른 기기로 자동 복사되지 않습니다. 서버 푸시는 회원과 기기를 함께 연결합니다. 이 기기에서 로그아웃하면 알림이 꺼지고, 다시 로그인한 뒤 원하는 시간을 저장하여 켤 수 있습니다.
-
-HTML·Node 미리보기와 푸시 미설정 서버에서는 K-Lingo 탭이 열린 동안 앱 안에 알림을 표시합니다. 브라우저가 절전 상태였다면 다시 활성화될 때 표시될 수 있습니다.
-
-### 탭을 닫은 뒤에도 알림을 받으려면
-
-1. MySQL에서 갱신된 database.sql을 실행해 `MemberDailyReminder`를 포함한 회원용 테이블을 만드세요.
-2. 프로젝트 폴더에서 dotnet run -- --generate-push-keys를 한 번 실행합니다. 출력되는 Push:PublicKey와 Push:PrivateKey를 Visual Studio의 사용자 비밀에 보관하고 Push:Subject에는 운영자의 실제 mailto: 연락처를 넣으세요. 기존 MySQL 연결 문자열도 유지합니다. 같은 서비스에서는 키를 계속 유지합니다.
-3. 서버를 계속 실행하고 localhost 또는 HTTPS로 접속하여 로그인합니다. 단어 화면에서 시간을 저장하고 브라우저 알림을 허용합니다. 운영 서버에서는 실제 도메인에 맞게 AllowedHosts도 설정합니다.
-4. 알림을 누르면 오늘의 단어 화면이 열립니다. 기기 설정이나 절전 상태에 따라 전송이 늦어질 수 있습니다. 시간대를 바꿔 여행할 때는 현지 시각으로 알림 시간을 다시 저장하세요.
-
-## 넷플릭스 학습
-
-넷플릭스 학습 메뉴에서 PC용 Chrome 확장 Trancy의 설치 페이지와 넷플릭스 시청 페이지를 열 수 있습니다. 넷플릭스 쪽의 이중 자막과 구간 반복은 외부 확장이 제공합니다. K-Lingo의 직접 연동이나 넷플릭스 계정·시청 기록 동기화는 포함하지 않습니다. 시청 후 K-Lingo에서 직접 만든 한국어 문장을 교정받을 수 있습니다. 지원 언어와 기능은 작품 및 확장 설정에 따릅니다.
-
-## 이메일 발송 설정
-
-기본 설정의 `Mail:Mode`는 `Disabled`입니다. 이 상태에서는 실제 메일을 보낸 것처럼 표시하지 않으며, 가입·인증 재전송·비밀번호 재설정 메일 요청을 처리하기 전에 발송 설정 오류를 알립니다. 발송에 쓸 API 키, 발신 주소, 실제 도메인은 소스에 넣지 마세요.
-
-### 로컬 개발용 메일함
-
-외부 이메일 서비스 없이 인증과 재설정 과정을 확인하는 설정입니다. `Development` 환경과 `Pickup` 모드를 함께 사용해야 하며 `Mail:PublicBaseUrl`은 현재 개발 서버와 동일한 localhost 또는 loopback 주소여야 합니다.
-
-```powershell
-$env:ASPNETCORE_ENVIRONMENT = 'Development'
-$env:Mail__Mode = 'Pickup'
-$env:Mail__PublicBaseUrl = 'http://127.0.0.1:5080'
-dotnet run --no-launch-profile --urls 'http://127.0.0.1:5080'
+```
+k-lingo/
+├── Program.cs                 # ASP.NET Core 앱 진입점, 영상 클래스·표현장·퀴즈 API
+├── AccountAuth.cs             # 쿠키 인증, CSRF/Origin 가드, Rate Limiting, 계정 저장소
+├── AccountRecovery.cs         # 이메일 인증·비밀번호 재설정 일회용 토큰 처리
+├── AccountMail.cs             # 개발용 메일함(Pickup) 및 Resend 아웃박스 워커
+├── CoursePractice.cs          # 수준별 수업 API, 편집 거리 받아쓰기 채점, 작문 기록
+├── SentenceTutor.cs           # 로컬 AI(Ollama) 한국어 문장 교정 연동
+├── MemberVocabulary.cs        # 회원별 날짜별 외운 단어 API 및 저장소
+├── DailyPush.cs               # VAPID 웹 푸시 구독 관리 및 백그라운드 발송 서비스
+├── LocalStudy.cs              # 개발용 로컬 JSON 파일 학습 기록 저장소
+├── database.sql               # MySQL 8 테이블 스키마 (회원·세션·아웃박스·학습 기록)
+├── KLingo.csproj              # .NET 10 프로젝트 및 NuGet 의존성 정의
+├── appsettings.json           # 기본 앱 설정
+├── Data/
+│   ├── course.json            # 수준별 수업 12개, 표현 노트 36개, 받아쓰기 36문제, 작문 24개
+│   └── lessons.json           # 영상 클래스 3편 자막·구간·퀴즈 데이터
+├── Tools/
+│   ├── build-preview.cjs      # 오프라인 단일 HTML 미리보기 빌드 스크립트
+│   ├── check-guests.cjs       # 비회원 채점·브라우저 저장·격리 검증 스크립트
+│   ├── check-members.cjs      # 회원 인증·CSRF·기록 분리·잠금 검증 스크립트
+│   ├── check-account-email.cjs# 이메일 인증·복구 토큰·세션 폐기 검증 스크립트
+│   ├── check-course-content.cjs# 수업 데이터·음원 무결성 검증 스크립트
+│   └── Generate-CourseAudio.ps1# Windows 로컬 TTS 받아쓰기 음원 생성기
+├── wwwroot/
+│   ├── index.html             # SPA 진입점
+│   ├── app.js / studio.js     # 해시 라우터, 영상 클래스·퀴즈·학습 기록 화면
+│   ├── i18n.js                # 한·영 UI 언어 전환 및 오류 메시지 매핑
+│   ├── account.js             # 로그인·회원가입·인증·복구·개발용 메일함 UI
+│   ├── guest-study.js         # 비회원 localStorage + Web Locks 저장소 어댑터
+│   ├── daily.js / daily-words.js # 오늘의 단어 5개(210단어) 및 복습 알림 UI
+│   ├── reminder-sw.js         # 웹 푸시 수신용 Service Worker
+│   ├── design/                # 호텔 테마 UI (hotel.js/css, learning.css, SVG)
+│   ├── hangul/                # 조음 위치 단면도 SVG(국·영문 12종) 및 자모 음원
+│   ├── phone/                 # 통화 연습 시나리오·음원 및 문장 교정 UI
+│   ├── study/                 # 수준별 수업, 한글·문법·억양·어순·영문 가이드
+│   └── videos/                # 영상 클래스 MP4 파일 (lesson-1~3.mp4)
+├── docs/                      # 상세 문서 (API, 개발일지, 트러블슈팅, 운영 가이드)
+└── screenshot/                # 주요 화면 스크린샷
 ```
 
-가입하거나 인증·재설정 메일을 요청한 뒤 화면의 **개발용 메일함**에서 링크를 엽니다. **이 모드에서는 실제 이메일이 발송되지 않습니다.** 메일은 서버의 비공개 `App_Data/mail-preview`에 보관되며 최근 10개를 화면에서 확인할 수 있습니다. 파일 보관량은 최근 100개로 제한됩니다. `GET /api/dev/mail`은 개발 모드에서만 등록하고 요청의 연결 주소와 Host가 모두 로컬인 경우에만 열립니다. 이 메일함에는 인증용 일회용 링크가 있으므로 실제 고객 데이터를 넣지 말고, `App_Data`를 웹 공개 폴더나 배포 ZIP에 포함하지 마세요.
+---
 
-### 실제 이메일 발송
+## ✨ 주요 기능 요약
 
-실제 발송 경로는 **Resend Email API**로 연결합니다. 서비스 도메인을 준비하고 Resend에서 발신 도메인의 DNS 인증을 완료한 다음 발송 API 키를 발급하세요. 도메인 소유 확인과 발신 서비스 설정은 계정 운영자가 완료해야 합니다. [Resend 도메인 인증 안내](https://resend.com/docs/dashboard/domains/introduction)
-
-운영 환경의 비밀 관리 또는 Visual Studio의 **사용자 비밀 관리**에서 다음 항목을 설정합니다. 아래 값은 형식을 설명하는 예시이므로 실제 서비스 값으로 바꾸세요.
-
-| 설정 | 예시 또는 용도 |
+| 기능 | 기술적 특징 |
 | --- | --- |
-| `Mail:Mode` | `Resend` |
-| `Mail:PublicBaseUrl` | `https://k-lingo.example.com` — 실제 앱의 HTTPS 원점 |
-| `Mail:From` | `K-Lingo <accounts@k-lingo.example.com>` — 인증된 발신 도메인의 주소 |
-| `Mail:ResendApiKey` | 발급받은 발송 권한 API 키. 채팅·소스·로그에 기록하지 않기 |
-| `ConnectionStrings:MySql` | 메일 대기열을 저장하는 운영 MySQL 연결 문자열 |
-| `AllowedHosts` | 실제 서비스 호스트 이름 |
+| 호텔 테마 홈 & 다국어 UI | 커스텀 SVG, 층별 스크롤 추적, 모션 토글, 한·영 실시간 전환 (`i18n.js`) |
+| 수준별 수업 · 받아쓰기 · 작문 | NFC 정규화 + Levenshtein 편집 거리 채점, `RequestId` 멱등성, 첫 점수 추적 |
+| 한글·발음 참고 학습 | 국·영문 조음 단면도 SVG 12종, 자모·연음·억양·문법 20주제·동요 교실 |
+| 영상 클래스 & 표현장 | 30초 장면 영상, 이중 자막, 구간 반복, 배속 조절, 표현장 저장 및 퀴즈 |
+| 통화 연습 & 문장 교정 | 상황별 음원·녹음, Web Speech 음성 입력, 규칙 교정 + 선택적 Ollama AI 교정 |
+| 오늘의 단어 & 웹 푸시 | 210단어 42일 순환, 날짜별 완료 체크, VAPID `BackgroundService` 푸시 발송 |
+| 비회원·회원 인증 아키텍처 | `localStorage` + Web Locks, 쿠키 세션, CSRF/Origin 보호, Resend 아웃박스 메일 |
 
-운영 환경 변수에서는 `Mail__Mode`, `Mail__PublicBaseUrl`, `Mail__From`, `Mail__ResendApiKey`처럼 구분자를 밑줄 두 개로 씁니다. `Mail:PublicBaseUrl`에는 경로·쿼리·사용자 정보 없이 앱의 원점을 넣으세요. 인증 링크는 이 설정만 사용하며 요청 Host 헤더로 만들지 않습니다. 실제 발송 모드에서는 HTTPS를 사용하고 localhost를 허용하지 않습니다.
+---
 
-실제 발송 모드는 MySQL이 필수이며 갱신된 `database.sql`의 `AccountMailOutbox` 테이블이 필요합니다. 메일 요청은 수신 주소·제목·본문·링크를 Data Protection으로 암호화하여 이 대기열에 저장한 뒤 접수됩니다. **요청 접수는 수신함 도착을 뜻하지 않습니다.** DB 저장에 실패하면 요청을 접수하지 않습니다. 서버가 재시작되어도 대기 중인 메일은 남습니다.
+## 📚 상세 문서
 
-백그라운드 작업이 5초마다 대기열을 확인하여 `https://api.resend.com/emails`에 서버에서만 요청합니다. 일시적인 실패는 간격을 늘려 최대 5회 시도하고, 동일 메일에는 같은 idempotency key를 사용하여 재시작·재시도 시 중복 발송을 줄입니다. 영구적인 거절이나 시도 횟수 초과 시 발송을 중단합니다. 재설정 메일은 대기열 등록 후 14분, 인증 메일은 29분이 지나면 발송하지 않으며, 발송 완료·중단 후에는 암호화된 본문도 대기열에서 지웁니다. 발송 문제를 해결한 뒤 사용자가 새 링크를 요청할 수 있습니다. 로그에는 실패 종류·HTTP 상태만 남기고 이메일 주소·본문·일회용 토큰·API 키는 기록하지 않습니다.
+- [API 문서](./docs/API.md) - ASP.NET Core Minimal API 엔드포인트 및 보안 규칙 상세
+- [개발일지 요약](./docs/개발일지%20요약.md) - 전체 개발 일정 및 핵심 요약
+- [DAY 1 개발일지](./docs/DAY1_개발일지.md) - 초기 앱 구축, 호텔 UI, 전체 한국어 커리큘럼
+- [DAY 2 개발일지](./docs/DAY2_개발일지.md) - 한·영 이중 언어 UI 및 발음·작문 연습 개선
+- [트러블 슈팅](./docs/트러블슈팅.md) - 동시성·멱등성·아웃박스 메일·다국어 토큰 이슈 해결
+- [운영 및 검증 가이드](./docs/운영_가이드.md) - MySQL, Resend 메일, VAPID 푸시, Ollama, QA 스크립트, 출시 전 체크리스트
 
-API가 접수한 뒤 수신함까지 도착했는지는 실제 수신 주소와 발송 서비스의 전달·반송 상태로 확인해야 합니다. 인증·복구용 메일에는 발신 서비스의 클릭 추적을 끄는 것을 권합니다. [Resend 발송 API](https://resend.com/docs/api-reference/emails/send-email)
+---
 
-메일 설정 후에는 실제 주소로 **가입 → 이메일 인증 → 로그인 → 재설정 요청 → 새 비밀번호 로그인**을 한 차례 확인한 뒤 공개하세요. 사용자에게 인증 링크나 비밀번호를 채팅으로 보내도록 안내하지 마세요.
+## 📜 미디어 출처 및 저작권
 
-## 회원 기능 검증
+- 발음기관 단면도는 Ish shwar와 Rohieb의 [Places of articulation](https://commons.wikimedia.org/wiki/File:Places_of_articulation.svg)을 원도로 삼아 한국어·영어 표기, 접촉점, 혀 윤곽을 추가했으며 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)으로 제공합니다.
+- 수업 문법 설명은 국립국어원 한국어기초사전의 용법을 참고해 자체 예문으로 구성했습니다.
+- 교육용 음성은 한국어 합성 음성이며, 동요의 상업 음원과 넷플릭스 영상·자막은 프로젝트에 복제하지 않습니다. (넷플릭스 학습 메뉴는 외부 Chrome 확장 Trancy 및 시청 페이지 링크만 제공)
 
-Node.js가 있는 환경에서 **전용 테스트 서버와 테스트 DB**를 준비한 뒤 프로젝트 폴더에서 실행합니다. 이 검사는 임의 이름의 QA 계정과 학습 기록을 실제로 만들므로 운영 서버를 대상으로 실행하지 마세요.
+---
 
-```powershell
-$env:KLINGO_TEST_URL = 'http://127.0.0.1:15084'
-node Tools/check-members.cjs
-```
+## 🎯 프로젝트 성과
 
-서로 다른 두 계정으로 가입·로그인, 입력 검증, 이메일 중복, 비인증 요청 차단, CSRF 검사, 답안·첫 점수·진도·표현장·단어 기록 분리, 중복 제출, 로그아웃한 세션의 재사용 차단, 반복 로그인 실패 잠금을 확인합니다. 12개 수업 전체의 공개 안내·정답 비노출과 수준별 1·2·3문장 제출도 검사하며, 비회원 검사에서도 12개 수업의 제출과 새로고침 후 기록 유지를 확인합니다. QA 계정은 검증 후 테스트 환경에 남습니다.
+- ✅ 로그인 없이 바로 학습 가능한 비회원 모드와 선택 회원제(이메일 인증·복구·DB 분리)의 공존 아키텍처 완성
+- ✅ 수준별 수업 12개, 받아쓰기 36문제, 작문 24개, 영상 클래스 3편, 통화 연습 3상황, 생활 단어 210개, 참고 학습까지 전 커리큘럼 구현
+- ✅ 한국어·영어 이중 언어 UI, 영문 발음기관 단면도 6종, AI 교정 사유 다국어 지원 완성
+- ✅ 비회원·회원·이메일 복구·수업 콘텐츠 무결성을 검증하는 자동 QA 스크립트 4종 및 오프라인 HTML 미리보기 빌드 도구 구축
 
-이메일 기능은 같은 전용 테스트 환경에서 `node Tools/check-account-email.cjs`로 검증합니다. `Development`와 `Pickup`을 켜고 `Mail:PublicBaseUrl`을 테스트 주소와 일치시키세요. 인증 전 로그인 차단, 인증·재설정 토큰의 목적과 일회성, 복구 응답, 재발송 제한, CSRF, 동시 재설정 중 한 요청만 성공하는지, 기존 세션 폐기, 새 비밀번호 로그인과 기록 보존을 확인합니다. 두 검사를 연이어 실행할 때는 테스트 서버를 재시작하거나 분당 요청 제한이 해제된 뒤 실행하세요. 운영 제한을 낮추지 마세요.
+---
 
-## 공개 출시 전에 준비할 항목
+## 💡 배운 점
 
-회원가입·로그인·회원별 저장과 이메일 인증·비밀번호 재설정 흐름을 구현했습니다. **실제 도메인·발신 서비스·API 키를 설정하고 실제 메일 수신을 검증해야 공개할 수 있습니다.** 개발용 메일함 검증은 실제 메일 전달 검증을 대신하지 않습니다. 소셜 로그인은 아직 제공하지 않으며 필요에 따라 추가할 수 있습니다.
+- **보안과 사용자 경험의 균형**: 로그인 장벽을 없애면서도, 회원 전환 시 CSRF·`Origin`·세션 해시·잠금·아웃박스 암호화 등 실서비스 수준의 보안 경계를 설계하는 방법
+- **동시성과 멱등성 설계**: 브라우저 다중 탭(Web Locks, `storage` 이벤트)과 서버 DB 트랜잭션(`RequestId` 유니크 키, `FOR UPDATE` 잠금 순서 통일, `SKIP LOCKED` 아웃박스)의 일관성 확보
+- **글로벌 학습자 관점의 국제화**: UI 문구 번역을 넘어 발음 도해, 오류 메시지, AI 교정 사유까지 언어를 일관되게 연결하는 설계
 
-- **HTTPS와 프록시**: 외부 회원 API는 HTTPS를 사용해야 합니다. HTTP 예외는 loopback 주소로 접속한 localhost 개발 환경에만 적용됩니다. 프록시에서 TLS를 종료한다면 신뢰할 프록시만 대상으로 전달 헤더를 구성하여 앱이 실제 HTTPS와 클라이언트 주소를 인식하도록 하세요. 현재 코드에는 이 배포 환경별 프록시 설정이 포함되어 있지 않습니다. `AllowedHosts`에는 운영 도메인을 명시하세요.
-- **키와 비밀 값**: 쿠키와 발송 대기열 보호용 Data Protection 키는 `App_Data/keys`에 유지됩니다. Windows에서는 DPAPI로 보호하므로 실행 계정과 복구 환경도 함께 고려하세요. 배포할 때 키 폴더를 지우지 말고 접근 권한을 제한하세요. 키를 잃으면 기존 쿠키와 대기 중인 메일을 복호화할 수 없습니다. 여러 서버를 운영한다면 호환되는 키 보호 방식과 공유 키 저장소를 별도로 구성해야 합니다. DB 비밀번호·푸시 개인 키·메일 API 키는 사용자 비밀 또는 운영 환경의 비밀 관리에 두고 소스에 넣지 마세요.
-- **운영 데이터**: DB와 필요한 키·미디어를 백업하고 복구를 확인하세요. 개발·테스트·운영 DB를 분리하고, SQL 변경은 백업 후 적용하세요. 회원 데이터가 담긴 `App_Data`와 테스트 계정 파일을 배포 소스나 공유 ZIP에 포함하지 마세요.
-- **서비스 운영**: 지원 중인 런타임과 패키지 버전을 확인하고, 계정 탈퇴·개인정보 삭제·보관 기간·약관 및 개인정보 안내를 서비스 정책에 맞춰 마련하세요.
+---
 
+**개발 기간**: 2026년 11월 30일 ~ 12월 11일
