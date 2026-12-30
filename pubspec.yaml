@@ -1,0 +1,32 @@
+name: k_lingo_flutter
+description: "K-Lingo offline-first Korean learning app with Netflix-inspired cinematic UI."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  audioplayers: ^6.1.0
+  video_player: ^2.9.2
+  flutter_svg: ^2.0.17
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/audio/hangul/
+    - assets/audio/phone/
+    - assets/audio/study/
+    - assets/videos/
+    - assets/images/design/
+    - assets/images/hangul/

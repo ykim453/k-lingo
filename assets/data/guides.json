@@ -1,0 +1,2900 @@
+{
+  "topics": [
+    {
+      "id": "letters",
+      "title": "한글 첫걸음",
+      "titleEnglish": "Hangul basics",
+      "subtitle": "자음과 모음을 모아 한 글자",
+      "subtitleEnglish": "Read your first Hangul syllables",
+      "tag": "1F · 한글",
+      "tagEnglish": "1F · Hangul"
+    },
+    {
+      "id": "sounds",
+      "title": "된소리와 거센소리",
+      "titleEnglish": "Plain, tense and aspirated sounds",
+      "subtitle": "달 · 딸 · 탈 비교와 듣기 퀴즈",
+      "subtitleEnglish": "Compare 달 · 딸 · 탈 and sound drill",
+      "tag": "1F · 발음",
+      "tagEnglish": "1F · Sounds"
+    },
+    {
+      "id": "liaison",
+      "title": "받침 이어 읽기",
+      "titleEnglish": "Connected pronunciation",
+      "subtitle": "연음과 소리 변화 8가지",
+      "subtitleEnglish": "Liaison and sound changes",
+      "tag": "1F · 연음",
+      "tagEnglish": "1F · Liaison"
+    },
+    {
+      "id": "mouth",
+      "title": "혀 위치 해부도",
+      "titleEnglish": "Tongue placement",
+      "subtitle": "조음 위치 6곳 SVG 도해와 발음",
+      "subtitleEnglish": "6 articulation SVG diagrams & audio",
+      "tag": "1F · 조음",
+      "tagEnglish": "1F · Articulation"
+    },
+    {
+      "id": "intonation",
+      "title": "강세와 억양",
+      "titleEnglish": "Rhythm and intonation",
+      "subtitle": "문장 끝 높낮이·강조·의미 덩어리",
+      "subtitleEnglish": "Pitch, emphasis and phrasing",
+      "tag": "1F · 억양",
+      "tagEnglish": "1F · Intonation"
+    },
+    {
+      "id": "word-order",
+      "title": "영어와 한국어 어순",
+      "titleEnglish": "Korean word order",
+      "subtitle": "SOV 구조 비교와 낱말 배열 연습",
+      "subtitleEnglish": "Compare SOV order and build sentences",
+      "tag": "2F · 어순",
+      "tagEnglish": "2F · Word Order"
+    },
+    {
+      "id": "pronouns",
+      "title": "나·너, 언제 생략할까?",
+      "titleEnglish": "When to omit I and you",
+      "subtitle": "대화 7가지로 배우는 주어 생략",
+      "subtitleEnglish": "7 dialogues on subject omission",
+      "tag": "2F · 생략",
+      "tagEnglish": "2F · Omission"
+    },
+    {
+      "id": "grammar",
+      "title": "문장 속 문법",
+      "titleEnglish": "Particles and endings",
+      "subtitle": "필수 조사·어미 20가지 분석과 퀴즈",
+      "subtitleEnglish": "20 essential particles & endings",
+      "tag": "2F · 문법",
+      "tagEnglish": "2F · Grammar"
+    },
+    {
+      "id": "register",
+      "title": "존댓말과 반말",
+      "titleEnglish": "Polite and casual speech",
+      "subtitle": "해체·해요체·하십시오체와 주체 높임",
+      "subtitleEnglish": "Speech levels and honorifics",
+      "tag": "2F · 높임",
+      "tagEnglish": "2F · Speech Levels"
+    },
+    {
+      "id": "loan",
+      "title": "외래어와 콩글리시",
+      "titleEnglish": "Loanwords and Konglish",
+      "subtitle": "영어에서 온 말과 한국어 속 뜻",
+      "subtitleEnglish": "Borrowed words & Korean usage",
+      "tag": "3F · 표현",
+      "tagEnglish": "3F · Loanwords"
+    },
+    {
+      "id": "songs",
+      "title": "동요 교실",
+      "titleEnglish": "Learn with songs",
+      "subtitle": "동요 표현과 가나다 한 걸음 반주",
+      "subtitleEnglish": "Songs & original Hangul accompaniment",
+      "tag": "3F · 노래",
+      "tagEnglish": "3F · Songs"
+    }
+  ],
+  "letters": {
+    "consonants": [
+      {
+        "syllable": "가",
+        "jamo": "ㄱ",
+        "reading": "ga",
+        "audio": "audio/hangul/가.wav"
+      },
+      {
+        "syllable": "나",
+        "jamo": "ㄴ",
+        "reading": "na",
+        "audio": "audio/hangul/나.wav"
+      },
+      {
+        "syllable": "다",
+        "jamo": "ㄷ",
+        "reading": "da",
+        "audio": "audio/hangul/다.wav"
+      },
+      {
+        "syllable": "라",
+        "jamo": "ㄹ",
+        "reading": "ra",
+        "audio": "audio/hangul/라.wav"
+      },
+      {
+        "syllable": "마",
+        "jamo": "ㅁ",
+        "reading": "ma",
+        "audio": "audio/hangul/마.wav"
+      },
+      {
+        "syllable": "바",
+        "jamo": "ㅂ",
+        "reading": "ba",
+        "audio": "audio/hangul/바.wav"
+      },
+      {
+        "syllable": "사",
+        "jamo": "ㅅ",
+        "reading": "sa",
+        "audio": "audio/hangul/사.wav"
+      },
+      {
+        "syllable": "아",
+        "jamo": "ㅇ",
+        "reading": "a",
+        "audio": "audio/hangul/아.wav"
+      },
+      {
+        "syllable": "자",
+        "jamo": "ㅈ",
+        "reading": "ja",
+        "audio": "audio/hangul/자.wav"
+      },
+      {
+        "syllable": "차",
+        "jamo": "ㅊ",
+        "reading": "cha",
+        "audio": "audio/hangul/차.wav"
+      },
+      {
+        "syllable": "카",
+        "jamo": "ㅋ",
+        "reading": "ka",
+        "audio": "audio/hangul/카.wav"
+      },
+      {
+        "syllable": "타",
+        "jamo": "ㅌ",
+        "reading": "ta",
+        "audio": "audio/hangul/타.wav"
+      },
+      {
+        "syllable": "파",
+        "jamo": "ㅍ",
+        "reading": "pa",
+        "audio": "audio/hangul/파.wav"
+      },
+      {
+        "syllable": "하",
+        "jamo": "ㅎ",
+        "reading": "ha",
+        "audio": "audio/hangul/하.wav"
+      }
+    ],
+    "vowels": [
+      {
+        "syllable": "아",
+        "jamo": "ㅏ",
+        "reading": "a",
+        "audio": "audio/hangul/아.wav",
+        "below": false
+      },
+      {
+        "syllable": "야",
+        "jamo": "ㅑ",
+        "reading": "ya",
+        "audio": "audio/hangul/야.wav",
+        "below": false
+      },
+      {
+        "syllable": "어",
+        "jamo": "ㅓ",
+        "reading": "eo",
+        "audio": "audio/hangul/어.wav",
+        "below": false
+      },
+      {
+        "syllable": "여",
+        "jamo": "ㅕ",
+        "reading": "yeo",
+        "audio": "audio/hangul/여.wav",
+        "below": false
+      },
+      {
+        "syllable": "오",
+        "jamo": "ㅗ",
+        "reading": "o",
+        "audio": "audio/hangul/오.wav",
+        "below": true
+      },
+      {
+        "syllable": "요",
+        "jamo": "ㅛ",
+        "reading": "yo",
+        "audio": "audio/hangul/요.wav",
+        "below": true
+      },
+      {
+        "syllable": "우",
+        "jamo": "ㅜ",
+        "reading": "u",
+        "audio": "audio/hangul/우.wav",
+        "below": true
+      },
+      {
+        "syllable": "유",
+        "jamo": "ㅠ",
+        "reading": "yu",
+        "audio": "audio/hangul/유.wav",
+        "below": true
+      },
+      {
+        "syllable": "으",
+        "jamo": "ㅡ",
+        "reading": "eu",
+        "audio": "audio/hangul/으.wav",
+        "below": true
+      },
+      {
+        "syllable": "이",
+        "jamo": "ㅣ",
+        "reading": "i",
+        "audio": "audio/hangul/이.wav",
+        "below": false
+      }
+    ],
+    "expansion": [
+      {
+        "title": "오른쪽 모음과 아래쪽 모음",
+        "titleEnglish": "Vowels to the right and below",
+        "ko": "가 = ㄱ + ㅏ / 고 = ㄱ + ㅗ. ㅏ·ㅓ·ㅣ는 자음 오른쪽에, ㅗ·ㅜ·ㅡ는 자음 아래에 써요.",
+        "en": "Write ㅏ, ㅓ and ㅣ to the right of the consonant. Write ㅗ, ㅜ and ㅡ below it."
+      },
+      {
+        "title": "한 글자, 세 자리",
+        "titleEnglish": "Three positions in a block",
+        "ko": "한 = ㅎ + ㅏ + ㄴ. 먼저 첫소리 ㅎ, 다음 모음 ㅏ, 마지막 받침 ㄴ을 읽어요.",
+        "en": "Read the initial consonant first, then the vowel, then the final consonant if there is one."
+      },
+      {
+        "title": "모음 앞의 ㅇ",
+        "titleEnglish": "The letter ㅇ before a vowel",
+        "ko": "아·어·오의 첫 ㅇ은 소리가 없고, 강·공의 끝 ㅇ은 코로 울리는 소리예요.",
+        "en": "Initial ㅇ is silent; final ㅇ at the end of a syllable sounds like ng."
+      },
+      {
+        "title": "다음에 만날 글자",
+        "titleEnglish": "After the basic letters",
+        "ko": "기본 글자 다음에는 ㄲ·ㄸ·ㅃ·ㅆ·ㅉ와 ㅐ·ㅔ·ㅘ·ㅝ 같은 모음도 익혀요.",
+        "en": "Learn tense consonants (ㄲ, ㄸ...) and compound vowels (ㅐ, ㅔ, ㅘ, ㅝ) next."
+      }
+    ],
+    "check": {
+      "question": "‘한’에서 받침은 무엇인가요?",
+      "questionEnglish": "Which letter at the bottom of 한 is the final consonant?",
+      "choices": [
+        "ㅎ",
+        "ㅏ",
+        "ㄴ"
+      ],
+      "choicesEnglish": [
+        "ㅎ",
+        "ㅏ",
+        "ㄴ"
+      ],
+      "answer": 2,
+      "why": "글자 아래에 있는 ㄴ이 받침이에요. ㅎ은 첫소리이고 ㅏ는 모음이에요.",
+      "whyEnglish": "ㄴ is the final consonant. ㅎ is the first sound and ㅏ is the vowel."
+    }
+  },
+  "sounds": {
+    "groups": [
+      {
+        "name": "예사소리",
+        "nameEnglish": "Plain consonants",
+        "chars": "ㄱ ㄷ ㅂ ㅅ ㅈ",
+        "word": "달",
+        "meaning": "moon",
+        "tip": "혀끝을 윗잇몸에 댔다 떼면서 시작해요.",
+        "tipEnglish": "Touch the ridge behind your upper teeth with the tip of your tongue, then release.",
+        "audio": "audio/hangul/달.wav"
+      },
+      {
+        "name": "된소리",
+        "nameEnglish": "Tense consonants",
+        "chars": "ㄲ ㄸ ㅃ ㅆ ㅉ",
+        "word": "딸",
+        "meaning": "daughter",
+        "tip": "같은 자리에서 힘을 모아 짧게 시작해요.",
+        "tipEnglish": "Use the same point of contact and start the sound with a short, firm release.",
+        "audio": "audio/hangul/딸.wav"
+      },
+      {
+        "name": "거센소리",
+        "nameEnglish": "Aspirated consonants",
+        "chars": "ㅋ ㅌ ㅍ ㅊ",
+        "word": "탈",
+        "meaning": "mask",
+        "tip": "혀끝을 떼면서 숨을 세게 내보내요.",
+        "tipEnglish": "Release your tongue tip with a burst of air.",
+        "audio": "audio/hangul/탈.wav"
+      }
+    ],
+    "spellingNotes": [
+      {
+        "word": "국밥",
+        "reading": "국빱",
+        "ko": "받침 ㄱ 뒤에서 ㅂ이 된소리로 나요.",
+        "en": "(rice soup): ㅂ is pronounced as tense ㅃ after final ㄱ.",
+        "audio": "audio/hangul/국밥.wav"
+      },
+      {
+        "word": "좋다",
+        "reading": "조타",
+        "ko": "받침 ㅎ과 다음 ㄷ이 만나 거센소리 ㅌ으로 나요.",
+        "en": "(to be good): Final ㅎ and ㄷ combine into aspirated ㅌ.",
+        "audio": "audio/hangul/좋다.wav"
+      },
+      {
+        "word": "옷이",
+        "reading": "오시",
+        "ko": "모음으로 시작하는 조사 앞에서는 받침 ㅅ이 다음 음절의 첫소리로 이어져요.",
+        "en": "(clothes, subject): Final ㅅ becomes the first sound of the vowel-initial particle.",
+        "audio": "audio/hangul/옷이.wav"
+      }
+    ],
+    "check": {
+      "question": "‘된소리’ 연습 방법으로 알맞은 것은?",
+      "questionEnglish": "How can you practice tense consonants?",
+      "choices": [
+        "목을 아프게 조이며 크게 외쳐요.",
+        "같은 조음 위치에서 소리 시작의 긴장을 비교해요."
+      ],
+      "choicesEnglish": [
+        "Shout while squeezing your throat.",
+        "Keep the same contact point and compare how firmly the sound starts."
+      ],
+      "answer": 1,
+      "why": "된소리는 큰 목소리와 같은 뜻이 아니에요. 편안한 음량에서 짧고 단단한 시작을 연습해요.",
+      "whyEnglish": "Try a short, firm onset at a comfortable volume."
+    }
+  },
+  "liaison": {
+    "examples": [
+      {
+        "spelling": "했을 때",
+        "reading": "해쓸 때",
+        "pieces": "했- + -을 | 때",
+        "gloss": "when (someone) did it",
+        "audio": "audio/study/liaison-did.wav",
+        "sentence": "처음 운전했을 때 많이 떨렸어요.",
+        "meaning": "I was nervous the first time I drove.",
+        "sentenceAudio": "audio/study/liaison-line-did.wav",
+        "reason": "‘을’의 첫 글자 ㅇ은 소리가 없어요. ‘했’의 받침 ㅆ이 다음 음절의 첫소리가 되어 [쓸]로 들려요.",
+        "reasonEnglish": "The initial ㅇ of 을 is silent. Final ㅆ links to the next syllable, so 을 sounds like [쓸].",
+        "tip": "[해]에서 멈추지 말고 [쓸]까지 한 번에 말해 보세요. 쓸 때는 ‘했을 때’처럼 띄어 써요.",
+        "tipEnglish": "Say [해쓸] in one flow and leave a space before 때 in writing."
+      },
+      {
+        "spelling": "옷이",
+        "reading": "오시",
+        "pieces": "옷 + 이",
+        "gloss": "clothes (subject)",
+        "audio": "audio/hangul/옷이.wav",
+        "sentence": "이 옷이 잘 어울려요.",
+        "meaning": "These clothes look good on you.",
+        "sentenceAudio": "audio/study/liaison-line-clothes.wav",
+        "reason": "‘옷’ 뒤에 모음으로 시작하는 조사 ‘이’가 붙어 받침 ㅅ이 [시]로 이어져요.",
+        "reasonEnglish": "Final ㅅ in 옷 links to the vowel-initial particle 이, producing [시].",
+        "tip": "‘옷’과 ‘이’를 끊지 말고 [오시]라고 읽어요.",
+        "tipEnglish": "Say [오시] without a break and keep ㅅ in spelling."
+      },
+      {
+        "spelling": "먹어요",
+        "reading": "머거요",
+        "pieces": "먹- + -어요",
+        "gloss": "eat / eats",
+        "audio": "audio/study/liaison-eat.wav",
+        "sentence": "아침에 빵을 먹어요.",
+        "meaning": "I eat bread in the morning.",
+        "sentenceAudio": "audio/study/liaison-line-eat.wav",
+        "reason": "어미 ‘-어요’가 모음으로 시작해서 받침 ㄱ을 다음 음절 첫소리로 발음해요.",
+        "reasonEnglish": "Final ㄱ in 먹 moves to the start of -어요, producing [머거요].",
+        "tip": "[머]를 말한 뒤 바로 [거요]로 이어 보세요.",
+        "tipEnglish": "Link [머] directly to [거요]."
+      },
+      {
+        "spelling": "집에",
+        "reading": "지베",
+        "pieces": "집 + 에",
+        "gloss": "to / at home",
+        "audio": "audio/study/liaison-home.wav",
+        "sentence": "저는 집에 가요.",
+        "meaning": "I am going home.",
+        "sentenceAudio": "audio/study/liaison-line-home.wav",
+        "reason": "장소 조사 ‘에’가 모음으로 시작해 받침 ㅂ이 [베]로 이어져요.",
+        "reasonEnglish": "Final ㅂ in 집 links to 에, sounding like [베].",
+        "tip": "[지]에서 입술을 붙였다가 다음 모음과 함께 떼며 [베]라고 말해 보세요.",
+        "tipEnglish": "Close lips for ㅂ after [지] and release into [베]."
+      },
+      {
+        "spelling": "꽃이",
+        "reading": "꼬치",
+        "pieces": "꽃 + 이",
+        "gloss": "flower (subject)",
+        "audio": "audio/study/liaison-flower.wav",
+        "sentence": "봄이 되면 꽃이 피어요.",
+        "meaning": "Flowers bloom in spring.",
+        "sentenceAudio": "audio/study/liaison-line-flower.wav",
+        "reason": "‘꽃’을 혼자 읽으면 [꼳]이지만, 조사 ‘이’가 붙으면 원래 받침 ㅊ이 이어져 [치]가 돼요.",
+        "reasonEnglish": "Before the vowel-initial particle 이, the original ㅊ links to form [치].",
+        "tip": "뒤의 [치]에서 숨이 살짝 나오는지 느껴 보세요.",
+        "tipEnglish": "Feel the small release of air in [치]."
+      },
+      {
+        "spelling": "웃어요",
+        "reading": "우서요",
+        "pieces": "웃- + -어요",
+        "gloss": "smile / smiles",
+        "audio": "audio/study/liaison-smile.wav",
+        "sentence": "동생이 활짝 웃어요.",
+        "meaning": "My younger sibling smiles brightly.",
+        "sentenceAudio": "audio/study/liaison-line-smile.wav",
+        "reason": "어미 ‘-어요’ 앞에서 받침 ㅅ이 다음 음절 첫소리로 이어져 [서]가 돼요.",
+        "reasonEnglish": "Final ㅅ of 웃 moves to the following syllable, forming [서].",
+        "tip": "[우] 다음에 힘을 주지 않고 [서요]를 붙여 보세요.",
+        "tipEnglish": "Link plain [서요] to [우]."
+      },
+      {
+        "spelling": "갔어요",
+        "reading": "가써요",
+        "pieces": "갔- + -어요",
+        "gloss": "went",
+        "audio": "audio/study/liaison-went.wav",
+        "sentence": "어제 시장에 갔어요.",
+        "meaning": "I went to the market yesterday.",
+        "sentenceAudio": "audio/study/liaison-line-went.wav",
+        "reason": "받침 ㅆ이 모음 어미 ‘-어요’로 이어져 된소리 [써]가 돼요.",
+        "reasonEnglish": "Final ㅆ links to -어요, producing tense [써].",
+        "tip": "‘웃어요 [우서요]’와 ‘갔어요 [가써요]’를 번갈아 들어 보세요.",
+        "tipEnglish": "Compare plain [서] in 웃어요 with tense [써] in 갔어요."
+      },
+      {
+        "spelling": "먹다",
+        "reading": "먹따",
+        "pieces": "먹- + -다",
+        "gloss": "to eat (dictionary form)",
+        "audio": "audio/study/liaison-dictionary.wav",
+        "sentence": "‘먹다’는 사전에 나오는 말이에요.",
+        "meaning": "“To eat” is the dictionary form.",
+        "sentenceAudio": "audio/study/liaison-line-dictionary.wav",
+        "reason": "뒤 음절이 자음 ㄷ으로 시작해 받침 ㄱ 뒤의 ㄷ이 된소리 [ㄸ]로 바뀌어요(된소리되기).",
+        "reasonEnglish": "Final ㄱ stays in 먹 and the following ㄷ becomes tense [ㄸ] (tensification).",
+        "tip": "‘먹어요’와 ‘먹다’를 번갈아 들어 보세요.",
+        "tipEnglish": "Compare 먹어요 (liaison) with 먹다 (tensification)."
+      }
+    ],
+    "listenQuiz": {
+      "audio": "audio/study/liaison-rice.wav",
+      "choices": [
+        "바블",
+        "밥을"
+      ],
+      "answer": 1,
+      "why": "‘밥’에 조사 ‘을’이 붙어 [바블]로 읽고, 글로는 ‘밥을’이라고 써요.",
+      "whyEnglish": "밥 (rice) + 을 is pronounced [바블] and spelled 밥을."
+    },
+    "check": {
+      "question": "‘먹는’의 표준 발음은?",
+      "questionEnglish": "How is 먹는 pronounced in standard Korean?",
+      "choices": [
+        "머그는",
+        "멍는",
+        "먹뜨는"
+      ],
+      "choicesEnglish": [
+        "머그는",
+        "멍는",
+        "먹뜨는"
+      ],
+      "answer": 1,
+      "why": "ㄱ 받침이 ㄴ 앞에서 [ㅇ]으로 바뀌어 [멍는]으로 읽어요.",
+      "whyEnglish": "Final ㄱ becomes nasal [ㅇ] before ㄴ, giving [멍는]."
+    }
+  },
+  "mouth": {
+    "places": [
+      {
+        "id": "tip",
+        "chars": "ㄷ · ㄸ · ㅌ",
+        "name": "혀끝과 윗잇몸",
+        "nameEnglish": "Tongue tip and gum ridge",
+        "tip": "혀끝을 윗앞니 바로 뒤의 도톰한 잇몸에 댔다 떼세요.",
+        "tipEnglish": "Touch the ridge just behind the upper front teeth with your tongue tip, then release.",
+        "svgKo": "assets/images/hangul/tip.svg",
+        "svgEn": "assets/images/hangul/tip-en.svg",
+        "words": [
+          {
+            "text": "다",
+            "audio": "audio/hangul/다.wav"
+          },
+          {
+            "text": "따",
+            "audio": "audio/hangul/따.wav"
+          },
+          {
+            "text": "타",
+            "audio": "audio/hangul/타.wav"
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "chars": "ㄱ · ㄲ · ㅋ",
+        "name": "혀 뒤와 여린입천장",
+        "nameEnglish": "Back of the tongue and soft palate",
+        "tip": "혀끝은 아래에 두고 혀 뒷부분을 입천장 뒤쪽 부드러운 부분에 댔다 떼세요.",
+        "tipEnglish": "Keep the tongue tip down and raise the back of the tongue to the soft palate.",
+        "svgKo": "assets/images/hangul/back.svg",
+        "svgEn": "assets/images/hangul/back-en.svg",
+        "words": [
+          {
+            "text": "가",
+            "audio": "audio/hangul/가.wav"
+          },
+          {
+            "text": "까",
+            "audio": "audio/hangul/까.wav"
+          },
+          {
+            "text": "카",
+            "audio": "audio/hangul/카.wav"
+          }
+        ]
+      },
+      {
+        "id": "front",
+        "chars": "ㅈ · ㅉ · ㅊ",
+        "name": "혀 앞과 센입천장",
+        "nameEnglish": "Front of the tongue and hard palate",
+        "tip": "혀 앞부분으로 단단한 입천장 앞쪽을 잠깐 막았다가 좁게 열어요.",
+        "tipEnglish": "Briefly block airflow near the front of the hard palate, then release into a narrow opening.",
+        "svgKo": "assets/images/hangul/front.svg",
+        "svgEn": "assets/images/hangul/front-en.svg",
+        "words": [
+          {
+            "text": "자",
+            "audio": "audio/hangul/자.wav"
+          },
+          {
+            "text": "짜",
+            "audio": "audio/hangul/짜.wav"
+          },
+          {
+            "text": "차",
+            "audio": "audio/hangul/차.wav"
+          }
+        ]
+      },
+      {
+        "id": "slit",
+        "chars": "ㅅ · ㅆ",
+        "name": "윗잇몸 가까이 좁은 틈",
+        "nameEnglish": "Narrow gap near the gum ridge",
+        "tip": "혀 앞부분을 윗잇몸 가까이 올리되 공기가 지나갈 좁은 틈을 남겨요.",
+        "tipEnglish": "Raise the front of the tongue near the gum ridge, leaving a narrow gap for air.",
+        "svgKo": "assets/images/hangul/slit.svg",
+        "svgEn": "assets/images/hangul/slit-en.svg",
+        "words": [
+          {
+            "text": "사",
+            "audio": "audio/hangul/사.wav"
+          },
+          {
+            "text": "싸",
+            "audio": "audio/hangul/싸.wav"
+          }
+        ]
+      },
+      {
+        "id": "lips",
+        "chars": "ㅂ · ㅃ · ㅍ",
+        "name": "두 입술",
+        "nameEnglish": "Both lips",
+        "tip": "두 입술을 붙였다 떼세요. 혀가 입천장에 닿을 필요는 없어요.",
+        "tipEnglish": "Press your upper and lower lips together, then open them.",
+        "svgKo": "assets/images/hangul/lips.svg",
+        "svgEn": "assets/images/hangul/lips-en.svg",
+        "words": [
+          {
+            "text": "바",
+            "audio": "audio/hangul/바.wav"
+          },
+          {
+            "text": "빠",
+            "audio": "audio/hangul/빠.wav"
+          },
+          {
+            "text": "파",
+            "audio": "audio/hangul/파.wav"
+          }
+        ]
+      },
+      {
+        "id": "glottis",
+        "chars": "ㅎ",
+        "name": "목 안의 성문",
+        "nameEnglish": "Glottis",
+        "tip": "‘하’의 첫소리는 목 안 성문을 숨이 지나가며 나요. 혀가 닿는 자리는 없어요.",
+        "tipEnglish": "The first sound of 하 comes from air passing through the glottis with no tongue contact.",
+        "svgKo": "assets/images/hangul/glottis.svg",
+        "svgEn": "assets/images/hangul/glottis-en.svg",
+        "words": [
+          {
+            "text": "하",
+            "audio": "audio/hangul/하.wav"
+          }
+        ]
+      }
+    ],
+    "check": {
+      "question": "ㅂ·ㅃ·ㅍ을 시작할 때 주로 닿는 곳은?",
+      "questionEnglish": "Which parts touch when you start ㅂ, ㅃ or ㅍ?",
+      "choices": [
+        "두 입술",
+        "혀 뒤와 목젖"
+      ],
+      "choicesEnglish": [
+        "The upper and lower lips.",
+        "The back of the tongue and the uvula."
+      ],
+      "answer": 0,
+      "why": "두 입술을 붙여 공기를 막았다가 떼는 소리예요.",
+      "whyEnglish": "Both lips close to block the air and then open to release it."
+    }
+  },
+  "intonation": {
+    "units": [
+      {
+        "title": "알려 주기와 물어보기",
+        "titleEnglish": "Making a statement or asking a question",
+        "intro": "친구에게 지금 출발한다고 알리거나, 지금 출발하는지 물어보세요.",
+        "introEnglish": "Tell a friend you’re leaving now, or ask whether they’re leaving now.",
+        "examples": [
+          {
+            "id": "tell",
+            "text": "지금 가요.",
+            "translation": "I’m going now.",
+            "cue": "끝을 내려서 ↘",
+            "cueEnglish": "Let your pitch fall at the end ↘",
+            "meaning": "지금 간다는 소식을 알려 줘요.",
+            "meaningEnglish": "You are telling someone you are going now.",
+            "focus": "가요",
+            "shape": [
+              45,
+              54,
+              50,
+              36,
+              17
+            ],
+            "audio": "audio/study/tone-tell.wav"
+          },
+          {
+            "id": "ask",
+            "text": "지금 가요?",
+            "translation": "Are you going now?",
+            "cue": "끝을 올려서 ↗",
+            "cueEnglish": "Let your pitch rise at the end ↗",
+            "meaning": "지금 가는지 상대에게 확인해요.",
+            "meaningEnglish": "You are asking someone if they are going now.",
+            "focus": "가요",
+            "shape": [
+              38,
+              45,
+              38,
+              54,
+              80
+            ],
+            "audio": "audio/study/tone-ask.wav"
+          }
+        ],
+        "note": "같은 ‘-요’ 문장도 끝의 높낮이에 따라 진술과 질문이 달라져요.",
+        "noteEnglish": "Changing pitch at the end of the same -요 sentence shifts statement to question.",
+        "quiz": {
+          "audio": "audio/study/tone-ask.wav",
+          "question": "이 소리는 어떤 뜻으로 들리나요?",
+          "questionEnglish": "What does the speaker mean?",
+          "choices": [
+            "지금 가는지 물어봐요.",
+            "지금 간다고 알려 줘요."
+          ],
+          "choicesEnglish": [
+            "They are asking whether someone is going now.",
+            "They are saying they are going now."
+          ],
+          "answer": 0,
+          "reason": "끝을 올린 ‘지금 가요?’로 상대가 지금 가는지 확인하는 예시예요.",
+          "reasonEnglish": "The rising ending checks whether the listener is leaving."
+        }
+      },
+      {
+        "title": "누가, 무엇을 강조할까?",
+        "titleEnglish": "Emphasizing who or what",
+        "intro": "같은 문장이라도 알고 싶은 정보에 맞춰 두드러지게 말하는 부분이 달라져요.",
+        "introEnglish": "Emphasize different words depending on which information matters.",
+        "examples": [
+          {
+            "id": "person",
+            "text": "제가 차를 주문했어요.",
+            "translation": "I ordered tea.",
+            "cue": "‘제가’를 두드러지게",
+            "cueEnglish": "Emphasize 제가 (I)",
+            "meaning": "“누가 차를 주문했어요?”에 답해요.",
+            "meaningEnglish": "Answers: Who ordered tea?",
+            "focus": "제가",
+            "shape": [
+              80,
+              68,
+              42,
+              37,
+              22
+            ],
+            "audio": "audio/study/tone-person.wav"
+          },
+          {
+            "id": "object",
+            "text": "제가 차를 주문했어요.",
+            "translation": "I ordered tea.",
+            "cue": "‘차를’을 두드러지게",
+            "cueEnglish": "Emphasize 차를 (tea)",
+            "meaning": "“뭘 주문했어요?”에 답해요.",
+            "meaningEnglish": "Answers: What did you order?",
+            "focus": "차를",
+            "shape": [
+              36,
+              40,
+              82,
+              54,
+              22
+            ],
+            "audio": "audio/study/tone-object.wav"
+          }
+        ],
+        "note": "강조할 때는 높낮이, 길이, 소리의 세기가 함께 달라질 수 있어요.",
+        "noteEnglish": "Emphasis can change pitch, duration and loudness.",
+        "quiz": {
+          "audio": "audio/study/tone-object.wav",
+          "question": "두드러진 부분과 어울리는 질문을 골라 보세요.",
+          "questionEnglish": "Choose the question that fits the emphasized words.",
+          "choices": [
+            "누가 주문했어요?",
+            "무엇을 주문했어요?"
+          ],
+          "choicesEnglish": [
+            "누가 주문했어요? (Who ordered?)",
+            "무엇을 주문했어요? (What did you order?)"
+          ],
+          "answer": 1,
+          "reason": "‘차를’을 두드러지게 말해 무엇을 주문했는지 알려 줘요.",
+          "reasonEnglish": "The speaker emphasizes 차를 (tea), answering what was ordered."
+        }
+      },
+      {
+        "title": "뜻이 이어지는 덩어리",
+        "titleEnglish": "Grouping words into phrases",
+        "intro": "긴 문장을 뜻이 이어지는 부분으로 나누어 말해 보세요.",
+        "introEnglish": "Break a long sentence into meaningful groups of words.",
+        "examples": [
+          {
+            "id": "chunks",
+            "text": "오늘은 / 집에서 / 공부해요.",
+            "translation": "Today, I’m studying at home.",
+            "cue": "세 덩어리로 연습",
+            "cueEnglish": "Practice in three groups",
+            "meaning": "오늘의 상황 → 장소 → 하는 일을 차례로 말해요.",
+            "meaningEnglish": "Say the time, then the place, then the action.",
+            "focus": "집에서",
+            "shape": [
+              48,
+              63,
+              40,
+              57,
+              22
+            ],
+            "audio": "audio/study/tone-chunks.wav"
+          },
+          {
+            "id": "smooth",
+            "text": "오늘은 집에서 공부해요.",
+            "translation": "I’m studying at home today.",
+            "cue": "조금 더 자연스럽게 이어서",
+            "cueEnglish": "Connect the groups more smoothly",
+            "meaning": "익숙해지면 덩어리 사이의 멈춤을 줄여 말해요.",
+            "meaningEnglish": "Shorten the pauses as the sentence becomes familiar.",
+            "focus": "공부해요",
+            "shape": [
+              44,
+              56,
+              40,
+              50,
+              20
+            ],
+            "audio": "audio/study/tone-smooth.wav"
+          }
+        ],
+        "note": "명사와 조사(‘도서관에서’)는 따로 떼지 않고 한 덩어리로 말해요.",
+        "noteEnglish": "Keep particles attached to their nouns as one phrase.",
+        "quiz": {
+          "audio": "audio/study/tone-chunks.wav",
+          "question": "빗금으로 나눈 부분은 무엇을 연습하기 위한 걸까요?",
+          "questionEnglish": "What are the groups separated by slashes for?",
+          "choices": [
+            "뜻이 이어지는 부분끼리 묶어 말하기",
+            "모든 단어의 첫 음절을 세게 말하기"
+          ],
+          "choicesEnglish": [
+            "Say related words together.",
+            "Stress the first syllable of every word."
+          ],
+          "answer": 0,
+          "reason": "단어마다 힘을 주기보다 뜻이 이어지는 덩어리를 소리 내어 읽는 연습이에요.",
+          "reasonEnglish": "Read each group as one unit of meaning."
+        }
+      }
+    ]
+  },
+  "wordOrder": {
+    "units": [
+      {
+        "label": "동사의 자리",
+        "labelEnglish": "Verb position",
+        "title": "무엇을 읽는지, 언제 알 수 있을까요?",
+        "titleEnglish": "When do you find out what Minji is reading?",
+        "examples": [
+          {
+            "label": "기본 어순",
+            "labelEnglish": "Basic order",
+            "en": [
+              [
+                "Minji",
+                "S"
+              ],
+              [
+                "reads",
+                "V"
+              ],
+              [
+                "a book.",
+                "O"
+              ]
+            ],
+            "ko": [
+              [
+                "민지가",
+                "S"
+              ],
+              [
+                "책을",
+                "O"
+              ],
+              [
+                "읽어요.",
+                "V"
+              ]
+            ],
+            "why": "영어는 주어 → 동사 → 목적어, 한국어는 주어 → 목적어 → 동사 순서예요.",
+            "whyEnglish": "English puts the verb after the subject; Korean ends with the verb 읽어요."
+          }
+        ],
+        "drill": {
+          "kind": "build",
+          "en": "Sua drinks juice.",
+          "prompt": "수아가 무엇을 마시는지 말해 보세요.",
+          "promptEnglish": "Say what Sua is drinking.",
+          "bank": [
+            "마셔요",
+            "주스를",
+            "수아가"
+          ],
+          "basic": [
+            2,
+            1,
+            0
+          ],
+          "other": [
+            1,
+            2,
+            0
+          ],
+          "ok": "‘수아가 주스를 마셔요.’ 행동인 ‘마셔요’가 마지막에 왔어요.",
+          "okEnglish": "수아가 주스를 마셔요. The verb 마셔요 comes last.",
+          "alt": "‘주스를 수아가 마셔요’도 가능해요. 기본 어순은 ‘수아가 주스를 마셔요’예요.",
+          "altEnglish": "주스를 수아가 마셔요 also works when emphasizing juice."
+        }
+      },
+      {
+        "label": "조사와 어순",
+        "labelEnglish": "Particles and word order",
+        "title": "누가 누구를 도와요?",
+        "titleEnglish": "Who helps whom?",
+        "examples": [
+          {
+            "label": "기본 문장",
+            "labelEnglish": "Basic order",
+            "en": [
+              [
+                "Yuna",
+                "S"
+              ],
+              [
+                "helps",
+                "V"
+              ],
+              [
+                "Minho.",
+                "O"
+              ]
+            ],
+            "ko": [
+              [
+                "유나가",
+                "S"
+              ],
+              [
+                "민호를",
+                "O"
+              ],
+              [
+                "도와요.",
+                "V"
+              ]
+            ],
+            "why": "‘유나가’의 가는 돕는 사람, ‘민호를’의 를은 도움을 받는 사람이에요.",
+            "whyEnglish": "가 marks the helper (Yuna) and 를 marks the receiver (Minho)."
+          },
+          {
+            "label": "자리 바꾸기",
+            "labelEnglish": "Change the order",
+            "en": [
+              [
+                "Yuna",
+                "S"
+              ],
+              [
+                "helps",
+                "V"
+              ],
+              [
+                "Minho.",
+                "O"
+              ]
+            ],
+            "ko": [
+              [
+                "민호를",
+                "O"
+              ],
+              [
+                "유나가",
+                "S"
+              ],
+              [
+                "도와요.",
+                "V"
+              ]
+            ],
+            "why": "민호를 앞에 두어도 조사가 그대로여서 돕는 사람은 여전히 유나예요.",
+            "whyEnglish": "Moving 민호를 forward keeps the particles, so Yuna still helps Minho."
+          },
+          {
+            "label": "조사 바꾸기",
+            "labelEnglish": "Change the particles",
+            "en": [
+              [
+                "Minho",
+                "S"
+              ],
+              [
+                "helps",
+                "V"
+              ],
+              [
+                "Yuna.",
+                "O"
+              ]
+            ],
+            "ko": [
+              [
+                "유나를",
+                "O"
+              ],
+              [
+                "민호가",
+                "S"
+              ],
+              [
+                "도와요.",
+                "V"
+              ]
+            ],
+            "why": "조사를 바꾸면 누가 돕는지도 바뀌어요.",
+            "whyEnglish": "Swapping particles reverses who helps whom."
+          }
+        ],
+        "drill": {
+          "kind": "choose",
+          "prompt": "“지수를 준호가 도와요.” 도움을 받는 사람은 누구예요?",
+          "promptEnglish": "In 지수를 준호가 도와요., who receives help?",
+          "choices": [
+            "지수",
+            "준호"
+          ],
+          "choicesEnglish": [
+            "지수 (Jisu)",
+            "준호 (Junho)"
+          ],
+          "answer": 0,
+          "ok": "맞아요. ‘지수’에 ‘를’이 붙어서 도움을 받는 사람이에요.",
+          "okEnglish": "Correct. 를 marks Jisu as the person receiving help.",
+          "retry": "‘준호가’의 ‘가’는 돕는 사람을 표시해요. ‘를’이 붙은 사람을 찾아보세요.",
+          "retryEnglish": "가 marks the helper; look for the name marked with 를."
+        }
+      },
+      {
+        "label": "목적어 없는 문장",
+        "labelEnglish": "Sentences without an object",
+        "title": "주어 다음에 바로 동사가 올 때도 있어요",
+        "titleEnglish": "A verb can follow the subject directly",
+        "examples": [
+          {
+            "label": "주어 + 동사",
+            "labelEnglish": "Subject + Verb",
+            "en": [
+              [
+                "The baby",
+                "S"
+              ],
+              [
+                "sleeps.",
+                "V"
+              ]
+            ],
+            "ko": [
+              [
+                "아기가",
+                "S"
+              ],
+              [
+                "자요.",
+                "V"
+              ]
+            ],
+            "why": "목적어가 필요 없는 동사는 주어 다음에 바로 와요.",
+            "whyEnglish": "Intransitive verbs like 자다 follow the subject directly."
+          }
+        ],
+        "drill": {
+          "kind": "build",
+          "en": "The child laughs.",
+          "prompt": "누가 웃는지 두 낱말로 말해 보세요.",
+          "promptEnglish": "Use two words to say who is laughing.",
+          "bank": [
+            "웃어요",
+            "아이가"
+          ],
+          "basic": [
+            1,
+            0
+          ],
+          "ok": "‘아이가 웃어요.’ 주어와 동사만으로 뜻이 통해요.",
+          "okEnglish": "아이가 웃어요. Complete with subject and verb."
+        }
+      },
+      {
+        "label": "시간과 장소",
+        "labelEnglish": "Time and place",
+        "title": "언제, 어디서 하는지도 붙여요",
+        "titleEnglish": "Add when and where an action happens",
+        "examples": [
+          {
+            "label": "확장 문장",
+            "labelEnglish": "Expanded sentence",
+            "en": [
+              [
+                "I",
+                "S"
+              ],
+              [
+                "study",
+                "V"
+              ],
+              [
+                "Korean",
+                "O"
+              ],
+              [
+                "at the library",
+                "L"
+              ],
+              [
+                "today.",
+                "T"
+              ]
+            ],
+            "ko": [
+              [
+                "저는",
+                "S"
+              ],
+              [
+                "오늘",
+                "T"
+              ],
+              [
+                "도서관에서",
+                "L"
+              ],
+              [
+                "한국어를",
+                "O"
+              ],
+              [
+                "공부해요.",
+                "V"
+              ]
+            ],
+            "why": "시간과 장소를 동사 앞에 두고 서술어는 보통 끝에 와요.",
+            "whyEnglish": "Time and place come before the verb at the end."
+          }
+        ],
+        "drill": {
+          "kind": "build",
+          "en": "I read a book at home.",
+          "prompt": "사람, 장소, 대상, 행동 순서로 만들어 보세요.",
+          "promptEnglish": "Build: person, place, object, action.",
+          "bank": [
+            "읽어요",
+            "집에서",
+            "저는",
+            "책을"
+          ],
+          "basic": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "other": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "ok": "저는 집에서 책을 읽어요. ‘집’ 뒤에 ‘에서’를 붙여요.",
+          "okEnglish": "저는 집에서 책을 읽어요. Attach 에서 to 집.",
+          "alt": "집에서 저는 책을 읽어요도 가능해요.",
+          "altEnglish": "집에서 저는 책을 읽어요 also works."
+        }
+      },
+      {
+        "label": "꾸미는 말의 자리",
+        "labelEnglish": "Modifier position",
+        "title": "어떤 책인지 먼저 말해요",
+        "titleEnglish": "Say which book before naming it",
+        "examples": [
+          {
+            "label": "문장으로 꾸미기",
+            "labelEnglish": "Modify with a clause",
+            "en": [
+              [
+                "the book",
+                "N"
+              ],
+              [
+                "that I bought yesterday",
+                "M"
+              ]
+            ],
+            "ko": [
+              [
+                "제가 어제 산",
+                "M"
+              ],
+              [
+                "책",
+                "N"
+              ]
+            ],
+            "why": "한국어의 꾸미는 말은 항상 명사 앞에 와요.",
+            "whyEnglish": "Korean modifiers always precede the noun."
+          },
+          {
+            "label": "짧은 꾸밈",
+            "labelEnglish": "A short modifier",
+            "en": [
+              [
+                "a quiet",
+                "M"
+              ],
+              [
+                "room",
+                "N"
+              ]
+            ],
+            "ko": [
+              [
+                "조용한",
+                "M"
+              ],
+              [
+                "방",
+                "N"
+              ]
+            ],
+            "why": "짧은 형용사 수식어는 영어에서도 명사 앞에 와요.",
+            "whyEnglish": "Short adjective modifiers come before the noun in both languages."
+          }
+        ],
+        "drill": {
+          "kind": "build",
+          "en": "This is the book I bought yesterday.",
+          "prompt": "꾸미는 말을 ‘책’ 앞에 놓아 보세요.",
+          "promptEnglish": "Put the description before 책 (book).",
+          "bank": [
+            "책이에요",
+            "산",
+            "어제"
+          ],
+          "basic": [
+            2,
+            1,
+            0
+          ],
+          "ok": "‘어제 산’이 뒤의 ‘책’을 꾸며요.",
+          "okEnglish": "어제 산 modifies 책."
+        }
+      },
+      {
+        "label": "형용사로 끝내기",
+        "labelEnglish": "Ending with an adjective",
+        "title": "한국어 형용사도 문장을 끝낼 수 있어요",
+        "titleEnglish": "A Korean adjective can end a sentence",
+        "examples": [
+          {
+            "label": "형용사 문장",
+            "labelEnglish": "Adjective as predicate",
+            "en": [
+              [
+                "The room",
+                "S"
+              ],
+              [
+                "is quiet.",
+                "P"
+              ]
+            ],
+            "ko": [
+              [
+                "방이",
+                "S"
+              ],
+              [
+                "조용해요.",
+                "P"
+              ]
+            ],
+            "why": "한국어 형용사 ‘조용하다’가 ‘조용해요’로 활용해 직접 서술어가 돼요.",
+            "whyEnglish": "Korean adjectives conjugate directly as predicates without ‘is’."
+          },
+          {
+            "label": "명사와 비교",
+            "labelEnglish": "Compare a noun",
+            "en": [
+              [
+                "I",
+                "S"
+              ],
+              [
+                "am a student.",
+                "P"
+              ]
+            ],
+            "ko": [
+              [
+                "저는",
+                "S"
+              ],
+              [
+                "학생이에요.",
+                "P"
+              ]
+            ],
+            "why": "명사 뒤에는 받침에 따라 이에요/예요를 붙여요.",
+            "whyEnglish": "Nouns take 이에요/예요 to form a predicate."
+          }
+        ],
+        "drill": {
+          "kind": "choose",
+          "prompt": "‘The coffee is hot.’에 맞는 한국어는?",
+          "promptEnglish": "Which Korean sentence means “The coffee is hot”?",
+          "choices": [
+            "커피가 뜨거워요.",
+            "커피가 뜨거운이에요."
+          ],
+          "choicesEnglish": [
+            "커피가 뜨거워요.",
+            "커피가 뜨거운이에요."
+          ],
+          "answer": 0,
+          "ok": "맞아요. 형용사 뜨겁다가 뜨거워요로 활용해 문장을 끝내요.",
+          "okEnglish": "Correct. 뜨겁다 conjugates to 뜨거워요.",
+          "retry": "형용사 뒤에 이에요를 붙이지 않아요.",
+          "retryEnglish": "Adjectives don’t take 이에요."
+        }
+      },
+      {
+        "label": "질문의 어순",
+        "labelEnglish": "Question word order",
+        "title": "물어볼 때도 서술어는 보통 마지막에",
+        "titleEnglish": "The predicate usually comes last in questions too",
+        "examples": [
+          {
+            "label": "질문 문장",
+            "labelEnglish": "Question",
+            "en": [
+              [
+                "What",
+                "O"
+              ],
+              [
+                "do you eat?",
+                "P"
+              ]
+            ],
+            "ko": [
+              [
+                "무엇을",
+                "O"
+              ],
+              [
+                "먹어요?",
+                "P"
+              ]
+            ],
+            "why": "조동사를 앞에 넣지 않고 말끝과 억양으로 물어요.",
+            "whyEnglish": "Korean keeps the verb at the end and asks via ending and intonation."
+          }
+        ],
+        "drill": {
+          "kind": "build",
+          "en": "Where are you going?",
+          "prompt": "행선지를 먼저, 행동을 마지막에 놓아 보세요.",
+          "promptEnglish": "Put the destination first and the action last.",
+          "bank": [
+            "가요",
+            "어디에"
+          ],
+          "basic": [
+            1,
+            0
+          ],
+          "punctuation": "?",
+          "ok": "어디에 가요? 질문에서도 가요가 마지막이에요.",
+          "okEnglish": "어디에 가요? ends with the verb 가요."
+        }
+      }
+    ]
+  },
+  "pronouns": {
+    "scenes": [
+      {
+        "title": "밥 먹었어?",
+        "titleEnglish": "Did you eat?",
+        "setting": "점심시간에 지우가 친구 민수에게 말을 걸어요.",
+        "settingEnglish": "Jiwoo talks to their friend Minsu at lunch.",
+        "lines": [
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "밥 먹었어?",
+            "en": "Did you eat?",
+            "audio": "audio/study/omission-meal-1.wav"
+          },
+          {
+            "speaker": "민수",
+            "speakerEnglish": "Minsu",
+            "ko": "응, 먹었어.",
+            "en": "Yes, I ate.",
+            "audio": "audio/study/omission-meal-2.wav"
+          }
+        ],
+        "why": "서로 누구 얘기인지 알아서 ‘너’와 ‘나’를 빼고 말할 수 있어요.",
+        "whyEnglish": "Both speakers know who is meant, so 너 and 나 can be omitted.",
+        "compare": "“나는 벌써 먹었어. 너는 밥 먹었어?”처럼 두 사람을 나란히 대비할 때는 말할 수 있어요.",
+        "compareEnglish": "You can state 나는/너는 when contrasting two people.",
+        "question": "“응, 먹었어.”에서 밥을 먹은 사람은 누구예요?",
+        "questionEnglish": "Who ate in 응, 먹었어.?",
+        "choices": [
+          "질문한 지우",
+          "대답한 민수"
+        ],
+        "choicesEnglish": [
+          "Jiwoo, who asked",
+          "Minsu, who answered"
+        ],
+        "answer": 1,
+        "feedback": "맞아요. 민수가 “(나) 먹었어.”라고 대답한 거예요.",
+        "feedbackEnglish": "Correct. Minsu is answering about himself."
+      },
+      {
+        "title": "어디 가요?",
+        "titleEnglish": "Where are you going?",
+        "setting": "수업이 끝난 뒤 선생님과 학생이 인사를 나눠요.",
+        "settingEnglish": "A teacher and student say goodbye after class.",
+        "lines": [
+          {
+            "speaker": "선생님",
+            "speakerEnglish": "Teacher",
+            "ko": "어디 가요?",
+            "en": "Where are you going?",
+            "audio": "audio/study/omission-home-1.wav"
+          },
+          {
+            "speaker": "학생",
+            "speakerEnglish": "Student",
+            "ko": "집에 가요.",
+            "en": "I’m going home.",
+            "audio": "audio/study/omission-home-2.wav"
+          }
+        ],
+        "why": "직접 묻고 답하는 상황이라 같은 ‘가요’라도 누구의 행선지인지 분명해요.",
+        "whyEnglish": "The face-to-face context makes it clear whose destination is meant.",
+        "compare": "‘선생님은’을 넣으면 화제가 선생님 쪽으로 옮겨가요.",
+        "compareEnglish": "Adding 선생님은 shifts the topic explicitly to the teacher.",
+        "question": "학생이 선생님의 행선지를 공손하게 되묻는 말은?",
+        "questionEnglish": "How can the student politely ask where the teacher is going?",
+        "choices": [
+          "선생님은 어디 가세요?",
+          "너는 어디 가?"
+        ],
+        "choicesEnglish": [
+          "선생님은 어디 가세요?",
+          "너는 어디 가?"
+        ],
+        "answer": 0,
+        "feedback": "맞아요. ‘선생님’ 호칭과 높임 말끝으로 공손하게 물어요.",
+        "feedbackEnglish": "Correct. The title 선생님 and honorific ending are polite."
+      },
+      {
+        "title": "제가 할게요",
+        "titleEnglish": "I’ll do it",
+        "setting": "카페에서 일행 중 한 명이 주문하러 가야 해요.",
+        "settingEnglish": "At a café, one person in the group needs to go order.",
+        "lines": [
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "누가 주문할까요?",
+            "en": "Who will order?",
+            "audio": "audio/study/omission-cafe-1.wav"
+          },
+          {
+            "speaker": "민수",
+            "speakerEnglish": "Minsu",
+            "ko": "제가 할게요.",
+            "en": "I’ll do it.",
+            "audio": "audio/study/omission-cafe-2.wav"
+          }
+        ],
+        "why": "알고 싶은 정보가 ‘누가’이므로 ‘제가’를 말하면 뜻이 또렷해져요.",
+        "whyEnglish": "Because the question asks ‘who’, saying 제가 clearly identifies the volunteer.",
+        "compare": "직접 나서는 상황에서는 “할게요!”만 말해도 자연스러워요.",
+        "compareEnglish": "할게요! also works when volunteering directly.",
+        "question": "주문할 사람을 직접 짚는 대답은 어느 쪽이에요?",
+        "questionEnglish": "Which reply identifies who will order?",
+        "choices": [
+          "제가 할게요.",
+          "뭘 주문할까요?"
+        ],
+        "choicesEnglish": [
+          "제가 할게요. (I’ll do it.)",
+          "뭘 주문할까요? (What should we order?)"
+        ],
+        "answer": 0,
+        "feedback": "맞아요. ‘제가’가 주문할 사람을 알려 줘요.",
+        "feedbackEnglish": "Correct. 제가 identifies who will order."
+      },
+      {
+        "title": "누가 먼저 갔어?",
+        "titleEnglish": "Who left first?",
+        "setting": "민수와 유나 두 사람의 이야기가 나오고 있어요.",
+        "settingEnglish": "Talking about two people, Minsu and Yuna.",
+        "lines": [
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "민수랑 유나는 어디 있어?",
+            "en": "Where are Minsu and Yuna?",
+            "audio": "audio/study/omission-who-1.wav"
+          },
+          {
+            "speaker": "수진",
+            "speakerEnglish": "Sujin",
+            "ko": "한 명은 먼저 갔어.",
+            "en": "One of them already left.",
+            "audio": "audio/study/omission-who-2.wav"
+          },
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "누가 먼저 갔어?",
+            "en": "Who left first?",
+            "audio": "audio/study/omission-who-3.wav"
+          },
+          {
+            "speaker": "수진",
+            "speakerEnglish": "Sujin",
+            "ko": "유나가 먼저 갔어.",
+            "en": "Yuna left first.",
+            "audio": "audio/study/omission-who-4.wav"
+          }
+        ],
+        "why": "‘한 명’만으로는 누구인지 알 수 없어 다시 묻고 이름을 밝혀요.",
+        "whyEnglish": "When ‘one person’ is ambiguous, ask 누가? and state the name.",
+        "compare": "유나 이야기만 하던 중이라면 “먼저 갔어.”만으로도 통할 수 있어요.",
+        "compareEnglish": "If only Yuna was under discussion, 먼저 갔어 could suffice.",
+        "question": "“한 명은 먼저 갔어.”까지만 들었을 때 누구인지 알 수 있나요?",
+        "questionEnglish": "Can you tell who left from 한 명은 먼저 갔어.?",
+        "choices": [
+          "민수라고 알 수 있어요.",
+          "아직 몰라서 다시 물어요."
+        ],
+        "choicesEnglish": [
+          "Yes, it was Minsu.",
+          "You can’t tell yet, so ask."
+        ],
+        "answer": 1,
+        "feedback": "맞아요. 짐작하기 어려우면 “누가 먼저 갔어?”라고 확인해요.",
+        "feedbackEnglish": "Correct. Ask when the identity is unclear."
+      },
+      {
+        "title": "무엇을 생략했을까?",
+        "titleEnglish": "What was left out?",
+        "setting": "친구가 읽고 있는 책을 가리키며 물어요.",
+        "settingEnglish": "A friend points to a book and asks.",
+        "lines": [
+          {
+            "speaker": "민수",
+            "speakerEnglish": "Minsu",
+            "ko": "이 책 읽었어?",
+            "en": "Have you read this book?"
+          },
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "응, 읽었어. 재미있더라.",
+            "en": "Yes, I have. It was interesting."
+          }
+        ],
+        "why": "문맥이 분명하면 주어뿐 아니라 목적어(‘이 책을’)도 생략할 수 있어요.",
+        "whyEnglish": "Korean can omit both subject and object when clear from context.",
+        "compare": "다른 책으로 화제를 바꾸면 “그 책 말고 이 책은 읽었어?”처럼 다시 밝혀요.",
+        "compareEnglish": "Name the object again when switching topics.",
+        "question": "지우의 “읽었어”에서 문맥으로 알 수 있는 내용은?",
+        "questionEnglish": "What can you infer from Jiwoo’s 읽었어?",
+        "choices": [
+          "지우가 이 책을 읽었어요.",
+          "민수가 모든 책을 읽었어요."
+        ],
+        "choicesEnglish": [
+          "Jiwoo has read this book.",
+          "Minsu has read all the books."
+        ],
+        "answer": 0,
+        "feedback": "맞아요. “(나는 이 책을) 읽었어.”라는 뜻을 문맥이 채워 줘요.",
+        "feedbackEnglish": "Correct. Context fills in both I and this book."
+      },
+      {
+        "title": "‘당신’이면 공손할까?",
+        "titleEnglish": "Is 당신 a polite way to say you?",
+        "setting": "처음 만난 사람에게 연락처를 물어요.",
+        "settingEnglish": "A staff member asks a visitor for contact info.",
+        "lines": [
+          {
+            "speaker": "직원",
+            "speakerEnglish": "Staff",
+            "ko": "성함이 어떻게 되세요?",
+            "en": "May I have your name?"
+          },
+          {
+            "speaker": "손님",
+            "speakerEnglish": "Visitor",
+            "ko": "김민수예요.",
+            "en": "I am Kim Minsu."
+          },
+          {
+            "speaker": "직원",
+            "speakerEnglish": "Staff",
+            "ko": "연락처도 알려 주시겠어요?",
+            "en": "Could you also give me your contact number?"
+          }
+        ],
+        "why": "‘당신’은 처음 만난 사람에게 두루 쓰는 공손한 호칭이 아니에요. 호칭이나 맥락으로 자연스럽게 말해요.",
+        "whyEnglish": "Literal 당신 can sound distant with strangers; use titles or omit it.",
+        "compare": "영어 ‘you’에 1:1로 대응하는 만능 한국어 대명사는 없어요.",
+        "compareEnglish": "English ‘you’ has no single all-purpose Korean equivalent.",
+        "question": "처음 만난 선생님의 이름을 공손히 확인하려면?",
+        "questionEnglish": "How would you politely ask a teacher’s name?",
+        "choices": [
+          "선생님, 성함이 어떻게 되세요?",
+          "너 이름이 뭐야?"
+        ],
+        "choicesEnglish": [
+          "선생님, 성함이 어떻게 되세요?",
+          "너 이름이 뭐야?"
+        ],
+        "answer": 0,
+        "feedback": "맞아요. ‘선생님’ 호칭과 높임 표현이 공손해요.",
+        "feedbackEnglish": "Correct. Use the title 선생님 and respectful phrasing."
+      },
+      {
+        "title": "다른 사람 이야기로 바꾸기",
+        "titleEnglish": "Switching to another person",
+        "setting": "내 일정에서 친구의 일정으로 화제가 바뀌어요.",
+        "settingEnglish": "The conversation moves from one person’s schedule to another’s.",
+        "lines": [
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "저는 내일 쉬어요.",
+            "en": "I am off tomorrow."
+          },
+          {
+            "speaker": "민수",
+            "speakerEnglish": "Minsu",
+            "ko": "수진 씨는요?",
+            "en": "What about Sujin?"
+          },
+          {
+            "speaker": "지우",
+            "speakerEnglish": "Jiwoo",
+            "ko": "수진 씨는 일해요.",
+            "en": "Sujin is working."
+          }
+        ],
+        "why": "화제가 바뀌는 순간에는 이름을 다시 말해야 혼동이 없어요.",
+        "whyEnglish": "State the person’s name again when the topic shifts.",
+        "compare": "“저는 쉬어요. 수진 씨는 일해요.”의 두 ‘는’은 두 상황을 대조해요.",
+        "compareEnglish": "The two uses of 는 contrast the two people’s situations.",
+        "question": "‘수진 씨는요?’에서 이름을 다시 말한 주된 이유는?",
+        "questionEnglish": "Why does the speaker name Sujin?",
+        "choices": [
+          "이제 수진의 일정을 물어서",
+          "한국어는 모든 문장에 이름이 꼭 필요해서"
+        ],
+        "choicesEnglish": [
+          "The question is now about Sujin’s plans.",
+          "Every Korean sentence requires a name."
+        ],
+        "answer": 0,
+        "feedback": "맞아요. 새 화제를 명확히 소개하기 위해 이름을 말했어요.",
+        "feedbackEnglish": "Correct. Naming Sujin introduces the new topic."
+      }
+    ]
+  },
+  "grammar": [
+    {
+      "key": "topic",
+      "title": "은·는 / 두 가지 는",
+      "labelEnglish": "Two uses of 는",
+      "example": "저는 책을 읽어요. / 읽는 책이에요.",
+      "translation": "I read a book. / It’s a book that someone reads.",
+      "parts": [
+        [
+          "저 + 는",
+          "보조사 · 화제나 대조를 나타내요.",
+          "는 makes 저 (I) the topic or marks contrast."
+        ],
+        [
+          "읽- + -는",
+          "관형사형 어미 · 동사가 뒤 명사 ‘책’을 꾸며요.",
+          "-는 lets the verb 읽다 modify the noun 책."
+        ],
+        [
+          "책",
+          "꾸밈을 받는 명사예요.",
+          "책 means book."
+        ]
+      ],
+      "contrast": "받침 뒤에는 은(학생은), 없으면 는(저는)을 붙여요.",
+      "contrastEnglish": "Use 은 after a consonant and 는 after a vowel; verb -는 modifies a noun.",
+      "more": [
+        [
+          "저는 학생이에요.",
+          "As for me, I am a student."
+        ],
+        [
+          "지금 읽는 책이 재미있어요.",
+          "The book I am reading now is interesting."
+        ]
+      ],
+      "quiz": {
+        "question": "동사를 바꾸는 어미가 들어간 말은?",
+        "questionEnglish": "Which example uses a verb ending to describe a noun?",
+        "choices": [
+          "저는",
+          "친구는",
+          "읽는 책"
+        ],
+        "choicesEnglish": [
+          "저는",
+          "친구는",
+          "읽는 책"
+        ],
+        "answer": 2,
+        "why": "‘읽는’의 -는은 동사 읽다를 바꾸어 뒤의 책을 꾸며요.",
+        "whyEnglish": "-는 in 읽는 turns 읽다 into a modifier of 책."
+      }
+    },
+    {
+      "key": "particles",
+      "title": "을 / 를",
+      "labelEnglish": "Object markers",
+      "example": "객실을 예약해요.",
+      "translation": "I book a room.",
+      "parts": [
+        [
+          "객실",
+          "명사 · 예약하는 대상이에요.",
+          "객실 means a guest room."
+        ],
+        [
+          "을",
+          "목적격 조사 · 받침 뒤에 을을 써요.",
+          "을 marks the object after a consonant."
+        ],
+        [
+          "예약해요",
+          "행동을 공손하게 말해요.",
+          "Polite form of book/reserve."
+        ]
+      ],
+      "contrast": "자리를 예약해요. 받침이 없으면 를을 써요.",
+      "contrastEnglish": "Use 를 after a vowel, as in 자리를.",
+      "more": [
+        [
+          "책을 읽어요.",
+          "I read a book."
+        ],
+        [
+          "우유를 마셔요.",
+          "I drink milk."
+        ]
+      ],
+      "quiz": {
+        "question": "‘커피’ 뒤에 붙일 목적격 조사는?",
+        "questionEnglish": "Which object marker goes after 커피?",
+        "choices": [
+          "을",
+          "를"
+        ],
+        "choicesEnglish": [
+          "을",
+          "를"
+        ],
+        "answer": 1,
+        "why": "‘피’에 받침이 없어서 ‘커피를’이라고 써요.",
+        "whyEnglish": "피 ends in a vowel, so use 를."
+      }
+    },
+    {
+      "key": "subject",
+      "title": "이 / 가",
+      "labelEnglish": "Subject markers",
+      "example": "친구가 와요.",
+      "translation": "My friend is coming.",
+      "parts": [
+        [
+          "친구",
+          "오는 사람이에요.",
+          "The friend who is coming."
+        ],
+        [
+          "가",
+          "주격 조사 · 받침 없는 명사 뒤에 붙어요.",
+          "Marks the subject after a vowel."
+        ],
+        [
+          "와요",
+          "오다 → 와요.",
+          "Polite form of 오다 (to come)."
+        ]
+      ],
+      "contrast": "학생이 와요 / 친구가 와요. 받침이 있으면 이, 없으면 가예요.",
+      "contrastEnglish": "Use 이 after a consonant and 가 after a vowel.",
+      "more": [
+        [
+          "학생이 왔어요.",
+          "The student came."
+        ],
+        [
+          "버스가 와요.",
+          "The bus is coming."
+        ]
+      ],
+      "quiz": {
+        "question": "“누가 문을 열었어요?”에 사람을 밝혀 답하면?",
+        "questionEnglish": "Who opened the door? Which answer identifies a person?",
+        "choices": [
+          "민지가 열었어요.",
+          "문에서 열었어요."
+        ],
+        "choicesEnglish": [
+          "민지가 열었어요.",
+          "문에서 열었어요."
+        ],
+        "answer": 0,
+        "why": "주격 조사 가를 붙여 행동한 사람을 밝혀요.",
+        "whyEnglish": "가 marks Minji as the subject who opened it."
+      }
+    },
+    {
+      "key": "past",
+      "title": "했어요",
+      "labelEnglish": "Polite past",
+      "example": "어제 예약했어요.",
+      "translation": "I made a reservation yesterday.",
+      "parts": [
+        [
+          "예약",
+          "행동을 나타내요.",
+          "Making a reservation."
+        ],
+        [
+          "하- + -였-",
+          "과거 · ‘하였-’이 ‘했-’으로 줄어요.",
+          "Past tense; 하였- contracts to 했-."
+        ],
+        [
+          "-어요",
+          "공손한 종결 어미예요.",
+          "Polite sentence ending."
+        ]
+      ],
+      "contrast": "지금 예약해요 ↔ 어제 예약했어요. 먹었어요, 갔어요.",
+      "contrastEnglish": "Compare 먹다 → 먹었어요 and 가다 → 갔어요.",
+      "more": [
+        [
+          "어제 운동했어요.",
+          "I exercised yesterday."
+        ],
+        [
+          "아침에 빵을 먹었어요.",
+          "I ate bread in the morning."
+        ]
+      ],
+      "quiz": {
+        "question": "‘하다’를 공손한 과거형으로 바꾸면?",
+        "questionEnglish": "Which form is the polite past of 하다?",
+        "choices": [
+          "하었어요",
+          "했어요"
+        ],
+        "choicesEnglish": [
+          "하었어요",
+          "했어요"
+        ],
+        "answer": 1,
+        "why": "하- + -였- + -어요 → 했어요.",
+        "whyEnglish": "하였어요 shortens to 했어요."
+      }
+    },
+    {
+      "key": "time",
+      "title": "때",
+      "labelEnglish": "When",
+      "example": "집에 갈 때 전화해요.",
+      "translation": "I call when I go home.",
+      "parts": [
+        [
+          "가- + -ㄹ",
+          "동사가 뒤 명사 ‘때’를 꾸며요.",
+          "Modifies the noun 때."
+        ],
+        [
+          "때",
+          "시점을 가리키는 명사 · 앞말과 띄어 써요.",
+          "Noun for time; leave a space before it."
+        ],
+        [
+          "전화해요",
+          "그때 하는 행동이에요.",
+          "Action at that time."
+        ]
+      ],
+      "contrast": "‘학생 때’, ‘갈 때’처럼 앞말과 띄어 써요.",
+      "contrastEnglish": "Always leave a space before 때.",
+      "more": [
+        [
+          "밥을 먹을 때 물을 마셔요.",
+          "I drink water when I eat."
+        ],
+        [
+          "처음 만났을 때 많이 웃었어요.",
+          "We laughed a lot when we first met."
+        ]
+      ],
+      "quiz": {
+        "question": "띄어쓰기가 알맞은 것은?",
+        "questionEnglish": "Which spacing is right for ‘when I study’?",
+        "choices": [
+          "공부할때",
+          "공부할 때"
+        ],
+        "choicesEnglish": [
+          "공부할때",
+          "공부할 때"
+        ],
+        "answer": 1,
+        "why": "때는 명사여서 앞말과 띄어요.",
+        "whyEnglish": "Leave a space before 때."
+      }
+    },
+    {
+      "key": "until",
+      "title": "때까지는",
+      "labelEnglish": "Until that time",
+      "example": "수업이 끝날 때까지는 기다려요.",
+      "translation": "I wait until the class ends.",
+      "parts": [
+        [
+          "끝날",
+          "끝나- + -ㄹ.",
+          "Modifies 때."
+        ],
+        [
+          "때",
+          "시점을 가리키는 명사예요.",
+          "Time when class ends."
+        ],
+        [
+          "까지",
+          "기다리는 범위의 끝이에요.",
+          "Marks the endpoint."
+        ],
+        [
+          "는",
+          "그 범위를 강조하거나 대조해요.",
+          "Highlights or contrasts the period."
+        ]
+      ],
+      "contrast": "‘끝날 때까지는’은 그 구간에 주목하지만 이후 상황까지 확정하지는 않아요.",
+      "contrastEnglish": "Focuses on the period up to that point without fixing what follows.",
+      "more": [
+        [
+          "여섯 시까지 기다려요.",
+          "I wait until six."
+        ],
+        [
+          "이번 주까지는 바빠요.",
+          "I am busy through this week, at least."
+        ]
+      ],
+      "quiz": {
+        "question": "‘이번 주까지는 바빠요’만으로 다음 주가 한가하다고 확정할 수 있나요?",
+        "questionEnglish": "Does 이번 주까지는 바빠요 guarantee next week is free?",
+        "choices": [
+          "네, 반드시 한가해요.",
+          "아니요, 다음 주는 더 들어 봐야 해요."
+        ],
+        "choicesEnglish": [
+          "Yes, definitely free.",
+          "No, more context is needed."
+        ],
+        "answer": 1,
+        "why": "는이 범위를 대조할 뿐 범위 밖을 반드시 확정하지 않아요.",
+        "whyEnglish": "는 contrasts this week without fixing next week."
+      }
+    },
+    {
+      "key": "want",
+      "title": "-고 싶어요",
+      "labelEnglish": "Want to",
+      "example": "커피를 마시고 싶어요.",
+      "translation": "I want to drink coffee.",
+      "parts": [
+        [
+          "마시-",
+          "동사 ‘마시다’의 어간이에요.",
+          "Stem of 마시다 (to drink)."
+        ],
+        [
+          "-고",
+          "뒤의 ‘싶다’와 이어 줘요.",
+          "Connects verb to 싶다."
+        ],
+        [
+          "싶어요",
+          "희망을 나타내요. 띄어 써요.",
+          "Expresses a wish; leave a space."
+        ]
+      ],
+      "contrast": "‘예약하고싶어요’ 대신 ‘예약하고 싶어요’로 띄어 써요.",
+      "contrastEnglish": "Leave a space before 싶어요.",
+      "more": [
+        [
+          "한국에 가고 싶어요.",
+          "I want to go to Korea."
+        ],
+        [
+          "오늘은 쉬고 싶어요.",
+          "I want to rest today."
+        ]
+      ],
+      "quiz": {
+        "question": "알맞게 띄어 쓴 말은?",
+        "questionEnglish": "Which spacing is right for ‘I want to learn’?",
+        "choices": [
+          "배우고싶어요",
+          "배우고 싶어요"
+        ],
+        "choicesEnglish": [
+          "배우고싶어요",
+          "배우고 싶어요"
+        ],
+        "answer": 1,
+        "why": "-고 뒤에 싶어요는 띄어 써요.",
+        "whyEnglish": "Leave a space between -고 and 싶어요."
+      }
+    },
+    {
+      "key": "request",
+      "title": "주세요",
+      "labelEnglish": "Polite requests",
+      "example": "물 한 잔 주세요.",
+      "translation": "One glass of water, please.",
+      "parts": [
+        [
+          "물",
+          "원하는 물건이에요.",
+          "Item requested."
+        ],
+        [
+          "한 잔",
+          "음료 수량을 세요.",
+          "One cup/glass."
+        ],
+        [
+          "주세요",
+          "정중한 요청이에요.",
+          "Polite request."
+        ]
+      ],
+      "contrast": "처음 만난 사람에게는 ‘물 줘’보다 ‘물 주세요’가 자연스러워요.",
+      "contrastEnglish": "Use 주세요 for polite requests with strangers.",
+      "more": [
+        [
+          "천천히 말해 주세요.",
+          "Please speak slowly."
+        ],
+        [
+          "문을 열어 주세요.",
+          "Please open the door."
+        ]
+      ],
+      "quiz": {
+        "question": "직원에게 천천히 말해 달라고 부탁하려면?",
+        "questionEnglish": "How to politely ask staff to speak slowly?",
+        "choices": [
+          "천천히 말해 주세요.",
+          "너 천천히 말해."
+        ],
+        "choicesEnglish": [
+          "천천히 말해 주세요.",
+          "너 천천히 말해."
+        ],
+        "answer": 0,
+        "why": "-아/어 주세요는 공손한 부탁 표현이에요.",
+        "whyEnglish": "-아/어 주세요 makes a polite request."
+      }
+    },
+    {
+      "key": "place",
+      "title": "에 / 에서",
+      "labelEnglish": "Location and actions",
+      "example": "도서관에서 공부해요.",
+      "translation": "I study at the library.",
+      "parts": [
+        [
+          "도서관",
+          "장소 명사예요.",
+          "Library."
+        ],
+        [
+          "에서",
+          "행동이 일어나는 장소를 표시해요.",
+          "Marks where an action takes place."
+        ],
+        [
+          "공부해요",
+          "그곳에서 하는 행동이에요.",
+          "Action at that place."
+        ]
+      ],
+      "contrast": "도서관에 있어요(존재) vs 도서관에서 공부해요(행동).",
+      "contrastEnglish": "Use 에 for existence and 에서 for actions.",
+      "more": [
+        [
+          "카페에 있어요.",
+          "I am at a café."
+        ],
+        [
+          "카페에서 차를 마셔요.",
+          "I drink tea at a café."
+        ]
+      ],
+      "quiz": {
+        "question": "행동이 일어나는 곳: “학교___ 한국어를 배워요.”",
+        "questionEnglish": "Fill in the blank for action location: 학교___ 한국어를 배워요.",
+        "choices": [
+          "에서",
+          "까지"
+        ],
+        "choicesEnglish": [
+          "에서",
+          "까지"
+        ],
+        "answer": 0,
+        "why": "배우는 행동의 장소라서 ‘학교에서’예요.",
+        "whyEnglish": "에서 marks the place where learning occurs."
+      }
+    },
+    {
+      "key": "destination",
+      "title": "에 / (으)로",
+      "labelEnglish": "Direction and means",
+      "example": "학교로 가요.",
+      "translation": "I am heading toward school.",
+      "parts": [
+        [
+          "학교",
+          "가는 방향이에요.",
+          "Direction."
+        ],
+        [
+          "로",
+          "방향·수단 · 모음이나 ㄹ 받침 뒤에 로.",
+          "Direction/means; 로 after vowel or ㄹ."
+        ],
+        [
+          "가요",
+          "가다의 공손한 현재형.",
+          "Polite present of 가다."
+        ]
+      ],
+      "contrast": "집으로 가요 / 서울로 가요 / 버스로 가요.",
+      "contrastEnglish": "Use 로 after vowel or ㄹ, 으로 after other consonants.",
+      "more": [
+        [
+          "오른쪽으로 가세요.",
+          "Please go to the right."
+        ],
+        [
+          "버스로 학교에 가요.",
+          "I go to school by bus."
+        ]
+      ],
+      "quiz": {
+        "question": "ㄹ 받침인 ‘서울’ 뒤에 방향 조사를 붙이면?",
+        "questionEnglish": "Which form means ‘toward Seoul’?",
+        "choices": [
+          "서울으로",
+          "서울로"
+        ],
+        "choicesEnglish": [
+          "서울으로",
+          "서울로"
+        ],
+        "answer": 1,
+        "why": "ㄹ 받침 뒤에는 ‘로’를 써요.",
+        "whyEnglish": "Use 로 after final ㄹ."
+      }
+    },
+    {
+      "key": "range",
+      "title": "부터 / 까지",
+      "labelEnglish": "From and until",
+      "example": "아홉 시부터 다섯 시까지 일해요.",
+      "translation": "I work from nine to five.",
+      "parts": [
+        [
+          "아홉 시 + 부터",
+          "시작 지점이에요.",
+          "Starting point (from)."
+        ],
+        [
+          "다섯 시 + 까지",
+          "끝나는 지점이에요.",
+          "Endpoint (until)."
+        ],
+        [
+          "일해요",
+          "그 시간 동안 하는 일이에요.",
+          "Action during that range."
+        ]
+      ],
+      "contrast": "월요일부터 금요일까지 / 집에서 학교까지.",
+      "contrastEnglish": "Attach 부터 (from) and 까지 (until) directly to nouns.",
+      "more": [
+        [
+          "오늘부터 공부해요.",
+          "I start studying today."
+        ],
+        [
+          "금요일까지 보내 주세요.",
+          "Please send it by Friday."
+        ]
+      ],
+      "quiz": {
+        "question": "끝나는 지점을 나타내는 조사는?",
+        "questionEnglish": "Which particle marks the end of a range?",
+        "choices": [
+          "부터",
+          "까지"
+        ],
+        "choicesEnglish": [
+          "부터",
+          "까지"
+        ],
+        "answer": 1,
+        "why": "부터는 시작점, 까지는 끝점이에요.",
+        "whyEnglish": "까지 marks the end."
+      }
+    },
+    {
+      "key": "also",
+      "title": "도",
+      "labelEnglish": "Also",
+      "example": "저도 한국어를 배워요.",
+      "translation": "I learn Korean too.",
+      "parts": [
+        [
+          "저",
+          "자신을 낮추어 이르는 말.",
+          "Humble ‘I’."
+        ],
+        [
+          "도",
+          "하나를 더해요 (also/too).",
+          "Adds another item/person."
+        ],
+        [
+          "한국어를 배워요",
+          "같은 행동이에요.",
+          "Same action."
+        ]
+      ],
+      "contrast": "민수도 와요 / 커피도 마셔요 / 학교에도 가요.",
+      "contrastEnglish": "도 replaces 이/가 or 을/를, or follows other particles.",
+      "more": [
+        [
+          "저도 갈게요.",
+          "I will go too."
+        ],
+        [
+          "이 책도 읽었어요.",
+          "I read this book too."
+        ]
+      ],
+      "quiz": {
+        "question": "친구가 커피를 주문했고 나도 같은 것을 원할 때는?",
+        "questionEnglish": "Your friend ordered coffee and you want it too:",
+        "choices": [
+          "저도 커피 주세요.",
+          "저만 커피 주세요."
+        ],
+        "choicesEnglish": [
+          "저도 커피 주세요.",
+          "저만 커피 주세요."
+        ],
+        "answer": 0,
+        "why": "도는 추가, 만은 한정이에요.",
+        "whyEnglish": "도 adds your choice; 만 limits it."
+      }
+    },
+    {
+      "key": "only",
+      "title": "만",
+      "labelEnglish": "Only",
+      "example": "물만 주세요.",
+      "translation": "Just water, please.",
+      "parts": [
+        [
+          "물",
+          "선택한 대상이에요.",
+          "Chosen item."
+        ],
+        [
+          "만",
+          "범위를 제한해요 (only/just).",
+          "Limits to that item."
+        ],
+        [
+          "주세요",
+          "정중한 요청.",
+          "Polite request."
+        ]
+      ],
+      "contrast": "오늘만 쉬어요 / 한 번만 말해 주세요.",
+      "contrastEnglish": "물도 = water too; 물만 = only water.",
+      "more": [
+        [
+          "하나만 주세요.",
+          "Just one, please."
+        ],
+        [
+          "오 분만 기다려 주세요.",
+          "Please wait just five minutes."
+        ]
+      ],
+      "quiz": {
+        "question": "‘오 분만’에서 만이 나타내는 것은?",
+        "questionEnglish": "What does 만 do in 오 분만?",
+        "choices": [
+          "시간의 한정",
+          "장소의 이동"
+        ],
+        "choicesEnglish": [
+          "It limits the length of time.",
+          "It indicates movement."
+        ],
+        "answer": 0,
+        "why": "기다릴 시간을 오 분으로 한정해요.",
+        "whyEnglish": "It limits the wait to five minutes."
+      }
+    },
+    {
+      "key": "and",
+      "title": "-고",
+      "labelEnglish": "And",
+      "example": "밥을 먹고 쉬어요.",
+      "translation": "I eat and then rest.",
+      "parts": [
+        [
+          "먹-",
+          "먹다의 어간.",
+          "Stem of 먹다."
+        ],
+        [
+          "-고",
+          "나열하거나 행동을 이어요.",
+          "Joins ideas or actions."
+        ],
+        [
+          "쉬어요",
+          "이어지는 행동.",
+          "Following action."
+        ]
+      ],
+      "contrast": "방이 넓고 밝아요(특징 나열) / 밥을 먹고 쉬어요(순서).",
+      "contrastEnglish": "Links qualities or sequential actions.",
+      "more": [
+        [
+          "방이 크고 밝아요.",
+          "The room is big and bright."
+        ],
+        [
+          "저는 공부하고 친구는 일해요.",
+          "I study, and my friend works."
+        ]
+      ],
+      "quiz": {
+        "question": "‘방이 크고 밝아요’에서 -고는?",
+        "questionEnglish": "What does -고 do in 방이 크고 밝아요?",
+        "choices": [
+          "두 특징을 이어 줘요.",
+          "먼저 커지고 나중에 밝아져요."
+        ],
+        "choicesEnglish": [
+          "It links two qualities.",
+          "It implies time order."
+        ],
+        "answer": 0,
+        "why": "크다와 밝다라는 두 특징을 나열해요.",
+        "whyEnglish": "It joins two qualities without time order."
+      }
+    },
+    {
+      "key": "reason",
+      "title": "-아/어서",
+      "labelEnglish": "Because",
+      "example": "비가 와서 집에 있어요.",
+      "translation": "I am staying home because it is raining.",
+      "parts": [
+        [
+          "와서",
+          "오- + -아서 · 이유를 연결해요.",
+          "Gives the reason."
+        ],
+        [
+          "집에",
+          "머무는 장소.",
+          "At home."
+        ],
+        [
+          "있어요",
+          "이유에 따른 상황.",
+          "Resulting state."
+        ]
+      ],
+      "contrast": "배가 아파서 쉬었어요(이유) / 카페에 가서 공부해요(이동 후 행동).",
+      "contrastEnglish": "Marks cause/reason or sequence after movement.",
+      "more": [
+        [
+          "피곤해서 일찍 잤어요.",
+          "I went to bed early because I was tired."
+        ],
+        [
+          "길이 막혀서 늦었어요.",
+          "I was late because of traffic."
+        ]
+      ],
+      "quiz": {
+        "question": "“길이 막혀서 늦었어요”에서 앞부분은?",
+        "questionEnglish": "What does the first part tell you in 길이 막혀서 늦었어요?",
+        "choices": [
+          "늦은 이유",
+          "앞으로 할 계획"
+        ],
+        "choicesEnglish": [
+          "Why the speaker was late.",
+          "Future plans."
+        ],
+        "answer": 0,
+        "why": "-아서/어서가 이유와 결과를 연결해요.",
+        "whyEnglish": "-아/어서 links traffic to being late."
+      }
+    },
+    {
+      "key": "condition",
+      "title": "-(으)면",
+      "labelEnglish": "If and when",
+      "example": "시간이 있으면 같이 가요.",
+      "translation": "If you have time, let’s go together.",
+      "parts": [
+        [
+          "있으면",
+          "받침 있는 어간 + -으면 · 조건.",
+          "Consonant stem + -으면 for condition."
+        ],
+        [
+          "같이",
+          "함께.",
+          "Together."
+        ],
+        [
+          "가요",
+          "조건에서 할 일.",
+          "Resulting action."
+        ]
+      ],
+      "contrast": "가면 / 먹으면 / 살면. 모음·ㄹ 뒤에는 -면.",
+      "contrastEnglish": "Use -면 after vowel or ㄹ, -으면 after other consonants.",
+      "more": [
+        [
+          "비가 오면 집에 있을게요.",
+          "If it rains, I will stay home."
+        ],
+        [
+          "시간이 있으면 전화해 주세요.",
+          "Please call if you have time."
+        ]
+      ],
+      "quiz": {
+        "question": "‘먹다’ 뒤에 조건 표현을 붙이면?",
+        "questionEnglish": "How do you say ‘if you eat’ using 먹다?",
+        "choices": [
+          "먹면",
+          "먹으면"
+        ],
+        "choicesEnglish": [
+          "먹면",
+          "먹으면"
+        ],
+        "answer": 1,
+        "why": "먹-은 ㄱ 받침이 있어 -으면을 붙여요.",
+        "whyEnglish": "먹- ends in ㄱ, so attach -으면."
+      }
+    },
+    {
+      "key": "future",
+      "title": "-(으)ㄹ 거예요",
+      "labelEnglish": "Plans and predictions",
+      "example": "내일 책을 읽을 거예요.",
+      "translation": "I am going to read a book tomorrow.",
+      "parts": [
+        [
+          "읽을",
+          "읽- + -을.",
+          "Consonant stem + -을."
+        ],
+        [
+          "거",
+          "‘것’의 구어형 · 앞말과 띄어 써요.",
+          "Short form of 것; leave a space."
+        ],
+        [
+          "예요",
+          "‘거예요’로 써요.",
+          "Combine with 예요."
+        ]
+      ],
+      "contrast": "갈 거예요 / 먹을 거예요 / 만들 거예요.",
+      "contrastEnglish": "Leave a space before 거예요; also used for predictions.",
+      "more": [
+        [
+          "주말에 쉴 거예요.",
+          "I am going to rest this weekend."
+        ],
+        [
+          "내일 비가 올 거예요.",
+          "It will probably rain tomorrow."
+        ]
+      ],
+      "quiz": {
+        "question": "표기가 알맞은 것은?",
+        "questionEnglish": "Which spelling is right for ‘I’m going to go’?",
+        "choices": [
+          "갈 거예요",
+          "갈거에요"
+        ],
+        "choicesEnglish": [
+          "갈 거예요",
+          "갈거에요"
+        ],
+        "answer": 0,
+        "why": "갈과 거예요를 띄고 ‘예요’로 써요.",
+        "whyEnglish": "Leave a space after 갈 and write 거예요."
+      }
+    },
+    {
+      "key": "ability",
+      "title": "-(으)ㄹ 수 있어요",
+      "labelEnglish": "Can and cannot",
+      "example": "한글을 읽을 수 있어요.",
+      "translation": "I can read Hangul.",
+      "parts": [
+        [
+          "읽을",
+          "뒤의 의존 명사 ‘수’를 꾸며요.",
+          "Modifies dependent noun 수."
+        ],
+        [
+          "수",
+          "가능성 · 앞뒤를 띄어 써요.",
+          "Ability/possibility; spaces on both sides."
+        ],
+        [
+          "있어요",
+          "할 수 있다는 뜻을 완성해요.",
+          "Completes ‘can’."
+        ]
+      ],
+      "contrast": "갈 수 있어요 / 할 수 없어요.",
+      "contrastEnglish": "Leave spaces on both sides of 수.",
+      "more": [
+        [
+          "한국어로 주문할 수 있어요.",
+          "I can order in Korean."
+        ],
+        [
+          "지금은 갈 수 없어요.",
+          "I cannot go right now."
+        ]
+      ],
+      "quiz": {
+        "question": "알맞게 띄어 쓴 말은?",
+        "questionEnglish": "Which spacing is right for ‘I can read’?",
+        "choices": [
+          "읽을수 있어요",
+          "읽을 수 있어요"
+        ],
+        "choicesEnglish": [
+          "읽을수 있어요",
+          "읽을 수 있어요"
+        ],
+        "answer": 1,
+        "why": "의존 명사 ‘수’는 앞뒤로 띄어 써요.",
+        "whyEnglish": "Write 수 separately from both 읽을 and 있어요."
+      }
+    },
+    {
+      "key": "negative",
+      "title": "안 / 못",
+      "labelEnglish": "Negation",
+      "example": "오늘은 수영을 못 해요.",
+      "translation": "I cannot swim today.",
+      "parts": [
+        [
+          "오늘은",
+          "오늘 상황을 대조해요.",
+          "Focuses on today."
+        ],
+        [
+          "수영을",
+          "하려는 행동.",
+          "Swimming."
+        ],
+        [
+          "못 해요",
+          "능력·사정으로 불가능함.",
+          "Cannot due to ability/circumstances."
+        ]
+      ],
+      "contrast": "안 가요(단순 부정) vs 못 가요(불가능).",
+      "contrastEnglish": "안 negates action/state; 못 expresses inability.",
+      "more": [
+        [
+          "오늘은 커피를 안 마셔요.",
+          "I am not drinking coffee today."
+        ],
+        [
+          "너무 바빠서 못 가요.",
+          "I cannot go because I am too busy."
+        ]
+      ],
+      "quiz": {
+        "question": "기차가 끊겨 갈 수 없을 때 알맞은 문장은?",
+        "questionEnglish": "Trains stopped so you cannot go:",
+        "choices": [
+          "기차가 없어서 못 가요.",
+          "기차가 없어서 안 추워요."
+        ],
+        "choicesEnglish": [
+          "기차가 없어서 못 가요.",
+          "기차가 없어서 안 추워요."
+        ],
+        "answer": 0,
+        "why": "외부 사정으로 불가능할 때 ‘못’을 써요.",
+        "whyEnglish": "못 expresses inability due to circumstances."
+      }
+    },
+    {
+      "key": "together",
+      "title": "하고 / 와·과",
+      "labelEnglish": "And and with",
+      "example": "친구하고 영화를 봐요.",
+      "translation": "I watch a movie with a friend.",
+      "parts": [
+        [
+          "친구 + 하고",
+          "함께하는 상대 (with).",
+          "With a friend."
+        ],
+        [
+          "영화를",
+          "보는 대상.",
+          "Movie."
+        ],
+        [
+          "봐요",
+          "보다 → 봐요.",
+          "Watch."
+        ]
+      ],
+      "contrast": "친구와(받침 없음) / 선생님과(받침 있음) / 친구하고.",
+      "contrastEnglish": "Use 와 after vowel, 과 after consonant, or 하고 in speech.",
+      "more": [
+        [
+          "사과와 배를 샀어요.",
+          "I bought apples and pears."
+        ],
+        [
+          "동생과 산책해요.",
+          "I take a walk with my younger sibling."
+        ]
+      ],
+      "quiz": {
+        "question": "받침 있는 ‘동생’ 뒤에 붙이면?",
+        "questionEnglish": "Which form means ‘with my younger sibling’?",
+        "choices": [
+          "동생와",
+          "동생과"
+        ],
+        "choicesEnglish": [
+          "동생와",
+          "동생과"
+        ],
+        "answer": 1,
+        "why": "받침이 있는 명사 뒤에는 ‘과’를 써요.",
+        "whyEnglish": "Use 과 after a consonant."
+      }
+    }
+  ],
+  "register": {
+    "voices": [
+      {
+        "person": "친한 친구",
+        "personEnglish": "Close friend",
+        "line": "어제 예약했어.",
+        "translation": "I made a reservation yesterday.",
+        "why": "반말 · 친근한 말투는 말끝 ‘-어’가 나타내요.",
+        "whyEnglish": "Casual speech: -어 suits a close friend.",
+        "audio": "audio/study/casual.wav"
+      },
+      {
+        "person": "처음 만난 사람",
+        "personEnglish": "Someone you just met",
+        "line": "어제 예약했어요.",
+        "translation": "I made a reservation yesterday.",
+        "why": "해요체 · ‘-어요’로 공손한 느낌을 줘요.",
+        "whyEnglish": "Everyday polite speech: -어요 is polite.",
+        "audio": "audio/study/polite.wav"
+      },
+      {
+        "person": "격식을 갖춘 자리",
+        "personEnglish": "Formal setting",
+        "line": "어제 예약했습니다.",
+        "translation": "I made a reservation yesterday.",
+        "why": "하십시오체 · 격식을 갖출 때 ‘-습니다’를 써요.",
+        "whyEnglish": "Formal polite speech: -습니다 for formal settings.",
+        "audio": "audio/study/formal.wav"
+      }
+    ],
+    "honorific": {
+      "line": "선생님이 오셨어요.",
+      "ko": "-시-는 오는 사람(선생님)을 높이고, 말끝 -어요는 듣는 사람에게 공손함을 나타내요.",
+      "en": "-시- honors the teacher acting; -어요 shows politeness to the listener.",
+      "audio": "audio/study/subject.wav"
+    },
+    "rewrite": {
+      "prompt": "“어제 예약했어.”를 해요체로 바꿔 보세요.",
+      "promptEnglish": "Change 어제 예약했어. to everyday polite speech.",
+      "answer": "어제 예약했어요"
+    },
+    "check": {
+      "question": "선생님이 오는 일을 친구에게 반말로 말하면서 선생님을 높이면?",
+      "questionEnglish": "Which sentence honors the teacher while speaking casually to a friend?",
+      "choices": [
+        "선생님이 오셨어.",
+        "선생님이 왔어요."
+      ],
+      "choicesEnglish": [
+        "선생님이 오셨어.",
+        "선생님이 왔어요."
+      ],
+      "answer": 0,
+      "why": "오셨어의 -시-는 선생님을 높이고, -어는 친구에게 쓰는 반말이에요.",
+      "whyEnglish": "-시- honors the teacher while -어 stays casual for your friend."
+    }
+  },
+  "loan": {
+    "words": [
+      {
+        "word": "스테이크",
+        "en": "steak",
+        "why": "한국어에서는 스·테·이·크 네 음절로 읽어요.",
+        "whyEnglish": "Say it in four Korean syllables: seu-te-i-keu.",
+        "line": "스테이크를 주문할게요.",
+        "gloss": "I’ll order the steak.",
+        "audio": "audio/study/steak.wav"
+      },
+      {
+        "word": "노트북",
+        "en": "laptop",
+        "why": "한국어의 ‘노트북’은 휴대용 컴퓨터를 가리켜요. 공책은 ‘공책’이에요.",
+        "whyEnglish": "노트북 means a laptop; a paper notebook is 공책.",
+        "line": "제 노트북으로 공부해요.",
+        "gloss": "I study on my laptop.",
+        "audio": "audio/study/notebook.wav"
+      },
+      {
+        "word": "서비스",
+        "en": "on the house",
+        "why": "식당에서 “이건 서비스예요”는 무료로 더 준다는 뜻일 수 있어요.",
+        "whyEnglish": "At a restaurant, 이건 서비스예요 means ‘on the house’.",
+        "line": "이 음료는 서비스예요.",
+        "gloss": "This drink is on the house.",
+        "audio": "audio/study/service.wav"
+      }
+    ],
+    "more": [
+      {
+        "title": "콘센트 · outlet / socket",
+        "ko": "전기 플러그를 꽂는 곳이에요. (콘센트가 어디에 있어요?)",
+        "en": "Power outlet, not English ‘consent’."
+      },
+      {
+        "title": "핸드폰 · mobile phone",
+        "ko": "일상 대화에서 휴대 전화를 뜻해요. (제 핸드폰을 찾고 있어요.)",
+        "en": "Everyday Korean for mobile/cell phone."
+      },
+      {
+        "title": "원룸 · studio apartment",
+        "ko": "주요 생활 공간이 한 방에 모인 주거 형태예요.",
+        "en": "Studio apartment."
+      },
+      {
+        "title": "아이쇼핑 · window-shopping",
+        "ko": "물건을 사지 않고 구경하는 일이에요.",
+        "en": "Window-shopping."
+      }
+    ],
+    "check": {
+      "question": "영어로 ‘콘센트’를 자연스럽게 말하면?",
+      "questionEnglish": "What is the natural English equivalent of 콘센트?",
+      "choices": [
+        "consent",
+        "power outlet"
+      ],
+      "choicesEnglish": [
+        "consent",
+        "power outlet"
+      ],
+      "answer": 1,
+      "why": "한국어 콘센트는 전기 플러그를 꽂는 곳이에요.",
+      "whyEnglish": "콘센트 is a power outlet."
+    }
+  },
+  "songs": {
+    "tracks": [
+      {
+        "name": "원숭이 엉덩이는 빨개",
+        "nameEnglish": "The monkey’s bottom is red",
+        "artist": "키즈퐁당 · 베리퐁당",
+        "cue": "색깔을 나타내는 ‘빨개’를 들어보세요.",
+        "cueEnglish": "Listen for 빨개 (is red).",
+        "lesson": "“사과가 빨개.” → “사과가 빨개요.” 공손하게 말하면 ‘요’가 더해져요.",
+        "lessonEnglish": "Add 요 for polite speech: 사과가 빨개요."
+      },
+      {
+        "name": "두껍아 두껍아",
+        "nameEnglish": "Toad, toad",
+        "artist": "로티프렌즈",
+        "cue": "누군가를 부르는 말에 귀를 기울여 보세요.",
+        "cueEnglish": "Listen to how the singer calls someone.",
+        "lesson": "받침 있는 이름 뒤에는 ‘아’(민준아), 받침 없는 이름 뒤에는 ‘야’(지우야)를 붙여요.",
+        "lessonEnglish": "Attach 아 after a consonant (민준아) and 야 after a vowel (지우야)."
+      }
+    ],
+    "accompaniment": {
+      "title": "가나다 한 걸음",
+      "titleEnglish": "One Step with Hangul",
+      "audio": "audio/study/letter-song.wav",
+      "lyrics": [
+        {
+          "ko": "가 나 다  한 걸음",
+          "en": "ga na da, one step"
+        },
+        {
+          "ko": "라 마 바  두 걸음",
+          "en": "ra ma ba, two steps"
+        },
+        {
+          "ko": "사 아 자  손뼉 짝",
+          "en": "sa a ja, clap your hands"
+        },
+        {
+          "ko": "차 카 타 파 하",
+          "en": "cha ka ta pa ha"
+        }
+      ]
+    }
+  }
+}
