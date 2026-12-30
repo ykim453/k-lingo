@@ -1,0 +1,2066 @@
+{
+  "legacyCount": 70,
+  "expandedStartDate": "2026-11-26",
+  "themes": [
+    {
+      "ko": "카페",
+      "en": "Café"
+    },
+    {
+      "ko": "길 찾기",
+      "en": "Directions"
+    },
+    {
+      "ko": "자기소개",
+      "en": "Introductions"
+    },
+    {
+      "ko": "약속",
+      "en": "Plans"
+    },
+    {
+      "ko": "식당",
+      "en": "Restaurants"
+    },
+    {
+      "ko": "숙소",
+      "en": "Accommodation"
+    },
+    {
+      "ko": "쇼핑",
+      "en": "Shopping"
+    },
+    {
+      "ko": "날씨",
+      "en": "Weather"
+    },
+    {
+      "ko": "기차 여행",
+      "en": "Train travel"
+    },
+    {
+      "ko": "교실",
+      "en": "Classroom"
+    },
+    {
+      "ko": "건강",
+      "en": "Health"
+    },
+    {
+      "ko": "장보기",
+      "en": "Groceries"
+    },
+    {
+      "ko": "전화",
+      "en": "Phone calls"
+    },
+    {
+      "ko": "영상 학습",
+      "en": "Video learning"
+    },
+    {
+      "ko": "가족",
+      "en": "Family"
+    },
+    {
+      "ko": "집 안",
+      "en": "At home"
+    },
+    {
+      "ko": "하루의 시간",
+      "en": "Times of day"
+    },
+    {
+      "ko": "하루의 행동",
+      "en": "Daily routines"
+    },
+    {
+      "ko": "한 끼 식사",
+      "en": "Meals"
+    },
+    {
+      "ko": "음료와 간식",
+      "en": "Drinks and snacks"
+    },
+    {
+      "ko": "맛 표현",
+      "en": "Tastes"
+    },
+    {
+      "ko": "옷과 소지품",
+      "en": "Clothes and belongings"
+    },
+    {
+      "ko": "사고 입기",
+      "en": "Buying and wearing"
+    },
+    {
+      "ko": "수와 단위",
+      "en": "Numbers and counters"
+    },
+    {
+      "ko": "날짜와 시간",
+      "en": "Dates and times"
+    },
+    {
+      "ko": "요일 1",
+      "en": "Days of the week 1"
+    },
+    {
+      "ko": "요일 2",
+      "en": "Days of the week 2"
+    },
+    {
+      "ko": "동네 시설",
+      "en": "Neighborhood places"
+    },
+    {
+      "ko": "교통수단",
+      "en": "Transportation"
+    },
+    {
+      "ko": "이동하기",
+      "en": "Getting around"
+    },
+    {
+      "ko": "위치",
+      "en": "Location"
+    },
+    {
+      "ko": "몸",
+      "en": "Body"
+    },
+    {
+      "ko": "몸의 상태",
+      "en": "How you feel physically"
+    },
+    {
+      "ko": "감정",
+      "en": "Emotions"
+    },
+    {
+      "ko": "취향과 필요",
+      "en": "Preferences and needs"
+    },
+    {
+      "ko": "공부하기",
+      "en": "Studying"
+    },
+    {
+      "ko": "생각과 이해",
+      "en": "Thinking and understanding"
+    },
+    {
+      "ko": "직장",
+      "en": "Work"
+    },
+    {
+      "ko": "생활 동작",
+      "en": "Everyday actions"
+    },
+    {
+      "ko": "사계절",
+      "en": "Seasons"
+    },
+    {
+      "ko": "비교와 특징",
+      "en": "Comparisons and features"
+    },
+    {
+      "ko": "연결과 순서",
+      "en": "Connecting and sequencing"
+    }
+  ],
+  "words": [
+    {
+      "index": 0,
+      "word": "주문",
+      "meaning": "order",
+      "example": "커피를 주문할게요.",
+      "exampleEnglish": "I’ll order coffee.",
+      "theme": "카페",
+      "themeEnglish": "Café"
+    },
+    {
+      "index": 1,
+      "word": "잔",
+      "meaning": "cup",
+      "example": "차 한 잔 주세요.",
+      "exampleEnglish": "One cup of tea, please.",
+      "theme": "카페",
+      "themeEnglish": "Café"
+    },
+    {
+      "index": 2,
+      "word": "얼음",
+      "meaning": "ice",
+      "example": "얼음은 조금만 넣어 주세요.",
+      "exampleEnglish": "Just a little ice, please.",
+      "theme": "카페",
+      "themeEnglish": "Café"
+    },
+    {
+      "index": 3,
+      "word": "계산",
+      "meaning": "payment",
+      "example": "계산은 어디서 해요?",
+      "exampleEnglish": "Where do I pay?",
+      "theme": "카페",
+      "themeEnglish": "Café"
+    },
+    {
+      "index": 4,
+      "word": "포장",
+      "meaning": "takeout",
+      "example": "포장해 주세요.",
+      "exampleEnglish": "To go, please.",
+      "theme": "카페",
+      "themeEnglish": "Café"
+    },
+    {
+      "index": 5,
+      "word": "길",
+      "meaning": "way",
+      "example": "이 길로 가면 돼요?",
+      "exampleEnglish": "Can I go this way?",
+      "theme": "길 찾기",
+      "themeEnglish": "Directions"
+    },
+    {
+      "index": 6,
+      "word": "역",
+      "meaning": "station",
+      "example": "역까지 걸어가요.",
+      "exampleEnglish": "I walk to the station.",
+      "theme": "길 찾기",
+      "themeEnglish": "Directions"
+    },
+    {
+      "index": 7,
+      "word": "오른쪽",
+      "meaning": "right",
+      "example": "오른쪽으로 가세요.",
+      "exampleEnglish": "Please go to the right.",
+      "theme": "길 찾기",
+      "themeEnglish": "Directions"
+    },
+    {
+      "index": 8,
+      "word": "왼쪽",
+      "meaning": "left",
+      "example": "왼쪽에 약국이 있어요.",
+      "exampleEnglish": "There’s a pharmacy on the left.",
+      "theme": "길 찾기",
+      "themeEnglish": "Directions"
+    },
+    {
+      "index": 9,
+      "word": "신호등",
+      "meaning": "traffic light",
+      "example": "신호등 앞에서 만나요.",
+      "exampleEnglish": "Let’s meet by the traffic light.",
+      "theme": "길 찾기",
+      "themeEnglish": "Directions"
+    },
+    {
+      "index": 10,
+      "word": "인사",
+      "meaning": "greeting",
+      "example": "먼저 인사를 했어요.",
+      "exampleEnglish": "I said hello first.",
+      "theme": "자기소개",
+      "themeEnglish": "Introductions"
+    },
+    {
+      "index": 11,
+      "word": "이름",
+      "meaning": "name",
+      "example": "이름이 뭐예요?",
+      "exampleEnglish": "What’s your name?",
+      "theme": "자기소개",
+      "themeEnglish": "Introductions"
+    },
+    {
+      "index": 12,
+      "word": "친구",
+      "meaning": "friend",
+      "example": "친구와 같이 왔어요.",
+      "exampleEnglish": "I came with a friend.",
+      "theme": "자기소개",
+      "themeEnglish": "Introductions"
+    },
+    {
+      "index": 13,
+      "word": "고향",
+      "meaning": "hometown",
+      "example": "제 고향은 부산이에요.",
+      "exampleEnglish": "My hometown is Busan.",
+      "theme": "자기소개",
+      "themeEnglish": "Introductions"
+    },
+    {
+      "index": 14,
+      "word": "취미",
+      "meaning": "hobby",
+      "example": "취미는 그림 그리기예요.",
+      "exampleEnglish": "My hobby is drawing.",
+      "theme": "자기소개",
+      "themeEnglish": "Introductions"
+    },
+    {
+      "index": 15,
+      "word": "약속",
+      "meaning": "appointment",
+      "example": "내일 약속이 있어요.",
+      "exampleEnglish": "I have plans tomorrow.",
+      "theme": "약속",
+      "themeEnglish": "Plans"
+    },
+    {
+      "index": 16,
+      "word": "시간",
+      "meaning": "time",
+      "example": "몇 시에 시간이 돼요?",
+      "exampleEnglish": "What time are you free?",
+      "theme": "약속",
+      "themeEnglish": "Plans"
+    },
+    {
+      "index": 17,
+      "word": "오전",
+      "meaning": "morning",
+      "example": "오전 열 시에 만나요.",
+      "exampleEnglish": "Let’s meet at ten in the morning.",
+      "theme": "약속",
+      "themeEnglish": "Plans"
+    },
+    {
+      "index": 18,
+      "word": "오후",
+      "meaning": "afternoon",
+      "example": "오후에는 시간이 있어요.",
+      "exampleEnglish": "I’m free in the afternoon.",
+      "theme": "약속",
+      "themeEnglish": "Plans"
+    },
+    {
+      "index": 19,
+      "word": "장소",
+      "meaning": "place",
+      "example": "약속 장소를 정했어요.",
+      "exampleEnglish": "We decided where to meet.",
+      "theme": "약속",
+      "themeEnglish": "Plans"
+    },
+    {
+      "index": 20,
+      "word": "예약",
+      "meaning": "reservation",
+      "example": "두 명으로 예약했어요.",
+      "exampleEnglish": "I made a reservation for two.",
+      "theme": "식당",
+      "themeEnglish": "Restaurants"
+    },
+    {
+      "index": 21,
+      "word": "자리",
+      "meaning": "seat",
+      "example": "창가에 자리가 있나요?",
+      "exampleEnglish": "Is there a seat by the window?",
+      "theme": "식당",
+      "themeEnglish": "Restaurants"
+    },
+    {
+      "index": 22,
+      "word": "메뉴",
+      "meaning": "menu",
+      "example": "메뉴 좀 보여 주세요.",
+      "exampleEnglish": "May I see the menu, please?",
+      "theme": "식당",
+      "themeEnglish": "Restaurants"
+    },
+    {
+      "index": 23,
+      "word": "반찬",
+      "meaning": "side dish",
+      "example": "이 반찬은 맵지 않아요.",
+      "exampleEnglish": "This side dish isn’t spicy.",
+      "theme": "식당",
+      "themeEnglish": "Restaurants"
+    },
+    {
+      "index": 24,
+      "word": "숟가락",
+      "meaning": "spoon",
+      "example": "숟가락 하나 더 주세요.",
+      "exampleEnglish": "One more spoon, please.",
+      "theme": "식당",
+      "themeEnglish": "Restaurants"
+    },
+    {
+      "index": 25,
+      "word": "방",
+      "meaning": "room",
+      "example": "조용한 방이 있나요?",
+      "exampleEnglish": "Do you have a quiet room?",
+      "theme": "숙소",
+      "themeEnglish": "Accommodation"
+    },
+    {
+      "index": 26,
+      "word": "열쇠",
+      "meaning": "key",
+      "example": "방 열쇠를 받았어요.",
+      "exampleEnglish": "I got the room key.",
+      "theme": "숙소",
+      "themeEnglish": "Accommodation"
+    },
+    {
+      "index": 27,
+      "word": "수건",
+      "meaning": "towel",
+      "example": "수건 한 장 주세요.",
+      "exampleEnglish": "One towel, please.",
+      "theme": "숙소",
+      "themeEnglish": "Accommodation"
+    },
+    {
+      "index": 28,
+      "word": "층",
+      "meaning": "floor",
+      "example": "제 방은 삼 층에 있어요.",
+      "exampleEnglish": "My room is on the third floor.",
+      "theme": "숙소",
+      "themeEnglish": "Accommodation"
+    },
+    {
+      "index": 29,
+      "word": "숙박",
+      "meaning": "lodging",
+      "example": "이틀 숙박할 예정이에요.",
+      "exampleEnglish": "I’m planning to stay for two nights.",
+      "theme": "숙소",
+      "themeEnglish": "Accommodation"
+    },
+    {
+      "index": 30,
+      "word": "가게",
+      "meaning": "shop",
+      "example": "저 가게에 가 봐요.",
+      "exampleEnglish": "Let’s try that shop.",
+      "theme": "쇼핑",
+      "themeEnglish": "Shopping"
+    },
+    {
+      "index": 31,
+      "word": "가격",
+      "meaning": "price",
+      "example": "가격을 알려 주세요.",
+      "exampleEnglish": "Please tell me the price.",
+      "theme": "쇼핑",
+      "themeEnglish": "Shopping"
+    },
+    {
+      "index": 32,
+      "word": "색깔",
+      "meaning": "color",
+      "example": "어떤 색깔이 좋아요?",
+      "exampleEnglish": "What color do you like?",
+      "theme": "쇼핑",
+      "themeEnglish": "Shopping"
+    },
+    {
+      "index": 33,
+      "word": "크기",
+      "meaning": "size",
+      "example": "조금 작은 크기도 있나요?",
+      "exampleEnglish": "Do you have a slightly smaller size?",
+      "theme": "쇼핑",
+      "themeEnglish": "Shopping"
+    },
+    {
+      "index": 34,
+      "word": "영수증",
+      "meaning": "receipt",
+      "example": "영수증을 주세요.",
+      "exampleEnglish": "May I have the receipt, please?",
+      "theme": "쇼핑",
+      "themeEnglish": "Shopping"
+    },
+    {
+      "index": 35,
+      "word": "날씨",
+      "meaning": "weather",
+      "example": "오늘 날씨가 어때요?",
+      "exampleEnglish": "How’s the weather today?",
+      "theme": "날씨",
+      "themeEnglish": "Weather"
+    },
+    {
+      "index": 36,
+      "word": "바람",
+      "meaning": "wind",
+      "example": "바람이 시원해요.",
+      "exampleEnglish": "The breeze is cool.",
+      "theme": "날씨",
+      "themeEnglish": "Weather"
+    },
+    {
+      "index": 37,
+      "word": "우산",
+      "meaning": "umbrella",
+      "example": "우산을 가져왔어요.",
+      "exampleEnglish": "I brought an umbrella.",
+      "theme": "날씨",
+      "themeEnglish": "Weather"
+    },
+    {
+      "index": 38,
+      "word": "기온",
+      "meaning": "temperature",
+      "example": "오늘은 기온이 높아요.",
+      "exampleEnglish": "The temperature is high today.",
+      "theme": "날씨",
+      "themeEnglish": "Weather"
+    },
+    {
+      "index": 39,
+      "word": "햇빛",
+      "meaning": "sunlight",
+      "example": "햇빛이 따뜻해요.",
+      "exampleEnglish": "The sunshine feels warm.",
+      "theme": "날씨",
+      "themeEnglish": "Weather"
+    },
+    {
+      "index": 40,
+      "word": "표",
+      "meaning": "ticket",
+      "example": "부산 가는 표 한 장 주세요.",
+      "exampleEnglish": "One ticket to Busan, please.",
+      "theme": "기차 여행",
+      "themeEnglish": "Train travel"
+    },
+    {
+      "index": 41,
+      "word": "출발",
+      "meaning": "departure",
+      "example": "출발 시간이 언제예요?",
+      "exampleEnglish": "What time does it leave?",
+      "theme": "기차 여행",
+      "themeEnglish": "Train travel"
+    },
+    {
+      "index": 42,
+      "word": "도착",
+      "meaning": "arrival",
+      "example": "도착하면 전화할게요.",
+      "exampleEnglish": "I’ll call when I arrive.",
+      "theme": "기차 여행",
+      "themeEnglish": "Train travel"
+    },
+    {
+      "index": 43,
+      "word": "환승",
+      "meaning": "transfer",
+      "example": "이번 역에서 환승해요.",
+      "exampleEnglish": "We transfer at this station.",
+      "theme": "기차 여행",
+      "themeEnglish": "Train travel"
+    },
+    {
+      "index": 44,
+      "word": "정류장",
+      "meaning": "bus stop",
+      "example": "정류장이 어디에 있어요?",
+      "exampleEnglish": "Where’s the bus stop?",
+      "theme": "기차 여행",
+      "themeEnglish": "Train travel"
+    },
+    {
+      "index": 45,
+      "word": "학교",
+      "meaning": "school",
+      "example": "학교에서 한국어를 배워요.",
+      "exampleEnglish": "I learn Korean at school.",
+      "theme": "교실",
+      "themeEnglish": "Classroom"
+    },
+    {
+      "index": 46,
+      "word": "교실",
+      "meaning": "classroom",
+      "example": "교실 문을 열었어요.",
+      "exampleEnglish": "I opened the classroom door.",
+      "theme": "교실",
+      "themeEnglish": "Classroom"
+    },
+    {
+      "index": 47,
+      "word": "질문",
+      "meaning": "question",
+      "example": "질문이 하나 있어요.",
+      "exampleEnglish": "I have a question.",
+      "theme": "교실",
+      "themeEnglish": "Classroom"
+    },
+    {
+      "index": 48,
+      "word": "숙제",
+      "meaning": "homework",
+      "example": "숙제를 다 했어요.",
+      "exampleEnglish": "I finished my homework.",
+      "theme": "교실",
+      "themeEnglish": "Classroom"
+    },
+    {
+      "index": 49,
+      "word": "연습",
+      "meaning": "practice",
+      "example": "매일 말하기 연습을 해요.",
+      "exampleEnglish": "I practice speaking every day.",
+      "theme": "교실",
+      "themeEnglish": "Classroom"
+    },
+    {
+      "index": 50,
+      "word": "병원",
+      "meaning": "hospital",
+      "example": "근처에 병원이 있어요?",
+      "exampleEnglish": "Is there a hospital nearby?",
+      "theme": "건강",
+      "themeEnglish": "Health"
+    },
+    {
+      "index": 51,
+      "word": "약국",
+      "meaning": "pharmacy",
+      "example": "약국은 몇 시에 열어요?",
+      "exampleEnglish": "What time does the pharmacy open?",
+      "theme": "건강",
+      "themeEnglish": "Health"
+    },
+    {
+      "index": 52,
+      "word": "기침",
+      "meaning": "cough",
+      "example": "어제부터 기침이 나요.",
+      "exampleEnglish": "I’ve had a cough since yesterday.",
+      "theme": "건강",
+      "themeEnglish": "Health"
+    },
+    {
+      "index": 53,
+      "word": "휴식",
+      "meaning": "rest",
+      "example": "잠깐 휴식이 필요해요.",
+      "exampleEnglish": "I need a short break.",
+      "theme": "건강",
+      "themeEnglish": "Health"
+    },
+    {
+      "index": 54,
+      "word": "건강",
+      "meaning": "health",
+      "example": "건강을 위해 걸어요.",
+      "exampleEnglish": "I walk for my health.",
+      "theme": "건강",
+      "themeEnglish": "Health"
+    },
+    {
+      "index": 55,
+      "word": "마트",
+      "meaning": "supermarket",
+      "example": "마트에서 과일을 샀어요.",
+      "exampleEnglish": "I bought fruit at the supermarket.",
+      "theme": "장보기",
+      "themeEnglish": "Groceries"
+    },
+    {
+      "index": 56,
+      "word": "사과",
+      "meaning": "apple",
+      "example": "사과 세 개 주세요.",
+      "exampleEnglish": "Three apples, please.",
+      "theme": "장보기",
+      "themeEnglish": "Groceries"
+    },
+    {
+      "index": 57,
+      "word": "우유",
+      "meaning": "milk",
+      "example": "우유 한 병을 샀어요.",
+      "exampleEnglish": "I bought a bottle of milk.",
+      "theme": "장보기",
+      "themeEnglish": "Groceries"
+    },
+    {
+      "index": 58,
+      "word": "봉투",
+      "meaning": "bag",
+      "example": "봉투가 필요하세요?",
+      "exampleEnglish": "Do you need a bag?",
+      "theme": "장보기",
+      "themeEnglish": "Groceries"
+    },
+    {
+      "index": 59,
+      "word": "할인",
+      "meaning": "discount",
+      "example": "오늘은 빵을 할인해요.",
+      "exampleEnglish": "Bread is on sale today.",
+      "theme": "장보기",
+      "themeEnglish": "Groceries"
+    },
+    {
+      "index": 60,
+      "word": "전화",
+      "meaning": "phone call",
+      "example": "집에 도착하면 전화할게요.",
+      "exampleEnglish": "I’ll call when I get home.",
+      "theme": "전화",
+      "themeEnglish": "Phone calls"
+    },
+    {
+      "index": 61,
+      "word": "연락",
+      "meaning": "contact",
+      "example": "다음 주에 연락할게요.",
+      "exampleEnglish": "I’ll get in touch next week.",
+      "theme": "전화",
+      "themeEnglish": "Phone calls"
+    },
+    {
+      "index": 62,
+      "word": "번호",
+      "meaning": "number",
+      "example": "전화번호를 알려 주세요.",
+      "exampleEnglish": "Please give me your phone number.",
+      "theme": "전화",
+      "themeEnglish": "Phone calls"
+    },
+    {
+      "index": 63,
+      "word": "목소리",
+      "meaning": "voice",
+      "example": "목소리가 잘 들려요.",
+      "exampleEnglish": "I can hear your voice clearly.",
+      "theme": "전화",
+      "themeEnglish": "Phone calls"
+    },
+    {
+      "index": 64,
+      "word": "통화",
+      "meaning": "phone conversation",
+      "example": "지금 통화할 수 있어요?",
+      "exampleEnglish": "Can you talk on the phone now?",
+      "theme": "전화",
+      "themeEnglish": "Phone calls"
+    },
+    {
+      "index": 65,
+      "word": "장면",
+      "meaning": "scene",
+      "example": "이 장면을 다시 보고 싶어요.",
+      "exampleEnglish": "I want to watch this scene again.",
+      "theme": "영상 학습",
+      "themeEnglish": "Video learning"
+    },
+    {
+      "index": 66,
+      "word": "자막",
+      "meaning": "subtitle",
+      "example": "한국어 자막을 켰어요.",
+      "exampleEnglish": "I turned on Korean subtitles.",
+      "theme": "영상 학습",
+      "themeEnglish": "Video learning"
+    },
+    {
+      "index": 67,
+      "word": "대사",
+      "meaning": "line of dialogue",
+      "example": "기억에 남는 대사가 있어요.",
+      "exampleEnglish": "There’s a line that stuck with me.",
+      "theme": "영상 학습",
+      "themeEnglish": "Video learning"
+    },
+    {
+      "index": 68,
+      "word": "표현",
+      "meaning": "expression",
+      "example": "오늘 새로운 표현을 배웠어요.",
+      "exampleEnglish": "I learned a new expression today.",
+      "theme": "영상 학습",
+      "themeEnglish": "Video learning"
+    },
+    {
+      "index": 69,
+      "word": "발음",
+      "meaning": "pronunciation",
+      "example": "천천히 발음을 연습해요.",
+      "exampleEnglish": "Let’s practice the pronunciation slowly.",
+      "theme": "영상 학습",
+      "themeEnglish": "Video learning"
+    },
+    {
+      "index": 70,
+      "word": "가족",
+      "meaning": "family",
+      "example": "주말에 가족을 만나요.",
+      "exampleEnglish": "I’m seeing my family this weekend.",
+      "theme": "가족",
+      "themeEnglish": "Family"
+    },
+    {
+      "index": 71,
+      "word": "부모님",
+      "meaning": "parents (respectful)",
+      "example": "부모님은 제주도에 사세요.",
+      "exampleEnglish": "My parents live on Jeju Island.",
+      "theme": "가족",
+      "themeEnglish": "Family"
+    },
+    {
+      "index": 72,
+      "word": "동생",
+      "meaning": "younger sibling",
+      "example": "동생과 같이 요리해요.",
+      "exampleEnglish": "I cook with my younger sibling.",
+      "theme": "가족",
+      "themeEnglish": "Family"
+    },
+    {
+      "index": 73,
+      "word": "남편",
+      "meaning": "husband",
+      "example": "남편은 지금 회사에 있어요.",
+      "exampleEnglish": "My husband is at work now.",
+      "theme": "가족",
+      "themeEnglish": "Family"
+    },
+    {
+      "index": 74,
+      "word": "아내",
+      "meaning": "wife",
+      "example": "아내와 함께 산책해요.",
+      "exampleEnglish": "I go for walks with my wife.",
+      "theme": "가족",
+      "themeEnglish": "Family"
+    },
+    {
+      "index": 75,
+      "word": "집",
+      "meaning": "home; house",
+      "example": "집에서 쉬고 싶어요.",
+      "exampleEnglish": "I want to rest at home.",
+      "theme": "집 안",
+      "themeEnglish": "At home"
+    },
+    {
+      "index": 76,
+      "word": "부엌",
+      "meaning": "kitchen",
+      "example": "부엌에서 저녁을 준비해요.",
+      "exampleEnglish": "I make dinner in the kitchen.",
+      "theme": "집 안",
+      "themeEnglish": "At home"
+    },
+    {
+      "index": 77,
+      "word": "거실",
+      "meaning": "living room",
+      "example": "거실에서 책을 읽어요.",
+      "exampleEnglish": "I read books in the living room.",
+      "theme": "집 안",
+      "themeEnglish": "At home"
+    },
+    {
+      "index": 78,
+      "word": "침대",
+      "meaning": "bed",
+      "example": "침대 옆에 창문이 있어요.",
+      "exampleEnglish": "There’s a window next to the bed.",
+      "theme": "집 안",
+      "themeEnglish": "At home"
+    },
+    {
+      "index": 79,
+      "word": "냉장고",
+      "meaning": "refrigerator",
+      "example": "우유를 냉장고에 넣어요.",
+      "exampleEnglish": "I put the milk in the fridge.",
+      "theme": "집 안",
+      "themeEnglish": "At home"
+    },
+    {
+      "index": 80,
+      "word": "아침",
+      "meaning": "morning; breakfast",
+      "example": "아침에 일찍 일어나요.",
+      "exampleEnglish": "I get up early in the morning.",
+      "theme": "하루의 시간",
+      "themeEnglish": "Times of day"
+    },
+    {
+      "index": 81,
+      "word": "점심",
+      "meaning": "lunch; midday",
+      "example": "점심은 열두 시에 먹어요.",
+      "exampleEnglish": "I eat lunch at twelve.",
+      "theme": "하루의 시간",
+      "themeEnglish": "Times of day"
+    },
+    {
+      "index": 82,
+      "word": "저녁",
+      "meaning": "evening; dinner",
+      "example": "저녁에 친구를 만나요.",
+      "exampleEnglish": "I’m meeting a friend in the evening.",
+      "theme": "하루의 시간",
+      "themeEnglish": "Times of day"
+    },
+    {
+      "index": 83,
+      "word": "밤",
+      "meaning": "night",
+      "example": "밤에는 조용히 이야기해요.",
+      "exampleEnglish": "We speak quietly at night.",
+      "theme": "하루의 시간",
+      "themeEnglish": "Times of day"
+    },
+    {
+      "index": 84,
+      "word": "주말",
+      "meaning": "weekend",
+      "example": "주말에는 늦게 일어나요.",
+      "exampleEnglish": "I get up late on weekends.",
+      "theme": "하루의 시간",
+      "themeEnglish": "Times of day"
+    },
+    {
+      "index": 85,
+      "word": "일어나다",
+      "meaning": "to get up",
+      "example": "보통 일곱 시에 일어나요.",
+      "exampleEnglish": "I usually get up at seven.",
+      "theme": "하루의 행동",
+      "themeEnglish": "Daily routines"
+    },
+    {
+      "index": 86,
+      "word": "씻다",
+      "meaning": "to wash",
+      "example": "밥을 먹기 전에 손을 씻어요.",
+      "exampleEnglish": "I wash my hands before I eat.",
+      "theme": "하루의 행동",
+      "themeEnglish": "Daily routines"
+    },
+    {
+      "index": 87,
+      "word": "먹다",
+      "meaning": "to eat",
+      "example": "아침에 빵을 먹어요.",
+      "exampleEnglish": "I eat bread in the morning.",
+      "theme": "하루의 행동",
+      "themeEnglish": "Daily routines"
+    },
+    {
+      "index": 88,
+      "word": "마시다",
+      "meaning": "to drink",
+      "example": "물을 자주 마셔요.",
+      "exampleEnglish": "I drink water often.",
+      "theme": "하루의 행동",
+      "themeEnglish": "Daily routines"
+    },
+    {
+      "index": 89,
+      "word": "자다",
+      "meaning": "to sleep",
+      "example": "오늘은 일찍 자려고 해요.",
+      "exampleEnglish": "I’m planning to go to bed early today.",
+      "theme": "하루의 행동",
+      "themeEnglish": "Daily routines"
+    },
+    {
+      "index": 90,
+      "word": "밥",
+      "meaning": "cooked rice; a meal",
+      "example": "밥을 조금 더 주세요.",
+      "exampleEnglish": "A little more rice, please.",
+      "theme": "한 끼 식사",
+      "themeEnglish": "Meals"
+    },
+    {
+      "index": 91,
+      "word": "국",
+      "meaning": "soup",
+      "example": "국이 뜨거우니까 천천히 드세요.",
+      "exampleEnglish": "The soup is hot, so take your time.",
+      "theme": "한 끼 식사",
+      "themeEnglish": "Meals"
+    },
+    {
+      "index": 92,
+      "word": "김치",
+      "meaning": "kimchi",
+      "example": "이 김치는 많이 맵지 않아요.",
+      "exampleEnglish": "This kimchi isn’t very spicy.",
+      "theme": "한 끼 식사",
+      "themeEnglish": "Meals"
+    },
+    {
+      "index": 93,
+      "word": "고기",
+      "meaning": "meat",
+      "example": "저는 고기를 먹지 않아요.",
+      "exampleEnglish": "I don’t eat meat.",
+      "theme": "한 끼 식사",
+      "themeEnglish": "Meals"
+    },
+    {
+      "index": 94,
+      "word": "채소",
+      "meaning": "vegetables",
+      "example": "채소를 깨끗이 씻어요.",
+      "exampleEnglish": "I wash the vegetables thoroughly.",
+      "theme": "한 끼 식사",
+      "themeEnglish": "Meals"
+    },
+    {
+      "index": 95,
+      "word": "물",
+      "meaning": "water",
+      "example": "물 한 잔 마실까요?",
+      "exampleEnglish": "Shall we have a glass of water?",
+      "theme": "음료와 간식",
+      "themeEnglish": "Drinks and snacks"
+    },
+    {
+      "index": 96,
+      "word": "차",
+      "meaning": "tea",
+      "example": "따뜻한 차를 마시고 싶어요.",
+      "exampleEnglish": "I’d like some warm tea.",
+      "theme": "음료와 간식",
+      "themeEnglish": "Drinks and snacks"
+    },
+    {
+      "index": 97,
+      "word": "빵",
+      "meaning": "bread",
+      "example": "아침마다 빵을 사요.",
+      "exampleEnglish": "I buy bread every morning.",
+      "theme": "음료와 간식",
+      "themeEnglish": "Drinks and snacks"
+    },
+    {
+      "index": 98,
+      "word": "달걀",
+      "meaning": "egg",
+      "example": "달걀 두 개가 필요해요.",
+      "exampleEnglish": "I need two eggs.",
+      "theme": "음료와 간식",
+      "themeEnglish": "Drinks and snacks"
+    },
+    {
+      "index": 99,
+      "word": "딸기",
+      "meaning": "strawberry",
+      "example": "이 딸기는 아주 달아요.",
+      "exampleEnglish": "These strawberries are very sweet.",
+      "theme": "음료와 간식",
+      "themeEnglish": "Drinks and snacks"
+    },
+    {
+      "index": 100,
+      "word": "맛있다",
+      "meaning": "to be delicious",
+      "example": "이 음식은 정말 맛있어요.",
+      "exampleEnglish": "This food is really delicious.",
+      "theme": "맛 표현",
+      "themeEnglish": "Tastes"
+    },
+    {
+      "index": 101,
+      "word": "맵다",
+      "meaning": "to be spicy",
+      "example": "매운 음식을 잘 못 먹어요.",
+      "exampleEnglish": "I don’t handle spicy food well.",
+      "theme": "맛 표현",
+      "themeEnglish": "Tastes"
+    },
+    {
+      "index": 102,
+      "word": "짜다",
+      "meaning": "to be salty",
+      "example": "국이 조금 짜요.",
+      "exampleEnglish": "The soup is a little salty.",
+      "theme": "맛 표현",
+      "themeEnglish": "Tastes"
+    },
+    {
+      "index": 103,
+      "word": "달다",
+      "meaning": "to be sweet",
+      "example": "설탕을 넣어서 차가 달아요.",
+      "exampleEnglish": "The tea is sweet because I added sugar.",
+      "theme": "맛 표현",
+      "themeEnglish": "Tastes"
+    },
+    {
+      "index": 104,
+      "word": "싱겁다",
+      "meaning": "to be bland; not salty enough",
+      "example": "찌개가 싱거우면 소금을 넣으세요.",
+      "exampleEnglish": "If the stew tastes bland, add salt.",
+      "theme": "맛 표현",
+      "themeEnglish": "Tastes"
+    },
+    {
+      "index": 105,
+      "word": "옷",
+      "meaning": "clothes",
+      "example": "여행에 입을 옷을 골라요.",
+      "exampleEnglish": "I’m picking clothes to wear on the trip.",
+      "theme": "옷과 소지품",
+      "themeEnglish": "Clothes and belongings"
+    },
+    {
+      "index": 106,
+      "word": "신발",
+      "meaning": "shoes",
+      "example": "신발을 벗고 들어오세요.",
+      "exampleEnglish": "Please take off your shoes before coming in.",
+      "theme": "옷과 소지품",
+      "themeEnglish": "Clothes and belongings"
+    },
+    {
+      "index": 107,
+      "word": "모자",
+      "meaning": "hat",
+      "example": "햇빛이 강해서 모자를 써요.",
+      "exampleEnglish": "I wear a hat because the sunlight is strong.",
+      "theme": "옷과 소지품",
+      "themeEnglish": "Clothes and belongings"
+    },
+    {
+      "index": 108,
+      "word": "안경",
+      "meaning": "glasses",
+      "example": "책을 읽을 때 안경을 써요.",
+      "exampleEnglish": "I wear glasses when I read.",
+      "theme": "옷과 소지품",
+      "themeEnglish": "Clothes and belongings"
+    },
+    {
+      "index": 109,
+      "word": "가방",
+      "meaning": "bag",
+      "example": "가방 안에 책이 있어요.",
+      "exampleEnglish": "There’s a book in the bag.",
+      "theme": "옷과 소지품",
+      "themeEnglish": "Clothes and belongings"
+    },
+    {
+      "index": 110,
+      "word": "사다",
+      "meaning": "to buy",
+      "example": "시장에 가서 과일을 사요.",
+      "exampleEnglish": "I go to the market and buy fruit.",
+      "theme": "사고 입기",
+      "themeEnglish": "Buying and wearing"
+    },
+    {
+      "index": 111,
+      "word": "팔다",
+      "meaning": "to sell",
+      "example": "이 가게는 빵을 팔아요.",
+      "exampleEnglish": "This shop sells bread.",
+      "theme": "사고 입기",
+      "themeEnglish": "Buying and wearing"
+    },
+    {
+      "index": 112,
+      "word": "입다",
+      "meaning": "to wear clothes",
+      "example": "오늘은 따뜻한 옷을 입으세요.",
+      "exampleEnglish": "Please wear warm clothes today.",
+      "theme": "사고 입기",
+      "themeEnglish": "Buying and wearing"
+    },
+    {
+      "index": 113,
+      "word": "신다",
+      "meaning": "to put on or wear footwear",
+      "example": "운동화를 신고 걸어요.",
+      "exampleEnglish": "I put on sneakers to go walking.",
+      "theme": "사고 입기",
+      "themeEnglish": "Buying and wearing"
+    },
+    {
+      "index": 114,
+      "word": "고르다",
+      "meaning": "to choose",
+      "example": "마음에 드는 색을 골라 보세요.",
+      "exampleEnglish": "Pick a color you like.",
+      "theme": "사고 입기",
+      "themeEnglish": "Buying and wearing"
+    },
+    {
+      "index": 115,
+      "word": "하나",
+      "meaning": "one (native Korean)",
+      "example": "빵이 하나 남았어요.",
+      "exampleEnglish": "There’s one piece of bread left.",
+      "theme": "수와 단위",
+      "themeEnglish": "Numbers and counters"
+    },
+    {
+      "index": 116,
+      "word": "둘",
+      "meaning": "two (native Korean)",
+      "example": "우리 둘이 함께 할게요.",
+      "exampleEnglish": "The two of us will do it together.",
+      "theme": "수와 단위",
+      "themeEnglish": "Numbers and counters"
+    },
+    {
+      "index": 117,
+      "word": "셋",
+      "meaning": "three (native Korean)",
+      "example": "하나, 둘, 셋을 세고 시작해요.",
+      "exampleEnglish": "Let’s count one, two, three and start.",
+      "theme": "수와 단위",
+      "themeEnglish": "Numbers and counters"
+    },
+    {
+      "index": 118,
+      "word": "명",
+      "meaning": "counter for people",
+      "example": "세 명으로 예약했어요.",
+      "exampleEnglish": "I made a reservation for three people.",
+      "theme": "수와 단위",
+      "themeEnglish": "Numbers and counters"
+    },
+    {
+      "index": 119,
+      "word": "개",
+      "meaning": "counter for items",
+      "example": "귤 다섯 개를 샀어요.",
+      "exampleEnglish": "I bought five tangerines.",
+      "theme": "수와 단위",
+      "themeEnglish": "Numbers and counters"
+    },
+    {
+      "index": 120,
+      "word": "오늘",
+      "meaning": "today",
+      "example": "오늘은 집에서 공부해요.",
+      "exampleEnglish": "I’m studying at home today.",
+      "theme": "날짜와 시간",
+      "themeEnglish": "Dates and times"
+    },
+    {
+      "index": 121,
+      "word": "어제",
+      "meaning": "yesterday",
+      "example": "어제 영화를 봤어요.",
+      "exampleEnglish": "I watched a movie yesterday.",
+      "theme": "날짜와 시간",
+      "themeEnglish": "Dates and times"
+    },
+    {
+      "index": 122,
+      "word": "내일",
+      "meaning": "tomorrow",
+      "example": "내일 다시 만나요.",
+      "exampleEnglish": "Let’s meet again tomorrow.",
+      "theme": "날짜와 시간",
+      "themeEnglish": "Dates and times"
+    },
+    {
+      "index": 123,
+      "word": "지금",
+      "meaning": "now",
+      "example": "지금 출발하면 돼요.",
+      "exampleEnglish": "You can leave now.",
+      "theme": "날짜와 시간",
+      "themeEnglish": "Dates and times"
+    },
+    {
+      "index": 124,
+      "word": "나중",
+      "meaning": "later",
+      "example": "나중에 다시 전화할게요.",
+      "exampleEnglish": "I’ll call again later.",
+      "theme": "날짜와 시간",
+      "themeEnglish": "Dates and times"
+    },
+    {
+      "index": 125,
+      "word": "월요일",
+      "meaning": "Monday",
+      "example": "월요일에는 수업이 있어요.",
+      "exampleEnglish": "I have class on Mondays.",
+      "theme": "요일 1",
+      "themeEnglish": "Days of the week 1"
+    },
+    {
+      "index": 126,
+      "word": "화요일",
+      "meaning": "Tuesday",
+      "example": "화요일에 도서관에 가요.",
+      "exampleEnglish": "I go to the library on Tuesday.",
+      "theme": "요일 1",
+      "themeEnglish": "Days of the week 1"
+    },
+    {
+      "index": 127,
+      "word": "수요일",
+      "meaning": "Wednesday",
+      "example": "수요일은 제 생일이에요.",
+      "exampleEnglish": "My birthday is on Wednesday.",
+      "theme": "요일 1",
+      "themeEnglish": "Days of the week 1"
+    },
+    {
+      "index": 128,
+      "word": "목요일",
+      "meaning": "Thursday",
+      "example": "목요일까지 숙제를 내세요.",
+      "exampleEnglish": "Please turn in your homework by Thursday.",
+      "theme": "요일 1",
+      "themeEnglish": "Days of the week 1"
+    },
+    {
+      "index": 129,
+      "word": "금요일",
+      "meaning": "Friday",
+      "example": "금요일 저녁에 만날까요?",
+      "exampleEnglish": "Shall we meet on Friday evening?",
+      "theme": "요일 1",
+      "themeEnglish": "Days of the week 1"
+    },
+    {
+      "index": 130,
+      "word": "토요일",
+      "meaning": "Saturday",
+      "example": "토요일에 장을 봐요.",
+      "exampleEnglish": "I do my grocery shopping on Saturday.",
+      "theme": "요일 2",
+      "themeEnglish": "Days of the week 2"
+    },
+    {
+      "index": 131,
+      "word": "일요일",
+      "meaning": "Sunday",
+      "example": "일요일에는 집에서 쉬어요.",
+      "exampleEnglish": "I rest at home on Sundays.",
+      "theme": "요일 2",
+      "themeEnglish": "Days of the week 2"
+    },
+    {
+      "index": 132,
+      "word": "이번 주",
+      "meaning": "this week",
+      "example": "이번 주는 조금 바빠요.",
+      "exampleEnglish": "I’m a little busy this week.",
+      "theme": "요일 2",
+      "themeEnglish": "Days of the week 2"
+    },
+    {
+      "index": 133,
+      "word": "지난주",
+      "meaning": "last week",
+      "example": "지난주에 서울에 다녀왔어요.",
+      "exampleEnglish": "I went to Seoul last week.",
+      "theme": "요일 2",
+      "themeEnglish": "Days of the week 2"
+    },
+    {
+      "index": 134,
+      "word": "다음 주",
+      "meaning": "next week",
+      "example": "다음 주부터 운동을 시작해요.",
+      "exampleEnglish": "I’m starting to exercise next week.",
+      "theme": "요일 2",
+      "themeEnglish": "Days of the week 2"
+    },
+    {
+      "index": 135,
+      "word": "은행",
+      "meaning": "bank",
+      "example": "은행에서 계좌를 만들었어요.",
+      "exampleEnglish": "I opened an account at the bank.",
+      "theme": "동네 시설",
+      "themeEnglish": "Neighborhood places"
+    },
+    {
+      "index": 136,
+      "word": "우체국",
+      "meaning": "post office",
+      "example": "우체국에서 소포를 보내요.",
+      "exampleEnglish": "I send packages at the post office.",
+      "theme": "동네 시설",
+      "themeEnglish": "Neighborhood places"
+    },
+    {
+      "index": 137,
+      "word": "도서관",
+      "meaning": "library",
+      "example": "도서관에서는 조용히 해 주세요.",
+      "exampleEnglish": "Please be quiet in the library.",
+      "theme": "동네 시설",
+      "themeEnglish": "Neighborhood places"
+    },
+    {
+      "index": 138,
+      "word": "공원",
+      "meaning": "park",
+      "example": "공원에서 친구를 만났어요.",
+      "exampleEnglish": "I met a friend at the park.",
+      "theme": "동네 시설",
+      "themeEnglish": "Neighborhood places"
+    },
+    {
+      "index": 139,
+      "word": "화장실",
+      "meaning": "restroom",
+      "example": "화장실은 어디에 있어요?",
+      "exampleEnglish": "Where’s the restroom?",
+      "theme": "동네 시설",
+      "themeEnglish": "Neighborhood places"
+    },
+    {
+      "index": 140,
+      "word": "버스",
+      "meaning": "bus",
+      "example": "버스로 학교에 가요.",
+      "exampleEnglish": "I go to school by bus.",
+      "theme": "교통수단",
+      "themeEnglish": "Transportation"
+    },
+    {
+      "index": 141,
+      "word": "지하철",
+      "meaning": "subway",
+      "example": "지하철을 타면 빨라요.",
+      "exampleEnglish": "It’s faster if you take the subway.",
+      "theme": "교통수단",
+      "themeEnglish": "Transportation"
+    },
+    {
+      "index": 142,
+      "word": "기차",
+      "meaning": "train",
+      "example": "기차가 곧 출발해요.",
+      "exampleEnglish": "The train is leaving soon.",
+      "theme": "교통수단",
+      "themeEnglish": "Transportation"
+    },
+    {
+      "index": 143,
+      "word": "택시",
+      "meaning": "taxi",
+      "example": "짐이 많아서 택시를 탔어요.",
+      "exampleEnglish": "I took a taxi because I had a lot of luggage.",
+      "theme": "교통수단",
+      "themeEnglish": "Transportation"
+    },
+    {
+      "index": 144,
+      "word": "자전거",
+      "meaning": "bicycle",
+      "example": "강 옆에서 자전거를 타요.",
+      "exampleEnglish": "I ride my bike by the river.",
+      "theme": "교통수단",
+      "themeEnglish": "Transportation"
+    },
+    {
+      "index": 145,
+      "word": "가다",
+      "meaning": "to go",
+      "example": "내일 부산에 가요.",
+      "exampleEnglish": "I’m going to Busan tomorrow.",
+      "theme": "이동하기",
+      "themeEnglish": "Getting around"
+    },
+    {
+      "index": 146,
+      "word": "오다",
+      "meaning": "to come",
+      "example": "친구가 집에 와요.",
+      "exampleEnglish": "A friend is coming over.",
+      "theme": "이동하기",
+      "themeEnglish": "Getting around"
+    },
+    {
+      "index": 147,
+      "word": "걷다",
+      "meaning": "to walk",
+      "example": "매일 삼십 분씩 걸어요.",
+      "exampleEnglish": "I walk for thirty minutes every day.",
+      "theme": "이동하기",
+      "themeEnglish": "Getting around"
+    },
+    {
+      "index": 148,
+      "word": "타다",
+      "meaning": "to ride; to board",
+      "example": "이 버스를 타세요.",
+      "exampleEnglish": "Please take this bus.",
+      "theme": "이동하기",
+      "themeEnglish": "Getting around"
+    },
+    {
+      "index": 149,
+      "word": "내리다",
+      "meaning": "to get off",
+      "example": "다음 역에서 내려요.",
+      "exampleEnglish": "I’m getting off at the next station.",
+      "theme": "이동하기",
+      "themeEnglish": "Getting around"
+    },
+    {
+      "index": 150,
+      "word": "위",
+      "meaning": "above; top",
+      "example": "책상 위에 열쇠가 있어요.",
+      "exampleEnglish": "There’s a key on the desk.",
+      "theme": "위치",
+      "themeEnglish": "Location"
+    },
+    {
+      "index": 151,
+      "word": "아래",
+      "meaning": "below; bottom",
+      "example": "의자 아래에 가방이 있어요.",
+      "exampleEnglish": "There’s a bag under the chair.",
+      "theme": "위치",
+      "themeEnglish": "Location"
+    },
+    {
+      "index": 152,
+      "word": "앞",
+      "meaning": "front",
+      "example": "학교 앞에서 기다릴게요.",
+      "exampleEnglish": "I’ll wait in front of the school.",
+      "theme": "위치",
+      "themeEnglish": "Location"
+    },
+    {
+      "index": 153,
+      "word": "뒤",
+      "meaning": "back; behind",
+      "example": "건물 뒤에 주차장이 있어요.",
+      "exampleEnglish": "There’s a parking lot behind the building.",
+      "theme": "위치",
+      "themeEnglish": "Location"
+    },
+    {
+      "index": 154,
+      "word": "옆",
+      "meaning": "side; beside",
+      "example": "제 옆에 앉으세요.",
+      "exampleEnglish": "Please sit next to me.",
+      "theme": "위치",
+      "themeEnglish": "Location"
+    },
+    {
+      "index": 155,
+      "word": "머리",
+      "meaning": "head; hair",
+      "example": "어제부터 머리가 아파요.",
+      "exampleEnglish": "I’ve had a headache since yesterday.",
+      "theme": "몸",
+      "themeEnglish": "Body"
+    },
+    {
+      "index": 156,
+      "word": "눈",
+      "meaning": "eye",
+      "example": "화면을 오래 보면 눈이 피곤해요.",
+      "exampleEnglish": "My eyes get tired when I look at a screen for too long.",
+      "theme": "몸",
+      "themeEnglish": "Body"
+    },
+    {
+      "index": 157,
+      "word": "귀",
+      "meaning": "ear",
+      "example": "귀가 잘 안 들려요.",
+      "exampleEnglish": "I can’t hear very well.",
+      "theme": "몸",
+      "themeEnglish": "Body"
+    },
+    {
+      "index": 158,
+      "word": "손",
+      "meaning": "hand",
+      "example": "손을 깨끗이 씻으세요.",
+      "exampleEnglish": "Please wash your hands thoroughly.",
+      "theme": "몸",
+      "themeEnglish": "Body"
+    },
+    {
+      "index": 159,
+      "word": "발",
+      "meaning": "foot",
+      "example": "오래 걸어서 발이 아파요.",
+      "exampleEnglish": "My feet hurt because I walked a long way.",
+      "theme": "몸",
+      "themeEnglish": "Body"
+    },
+    {
+      "index": 160,
+      "word": "아프다",
+      "meaning": "to hurt; to be sick",
+      "example": "어디가 아프세요?",
+      "exampleEnglish": "Where does it hurt?",
+      "theme": "몸의 상태",
+      "themeEnglish": "How you feel physically"
+    },
+    {
+      "index": 161,
+      "word": "피곤하다",
+      "meaning": "to be tired",
+      "example": "일을 많이 해서 피곤해요.",
+      "exampleEnglish": "I’m tired because I worked a lot.",
+      "theme": "몸의 상태",
+      "themeEnglish": "How you feel physically"
+    },
+    {
+      "index": 162,
+      "word": "배고프다",
+      "meaning": "to be hungry",
+      "example": "배고프면 먼저 드세요.",
+      "exampleEnglish": "If you’re hungry, please go ahead and eat.",
+      "theme": "몸의 상태",
+      "themeEnglish": "How you feel physically"
+    },
+    {
+      "index": 163,
+      "word": "졸리다",
+      "meaning": "to be sleepy",
+      "example": "잠을 못 자서 졸려요.",
+      "exampleEnglish": "I’m sleepy because I didn’t get enough sleep.",
+      "theme": "몸의 상태",
+      "themeEnglish": "How you feel physically"
+    },
+    {
+      "index": 164,
+      "word": "괜찮다",
+      "meaning": "to be okay",
+      "example": "조금 쉬면 괜찮아요.",
+      "exampleEnglish": "I’ll be fine after a short rest.",
+      "theme": "몸의 상태",
+      "themeEnglish": "How you feel physically"
+    },
+    {
+      "index": 165,
+      "word": "기쁘다",
+      "meaning": "to be happy; to be glad",
+      "example": "좋은 소식을 들어서 기뻐요.",
+      "exampleEnglish": "I’m glad to hear the good news.",
+      "theme": "감정",
+      "themeEnglish": "Emotions"
+    },
+    {
+      "index": 166,
+      "word": "슬프다",
+      "meaning": "to be sad",
+      "example": "영화가 슬퍼서 울었어요.",
+      "exampleEnglish": "The movie was sad, so I cried.",
+      "theme": "감정",
+      "themeEnglish": "Emotions"
+    },
+    {
+      "index": 167,
+      "word": "걱정",
+      "meaning": "worry",
+      "example": "시험 때문에 걱정이 많아요.",
+      "exampleEnglish": "I’m very worried about the exam.",
+      "theme": "감정",
+      "themeEnglish": "Emotions"
+    },
+    {
+      "index": 168,
+      "word": "기분",
+      "meaning": "mood; feeling",
+      "example": "오늘은 기분이 좋아요.",
+      "exampleEnglish": "I’m in a good mood today.",
+      "theme": "감정",
+      "themeEnglish": "Emotions"
+    },
+    {
+      "index": 169,
+      "word": "외롭다",
+      "meaning": "to feel lonely",
+      "example": "혼자 있으면 가끔 외로워요.",
+      "exampleEnglish": "I sometimes feel lonely when I’m alone.",
+      "theme": "감정",
+      "themeEnglish": "Emotions"
+    },
+    {
+      "index": 170,
+      "word": "좋아하다",
+      "meaning": "to like",
+      "example": "어떤 음악을 좋아해요?",
+      "exampleEnglish": "What kind of music do you like?",
+      "theme": "취향과 필요",
+      "themeEnglish": "Preferences and needs"
+    },
+    {
+      "index": 171,
+      "word": "싫어하다",
+      "meaning": "to dislike",
+      "example": "저는 시끄러운 곳을 싫어해요.",
+      "exampleEnglish": "I dislike noisy places.",
+      "theme": "취향과 필요",
+      "themeEnglish": "Preferences and needs"
+    },
+    {
+      "index": 172,
+      "word": "원하다",
+      "meaning": "to want",
+      "example": "어떤 도움을 원하세요?",
+      "exampleEnglish": "What kind of help would you like?",
+      "theme": "취향과 필요",
+      "themeEnglish": "Preferences and needs"
+    },
+    {
+      "index": 173,
+      "word": "필요하다",
+      "meaning": "to need; to be necessary",
+      "example": "통역이 필요하세요?",
+      "exampleEnglish": "Do you need an interpreter?",
+      "theme": "취향과 필요",
+      "themeEnglish": "Preferences and needs"
+    },
+    {
+      "index": 174,
+      "word": "관심",
+      "meaning": "interest",
+      "example": "한국 역사에 관심이 있어요.",
+      "exampleEnglish": "I’m interested in Korean history.",
+      "theme": "취향과 필요",
+      "themeEnglish": "Preferences and needs"
+    },
+    {
+      "index": 175,
+      "word": "읽다",
+      "meaning": "to read",
+      "example": "매일 한국어 책을 읽어요.",
+      "exampleEnglish": "I read books in Korean every day.",
+      "theme": "공부하기",
+      "themeEnglish": "Studying"
+    },
+    {
+      "index": 176,
+      "word": "쓰다",
+      "meaning": "to write",
+      "example": "이름을 여기에 써 주세요.",
+      "exampleEnglish": "Please write your name here.",
+      "theme": "공부하기",
+      "themeEnglish": "Studying"
+    },
+    {
+      "index": 177,
+      "word": "듣다",
+      "meaning": "to listen; to hear",
+      "example": "음성을 듣고 따라 해 보세요.",
+      "exampleEnglish": "Listen to the audio and repeat.",
+      "theme": "공부하기",
+      "themeEnglish": "Studying"
+    },
+    {
+      "index": 178,
+      "word": "말하다",
+      "meaning": "to speak; to say",
+      "example": "한국어로 천천히 말해 주세요.",
+      "exampleEnglish": "Please speak slowly in Korean.",
+      "theme": "공부하기",
+      "themeEnglish": "Studying"
+    },
+    {
+      "index": 179,
+      "word": "배우다",
+      "meaning": "to learn",
+      "example": "요즘 한국어 문법을 배워요.",
+      "exampleEnglish": "I’m learning Korean grammar these days.",
+      "theme": "공부하기",
+      "themeEnglish": "Studying"
+    },
+    {
+      "index": 180,
+      "word": "알다",
+      "meaning": "to know",
+      "example": "그 단어의 뜻을 알아요?",
+      "exampleEnglish": "Do you know what that word means?",
+      "theme": "생각과 이해",
+      "themeEnglish": "Thinking and understanding"
+    },
+    {
+      "index": 181,
+      "word": "모르다",
+      "meaning": "to not know",
+      "example": "이 길은 잘 몰라요.",
+      "exampleEnglish": "I don’t know this road very well.",
+      "theme": "생각과 이해",
+      "themeEnglish": "Thinking and understanding"
+    },
+    {
+      "index": 182,
+      "word": "기억하다",
+      "meaning": "to remember",
+      "example": "그날의 일을 기억해요.",
+      "exampleEnglish": "I remember what happened that day.",
+      "theme": "생각과 이해",
+      "themeEnglish": "Thinking and understanding"
+    },
+    {
+      "index": 183,
+      "word": "이해하다",
+      "meaning": "to understand",
+      "example": "이제 문장의 뜻을 이해했어요.",
+      "exampleEnglish": "Now I understand what the sentence means.",
+      "theme": "생각과 이해",
+      "themeEnglish": "Thinking and understanding"
+    },
+    {
+      "index": 184,
+      "word": "물어보다",
+      "meaning": "to ask",
+      "example": "모르면 선생님께 물어보세요.",
+      "exampleEnglish": "If you don’t know, ask the teacher.",
+      "theme": "생각과 이해",
+      "themeEnglish": "Thinking and understanding"
+    },
+    {
+      "index": 185,
+      "word": "일",
+      "meaning": "work",
+      "example": "오늘은 일이 많아요.",
+      "exampleEnglish": "I have a lot of work today.",
+      "theme": "직장",
+      "themeEnglish": "Work"
+    },
+    {
+      "index": 186,
+      "word": "회사",
+      "meaning": "company; workplace",
+      "example": "회사까지 지하철로 가요.",
+      "exampleEnglish": "I take the subway to work.",
+      "theme": "직장",
+      "themeEnglish": "Work"
+    },
+    {
+      "index": 187,
+      "word": "회의",
+      "meaning": "meeting",
+      "example": "회의는 두 시에 시작해요.",
+      "exampleEnglish": "The meeting starts at two.",
+      "theme": "직장",
+      "themeEnglish": "Work"
+    },
+    {
+      "index": 188,
+      "word": "동료",
+      "meaning": "coworker",
+      "example": "동료와 점심을 먹어요.",
+      "exampleEnglish": "I eat lunch with a coworker.",
+      "theme": "직장",
+      "themeEnglish": "Work"
+    },
+    {
+      "index": 189,
+      "word": "이메일",
+      "meaning": "email",
+      "example": "이메일로 자료를 보내 주세요.",
+      "exampleEnglish": "Please send the materials by email.",
+      "theme": "직장",
+      "themeEnglish": "Work"
+    },
+    {
+      "index": 190,
+      "word": "켜다",
+      "meaning": "to turn on",
+      "example": "방에 들어가서 불을 켜요.",
+      "exampleEnglish": "I go into the room and turn on the light.",
+      "theme": "생활 동작",
+      "themeEnglish": "Everyday actions"
+    },
+    {
+      "index": 191,
+      "word": "끄다",
+      "meaning": "to turn off",
+      "example": "나갈 때 에어컨을 꺼 주세요.",
+      "exampleEnglish": "Please turn off the air conditioner when you leave.",
+      "theme": "생활 동작",
+      "themeEnglish": "Everyday actions"
+    },
+    {
+      "index": 192,
+      "word": "열다",
+      "meaning": "to open",
+      "example": "창문을 열어도 돼요?",
+      "exampleEnglish": "May I open the window?",
+      "theme": "생활 동작",
+      "themeEnglish": "Everyday actions"
+    },
+    {
+      "index": 193,
+      "word": "닫다",
+      "meaning": "to close",
+      "example": "문을 조용히 닫아 주세요.",
+      "exampleEnglish": "Please close the door quietly.",
+      "theme": "생활 동작",
+      "themeEnglish": "Everyday actions"
+    },
+    {
+      "index": 194,
+      "word": "찾다",
+      "meaning": "to look for; to find",
+      "example": "잃어버린 가방을 찾고 있어요.",
+      "exampleEnglish": "I’m looking for the bag I lost.",
+      "theme": "생활 동작",
+      "themeEnglish": "Everyday actions"
+    },
+    {
+      "index": 195,
+      "word": "봄",
+      "meaning": "spring",
+      "example": "봄에는 꽃이 많이 피어요.",
+      "exampleEnglish": "Many flowers bloom in spring.",
+      "theme": "사계절",
+      "themeEnglish": "Seasons"
+    },
+    {
+      "index": 196,
+      "word": "여름",
+      "meaning": "summer",
+      "example": "여름에는 바다에 가고 싶어요.",
+      "exampleEnglish": "I want to go to the beach in summer.",
+      "theme": "사계절",
+      "themeEnglish": "Seasons"
+    },
+    {
+      "index": 197,
+      "word": "가을",
+      "meaning": "autumn; fall",
+      "example": "가을 하늘이 맑아요.",
+      "exampleEnglish": "The sky is clear in autumn.",
+      "theme": "사계절",
+      "themeEnglish": "Seasons"
+    },
+    {
+      "index": 198,
+      "word": "겨울",
+      "meaning": "winter",
+      "example": "겨울에는 따뜻하게 입으세요.",
+      "exampleEnglish": "Please dress warmly in winter.",
+      "theme": "사계절",
+      "themeEnglish": "Seasons"
+    },
+    {
+      "index": 199,
+      "word": "계절",
+      "meaning": "season",
+      "example": "어떤 계절을 가장 좋아해요?",
+      "exampleEnglish": "Which season do you like best?",
+      "theme": "사계절",
+      "themeEnglish": "Seasons"
+    },
+    {
+      "index": 200,
+      "word": "크다",
+      "meaning": "to be big",
+      "example": "이 가방은 너무 커요.",
+      "exampleEnglish": "This bag is too big.",
+      "theme": "비교와 특징",
+      "themeEnglish": "Comparisons and features"
+    },
+    {
+      "index": 201,
+      "word": "작다",
+      "meaning": "to be small",
+      "example": "조금 작은 신발을 주세요.",
+      "exampleEnglish": "Could I have a slightly smaller pair of shoes?",
+      "theme": "비교와 특징",
+      "themeEnglish": "Comparisons and features"
+    },
+    {
+      "index": 202,
+      "word": "빠르다",
+      "meaning": "to be fast",
+      "example": "지하철이 버스보다 빨라요.",
+      "exampleEnglish": "The subway is faster than the bus.",
+      "theme": "비교와 특징",
+      "themeEnglish": "Comparisons and features"
+    },
+    {
+      "index": 203,
+      "word": "느리다",
+      "meaning": "to be slow",
+      "example": "인터넷이 오늘 조금 느려요.",
+      "exampleEnglish": "The internet is a little slow today.",
+      "theme": "비교와 특징",
+      "themeEnglish": "Comparisons and features"
+    },
+    {
+      "index": 204,
+      "word": "조용하다",
+      "meaning": "to be quiet",
+      "example": "조용한 곳에서 공부하고 싶어요.",
+      "exampleEnglish": "I want to study somewhere quiet.",
+      "theme": "비교와 특징",
+      "themeEnglish": "Comparisons and features"
+    },
+    {
+      "index": 205,
+      "word": "하지만",
+      "meaning": "but; however",
+      "example": "어렵지만 재미있어요. 하지만 시간이 더 필요해요.",
+      "exampleEnglish": "It’s difficult but interesting. However, I need more time.",
+      "theme": "연결과 순서",
+      "themeEnglish": "Connecting and sequencing"
+    },
+    {
+      "index": 206,
+      "word": "그래서",
+      "meaning": "so; therefore",
+      "example": "비가 왔어요. 그래서 집에 있었어요.",
+      "exampleEnglish": "It rained, so I stayed home.",
+      "theme": "연결과 순서",
+      "themeEnglish": "Connecting and sequencing"
+    },
+    {
+      "index": 207,
+      "word": "그리고",
+      "meaning": "and; and then",
+      "example": "빵을 샀어요. 그리고 우유도 샀어요.",
+      "exampleEnglish": "I bought bread, and I bought milk too.",
+      "theme": "연결과 순서",
+      "themeEnglish": "Connecting and sequencing"
+    },
+    {
+      "index": 208,
+      "word": "먼저",
+      "meaning": "first; beforehand",
+      "example": "먼저 손을 씻으세요.",
+      "exampleEnglish": "Please wash your hands first.",
+      "theme": "연결과 순서",
+      "themeEnglish": "Connecting and sequencing"
+    },
+    {
+      "index": 209,
+      "word": "다시",
+      "meaning": "again",
+      "example": "한 번만 다시 말해 주세요.",
+      "exampleEnglish": "Please say it one more time.",
+      "theme": "연결과 순서",
+      "themeEnglish": "Connecting and sequencing"
+    }
+  ]
+}
